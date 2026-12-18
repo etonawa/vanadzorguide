@@ -1,0 +1,72 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { parse } from 'parse5';
+import assert from 'node:assert/strict';
+
+const pages = new Map(),
+  links = [],
+  images = [],
+  external = new Set();
+let records = 0,
+  routes = 0;
+const origin = 'https://guide.invalid';
+for (const file of readdirSync('dist', { recursive: true })) {
+  if (!file.endsWith('index.html')) continue;
+  const path = '/' + file.replaceAll('\\', '/').slice(0, -10);
+  const ids = new Set();
+  pages.set(path, ids);
+  const html = readFileSync('dist/' + file, 'utf8');
+  assert(
+    !/Bridge_Key|\(beta\)|Sync Documentation|3e42f9074e57807ab48bfb1d24203e3f|3b22f9074e5780eaa66ce180e9fe17e1|Untitled%20/i.test(
+      html,
+    ),
+    path,
+  );
+  function visit(node) {
+    const attrs = Object.fromEntries(
+      (node.attrs ?? []).map((a) => [a.name, a.value]),
+    );
+    if (attrs.id) {
+      if (/^(contact|service)-\d+$/.test(attrs.id)) {
+        assert(!ids.has(attrs.id), attrs.id);
+        records++;
+      }
+      ids.add(attrs.id);
+    }
+    if (node.tagName === 'html') assert.equal(attrs.lang, 'ru');
+    if (node.tagName === 'a' && attrs.href) {
+      const url = new URL(attrs.href, origin + path);
+      if (url.origin === origin) links.push({ path, url });
+      else if (/notion\.(site|so|com)$/.test(url.hostname)) external.add(path);
+    }
+    if (node.tagName === 'img') images.push(attrs.src);
+    if (path === '/transport/minibuses/' && node.tagName === 'tbody')
+      routes = node.childNodes.filter((n) => n.tagName === 'tr').length;
+    for (const child of node.childNodes ?? []) visit(child);
+  }
+  visit(parse(html));
+}
+for (const { path, url } of links) {
+  const ids = pages.get(url.pathname);
+  assert(
+    ids && (!url.hash || ids.has(decodeURIComponent(url.hash.slice(1)))),
+    path + ' → ' + url.pathname + url.hash,
+  );
+}
+for (const src of images)
+  assert(src.startsWith('/') && existsSync('dist' + src), src);
+const index = JSON.parse(
+  readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'),
+);
+assert.equal(index.languages.ru.page_count, pages.size);
+assert(
+  records >= 394 && routes >= 23 && images.length >= 2,
+  'Missing directory records, schedule rows or images',
+);
+console.log({
+  pages: pages.size,
+  localLinks: links.length,
+  records,
+  routes,
+  images: images.length,
+});
+if (external.size) console.warn('External Notion references:', [...external]);

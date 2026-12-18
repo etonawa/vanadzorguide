@@ -1,5 +1,7 @@
 ---
 title: "Помощь и благотворительность"
+prev: false
+next: false
 ---
 
 - https://hcav.am/en/ — правозащита

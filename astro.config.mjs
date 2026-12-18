@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 
 // Shorten URL labels at build time, leaving destinations and custom captions intact.
@@ -22,9 +23,11 @@ function compactUrlLabels() {
 export default defineConfig({
   markdown: { processor: unified({ rehypePlugins: [compactUrlLabels] }) },
   integrations: [
+    sitemap({ filter: (url) => !/\/adrules\/?$/.test(new URL(url).pathname) }),
     starlight({
       title: 'Гид по Ванадзору',
       defaultLocale: 'root',
+      head: [{ tag: 'base', attrs: { target: '_blank' } }],
       customCss: ['./src/styles/guide.css'],
       locales: { root: { label: 'Русский', lang: 'ru' } },
       sidebar: [
@@ -53,7 +56,6 @@ export default defineConfig({
           label: 'Транспорт',
           items: ['transport', 'transport/minibuses', 'transport/directory'],
         },
-        'contacts',
         'changes',
       ],
     }),

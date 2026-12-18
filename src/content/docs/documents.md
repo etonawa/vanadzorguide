@@ -1,5 +1,7 @@
 ---
 title: "Регистрация, соцкарта, банки, обмен валюты, ИП, ВНЖ"
+prev: false
+next: false
 ---
 
 На тему регистрации, соцкарт, банков и ВНЖ есть отдельный очень хороший гайд, внимательно изучите его: [ponaehali.am](https://ponaehali.am/). Требования банков описаны ими же, их можно посмотреть [здесь](https://docs.google.com/spreadsheets/d/1NjVtdC2WSna3q47Hnb6_QdN0Vx1ePFgvo5fn5M18q84/edit?gid=0#gid=0).

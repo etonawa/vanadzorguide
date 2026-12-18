@@ -1,28 +1,51 @@
 ---
 title: "Мастера и услуги"
+prev: false
+next: false
 ---
 
 Данные мы собирали как по рекомендациям, так и по разной рекламе. Вы можете добавить контакт или сообщить о некачественной работе, написав нам.
+
+## Еда
+
+- <span id="contact-164"></span>**Glovo** — Доставка
+
+  https://glovoapp.com/en/am/vanadzor
+
+- <span id="contact-165"></span>**Шашлык** — Доставка
+
+  [+37496027666](tel:+37496027666) · [+37491736205](tel:+37491736205)
+
+- <span id="contact-166"></span>**Шашлык, кебабы** — Доставка
+
+  [+37493007091](tel:+37493007091)
+
+- <span id="contact-273"></span>**Yandex Go** — Доставка
+
+  https://go.yandex/en_am/
+
+
+
 
 ## Услуги
 
 - <span id="contact-69"></span>**Jur.am — доставка воды** — Услуги
 
-  <https://jur.am/ru/>
+  https://jur.am/ru/
 
   В Ванадзор доставляют каждый вторник и пятницу
 
 - <span id="contact-238"></span>**Loft — коворкинг** — Услуги
 
-  [На карте](<https://yandex.com/maps/org/37978917509>)
+  [На карте](https://yandex.com/maps/org/37978917509)
 
 - <span id="contact-267"></span>**Mega Profile — закаливание стекла** — Услуги
 
-  [На карте](<https://yandex.com/maps/org/201525457642>)
+  [На карте](https://yandex.com/maps/org/201525457642)
 
 - <span id="contact-68"></span>**Optimist — печать, типография** — Услуги
 
-  [На карте](<https://yandex.com/maps/org/156826853632>)
+  [На карте](https://yandex.com/maps/org/156826853632)
 
 - <span id="contact-70"></span>**Бухгалтерские услуги** — Услуги
 
@@ -34,7 +57,7 @@ title: "Мастера и услуги"
 
 - <span id="contact-153"></span>**Изготовление ключей, Эдгар** — Услуги
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5gT0YBQFpqfXRwc3hrZw==>) · [+37498046151](tel:+37498046151)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5gT0YBQFpqfXRwc3hrZw==) · [+37498046151](tel:+37498046151)
 
 - <span id="contact-104"></span>**Изготовление мебели, Владик** — Услуги
 
@@ -44,11 +67,11 @@ title: "Мастера и услуги"
 
 - <span id="contact-105"></span>**Мир Ткани — пошив постельного белья** — Услуги
 
-  [На карте](<https://yandex.com/maps/org/40787963307>)
+  [На карте](https://yandex.com/maps/org/40787963307)
 
 - <span id="contact-266"></span>**Нарезка стекол и зеркал** — Услуги
 
-  [На карте](<https://yandex.com/maps/org/stekolnaya/100972436798>)
+  [На карте](https://yandex.com/maps/org/stekolnaya/100972436798)
 
 - <span id="contact-82"></span>**Перевод документов на английский с заверением** — Услуги
 
@@ -56,25 +79,25 @@ title: "Мастера и услуги"
 
 - <span id="contact-316"></span>**Реставрация мебели, Альбина** — Ремонт прочее, Услуги
 
-  <https://www.instagram.com/master_wood__>
+  [instagram.com/master_wood__](https://www.instagram.com/master_wood__)
 
 - <span id="contact-272-2"></span>**Татуировки, Ирина** — Услуги, Уход за собой
 
-  <https://instagram.com/ra_tattoo._>
+  [instagram.com/ra_tattoo._](https://instagram.com/ra_tattoo._)
 
 - <span id="contact-274"></span>**Хельсинкская Гражданская Ассамблея — правозащита** — Услуги, Учреждения
 
-  [На карте](<https://yandex.com/maps/org/231553003204>) · <https://hcav.am/en/>
+  [На карте](https://yandex.com/maps/org/231553003204) · https://hcav.am/en/
 
 ## Еда на заказ
 
 - <span id="contact-318"></span>**Eva Kitchen Delivery** — Доставка, Услуги
 
-  <https://t.me/evakitchenvndz>
+  https://t.me/evakitchenvndz
 
 - <span id="contact-324"></span>**Виктория, суши на заказ** — Доставка, Услуги
 
-  <https://rovik.am> · t.me/viktoriya_pentomil
+  https://rovik.am · t.me/viktoriya_pentomil
 
   >
   >
@@ -96,7 +119,7 @@ title: "Мастера и услуги"
 
 - <span id="contact-270"></span>**Марианна — еда на заказ с доставкой** — Доставка, Услуги
 
-  <https://t.me/MariannaMane>
+  https://t.me/MariannaMane
 
   > 05.05.2026
   [https://t.me/chatvanadzor/58209](https://t.me/chatvanadzor/58209)
@@ -113,59 +136,188 @@ title: "Мастера и услуги"
 
 - <span id="contact-137"></span>**Ремонт компьютеров, техника б/у** — Ремонт электроники · 💯 Рекомендуем
 
-  [На карте](<https://yandex.com/maps/org/patchenahanum/230619589203>) · [+37493840012](tel:+37493840012) · [+37499840012](tel:+37499840012)
+  [На карте](https://yandex.com/maps/org/patchenahanum/230619589203) · [+37493840012](tel:+37493840012) · [+37499840012](tel:+37499840012)
 
 - <span id="contact-135"></span>**Red Mobile — ремонт телефонов, компьютеров и электроники** — Ремонт электроники
 
-  [На карте](<https://yandex.com/maps/org/149108719669>) · [+37495866662](tel:+37495866662)
+  [На карте](https://yandex.com/maps/org/149108719669) · [+37495866662](tel:+37495866662)
 
 - <span id="contact-138"></span>**Ремонт телефонов и компьютеров** — Ремонт электроники
 
-  <https://t.me/Repair_lab_vanadzor>
+  https://t.me/Repair_lab_vanadzor
 
 - <span id="contact-136"></span>**Ремонт телефонов, компьютеров и электроники** — Ремонт электроники
 
-  [На карте](<https://yandex.com/maps/org/83975249912>) · [+37499374484](tel:+37499374484) · [+37455314199](tel:+37455314199)
+  [На карте](https://yandex.com/maps/org/83975249912) · [+37499374484](tel:+37499374484) · [+37455314199](tel:+37455314199)
 
 - <span id="contact-139"></span>**Ремонт электроники, Сержик** — Ремонт электроники
 
   [+37498906748](tel:+37498906748)
 
+
+## Мастера и услуги
+
+- <span id="contact-116"></span>**Настройка и ремонт пианино, Гагик** — Ремонт прочее
+
+  [+37499859948](tel:+37499859948)
+
+- <span id="contact-127"></span>**Ремонт бакси и бытовой техники, Мгер** — Ремонт бакси
+
+  [+37477977122](tel:+37477977122)
+
+- <span id="contact-128"></span>**Ремонт газовых колонок, Карен** — Ремонт бакси
+
+  [+37493642827](tel:+37493642827)
+
+- <span id="contact-129"></span>**Ремонт газовых колонок, Арсен** — Ремонт бакси
+
+  [+37495799685](tel:+37495799685)
+
+- <span id="contact-130"></span>**Ремонт газовых колонок, Эдо** — Ремонт бакси
+
+  [+37498091581](tel:+37498091581)
+
+- <span id="contact-131"></span>**Ремонт газовых колонок, Сергей** — Ремонт бакси
+
+  [+37494120015](tel:+37494120015)
+
+- <span id="contact-132"></span>**Ремонт газовых колонок, Коля** — Ремонт бакси
+
+  [+37477729691](tel:+37477729691)
+
+- <span id="contact-133"></span>**Ремонт газовых колонок, мастер от Газпрома** — Ремонт бакси
+
+  [+37493912064](tel:+37493912064)
+
+- <span id="contact-134"></span>**Ремонт газовых колонок, Самвел** — Ремонт бакси
+
+  [+37494800726](tel:+37494800726)
+
+- <span id="contact-140"></span>**Ремонт и строительство, Араик** — Ремонт дома
+
+  [+37441018101](tel:+37441018101)
+
+- <span id="contact-141"></span>**Ремонт мебели, сантехники, Артур** — Ремонт прочее, Сантехник
+
+  [+37491030553](tel:+37491030553) · [+37477481805](tel:+37477481805)
+
+- <span id="contact-142"></span>**Ремонт стиральных машин, Арсен** — Ремонт стиральных машин
+
+  [+37494558384](tel:+37494558384)
+
+- <span id="contact-143"></span>**Ремонт стиральных машин** — Ремонт стиральных машин
+
+  [+37499737747](tel:+37499737747)
+
+- <span id="contact-144"></span>**Ремонт стиральных машин** — Ремонт стиральных машин
+
+  [+37455111373](tel:+37455111373)
+
+- <span id="contact-145"></span>**Ремонт стиральных машин, Анатолий** — Ремонт стиральных машин
+
+  [+37455353054](tel:+37455353054)
+
+- <span id="contact-146"></span>**Ремонт стиральных машин, Самвел** — Ремонт стиральных машин
+
+  [+37477338020](tel:+37477338020)
+
+- <span id="contact-147"></span>**Ремонт стиральных машин, Рубик** — Ремонт стиральных машин
+
+  [+37455605057](tel:+37455605057)
+
+- <span id="contact-148"></span>**Ремонт холодильников** — Ремонт дома, Ремонт прочее
+
+  [+37493677404](tel:+37493677404)
+
+- <span id="contact-149"></span>**Ремонт, сантехника, строительство, Кирилл** — Ремонт дома, Сантехник
+
+  [+37491574540](tel:+37491574540)
+
+- <span id="contact-150"></span>**Ремонт, электрика, сантехника, бытовая техника, стиральные машины, Вачаган** — Ремонт дома, Ремонт стиральных машин, Сантехник
+
+  [+37494547435](tel:+37494547435) · [+37455547434](tel:+37455547434)
+
+- <span id="contact-151"></span>**Сантехник, Самвел** — Сантехник
+
+  [+37498456952](tel:+37498456952)
+
+- <span id="contact-154"></span>**Сантехник, Вачаган** — Сантехник
+
+  [+37494747570](tel:+37494747570)
+
+- <span id="contact-155"></span>**Сантехник, Эдгар** — Сантехник
+
+  [+37498887973](tel:+37498887973)
+
+- <span id="contact-156"></span>**Сантехник, Овик** — Сантехник
+
+  [+37498502124](tel:+37498502124)
+
+- <span id="contact-157"></span>**Сантехник, Аро** — Сантехник
+
+  [+37491748099](tel:+37491748099)
+
+- <span id="contact-158"></span>**Сантехник, Араик** — Сантехник
+
+  [+37494213341](tel:+37494213341)
+
+- <span id="contact-159"></span>**Сантехник, электрик, Эдмон** — Сантехник
+
+  [+37477484414](tel:+37477484414)
+
+- <span id="contact-160"></span>**Сантехник, Эдгар** — Сантехник
+
+  [+37455393434](tel:+37455393434)
+
+- <span id="contact-161"></span>**Установка дверей и замков** — Ремонт прочее
+
+  [+37493905122](tel:+37493905122) · [+37491889355](tel:+37491889355)
+
+- <span id="contact-162"></span>**Сварка, Владимир** — Ремонт прочее
+
+  [+37494041712](tel:+37494041712)
+
+- <span id="contact-163"></span>**Токарь, Галуст** — Ремонт прочее
+
+  [+37493438643](tel:+37493438643)
+
+
+
 ## Уход за собой
 
 - <span id="contact-112"></span>**Dr. Sara — массаж, косметология** — Уход за собой
 
-  Мовсес Хоренаци, 8 · [На карте](<https://yandex.com/maps/org/dr_sara/87870673206>) · <https://www.instagram.com/dr.sara_aesthetic> · [+37493036906](tel:+37493036906)
+  Мовсес Хоренаци, 8 · [На карте](https://yandex.com/maps/org/dr_sara/87870673206) · https://www.instagram.com/dr.sara_aesthetic · [+37493036906](tel:+37493036906)
 
 - <span id="contact-110"></span>**InStyle — салон красоты, педикюр** — Уход за собой
 
-  Терьян 1/2 · <https://www.instagram.com/instyle_vanadzor>
+  Терьян 1/2 · https://www.instagram.com/instyle_vanadzor
 
 - <span id="contact-102"></span>**Mary Parfum — интернет-магазин косметики** — Уход за собой
 
-  <https://maryparfum.am>
+  https://maryparfum.am
 
   Доставка в Ванадзор 1500 драм
 
 - <span id="contact-80"></span>**Vanill Aesthetics Studio** — Уход за собой
 
-  [На карте](<https://yandex.com/maps/org/167951776981>) · <https://www.instagram.com/vanill_aesthetics_studio/>
+  [На карте](https://yandex.com/maps/org/167951776981) · https://www.instagram.com/vanill_aesthetics_studio/
 
 - <span id="contact-125"></span>**Барбер, Давид Погосян** — Уход за собой
 
-  [На карте](<https://yandex.com/maps/org/173131769773>) · <https://www.instagram.com/barber_dav_ak>
+  [На карте](https://yandex.com/maps/org/173131769773) · https://www.instagram.com/barber_dav_ak
 
 - <span id="contact-126"></span>**Барбер, Роман Серобян** — Уход за собой
 
-  Мясникян, 3а/3 · <https://www.instagram.com/roman.serobyan> · [+37455339525](tel:+37455339525) · [+37498339525](tel:+37498339525)
+  Мясникян, 3а/3 · https://www.instagram.com/roman.serobyan · [+37455339525](tel:+37455339525) · [+37498339525](tel:+37498339525)
 
 - <span id="contact-109"></span>**Маникюр** — Уход за собой
 
-  <https://t.me/blackthefreak>
+  https://t.me/blackthefreak
 
 - <span id="contact-108"></span>**Маникюр, Алла** — Уход за собой
 
-  <https://www.instagram.com/nailsvanadzor>
+  https://www.instagram.com/nailsvanadzor
 
   По отзывам:
 
@@ -182,11 +334,11 @@ title: "Мастера и услуги"
 
 - <span id="contact-114"></span>**Массаж, баня** — Уход за собой
 
-  <https://t.me/tigrawolf> · [+37498482060](tel:+37498482060)
+  https://t.me/tigrawolf · [+37498482060](tel:+37498482060)
 
 - <span id="contact-115"></span>**Массаж, врач-кинезиолог, Асмик Билинкярова** — Уход за собой
 
-  <https://www.instagram.com/hasmik_bilinkyarova> · [+37477309818](tel:+37477309818)
+  https://www.instagram.com/hasmik_bilinkyarova · [+37477309818](tel:+37477309818)
 
 - <span id="contact-111"></span>**Массаж, Наира** — Уход за собой
 
@@ -194,11 +346,11 @@ title: "Мастера и услуги"
 
 - <span id="contact-124"></span>**Мужские стрижки, Армен** — Уход за собой
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9iS0QHQFpqfXRwc39rZQ==>) · [+37491023706](tel:+37491023706)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9iS0QHQFpqfXRwc39rZQ==) · [+37491023706](tel:+37491023706)
 
 - <span id="contact-123"></span>**Парикмахер** — Уход за собой
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==>)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==)
 
 - <span id="contact-119"></span>**Парикмахер женский, в т.ч. с выездом, Эдита Погосян** — Уход за собой
 
@@ -206,53 +358,53 @@ title: "Мастера и услуги"
 
 - <span id="contact-120"></span>**Парикмахер, мужские и женские стрижки и окрашивания, Арман** — Уход за собой
 
-  <https://wa.me/+37498562127> · [+37498562127](tel:+37498562127)
+  https://wa.me/+37498562127 · [+37498562127](tel:+37498562127)
 
 - <span id="contact-122"></span>**Салон красоты Grace House** — Уход за собой
 
-  Мясникян 3А/1 · <https://www.instagram.com/grace_house___/>
+  Мясникян 3А/1 · https://www.instagram.com/grace_house___/
 
 - <span id="contact-121"></span>**Салон красоты И. Саакян** — Уход за собой
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==>) · <https://www.instagram.com/i.sahakyan_beauty_space>
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==) · https://www.instagram.com/i.sahakyan_beauty_space
 
 - <span id="contact-272"></span>**Татуировки, Ирина** — Услуги, Уход за собой
 
-  <https://instagram.com/ra_tattoo._>
+  [instagram.com/ra_tattoo._](https://instagram.com/ra_tattoo._)
 
 ## Магазины
 
 - <span id="contact-106"></span>**Best Step — изготовление кожаной обуви** — Магазины, Ремонт прочее
 
-  [На карте](<https://yandex.com/maps/org/best_step/99692981539>)
+  [На карте](https://yandex.com/maps/org/best_step/99692981539)
 
 - <span id="contact-89"></span>**Domus — мебельный и строительный магазин** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/242826436867>)
+  [На карте](https://yandex.com/maps/org/242826436867)
 
 - <span id="contact-99"></span>**Ferma — свежая курица, замороженные продукты** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/86723770361>)
+  [На карте](https://yandex.com/maps/org/86723770361)
 
 - <span id="contact-97"></span>**Fish'ка — магазин морепродуктов** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/162654913834>)
+  [На карте](https://yandex.com/maps/org/162654913834)
 
 - <span id="contact-90"></span>**Grifus — компьютерная техника, б/у, ремонт** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/grifus_computers/63106089114>) · <https://grifus.am>
+  [На карте](https://yandex.com/maps/org/grifus_computers/63106089114) · https://grifus.am
 
 - <span id="contact-100"></span>**Kamila — пекарня и домашние пельмени** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/235722959216>)
+  [На карте](https://yandex.com/maps/org/235722959216)
 
 - <span id="contact-83"></span>**Lara — материалы для рукоделия** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/50645441471>)
+  [На карте](https://yandex.com/maps/org/50645441471)
 
 - <span id="contact-101"></span>**Lusia Food — замороженные полуфабрикаты** — Магазины
 
-  Тигран Мец, 8; Тигран Мец, 46 · <https://lusiafood.am/ru>
+  Тигран Мец, 8; Тигран Мец, 46 · https://lusiafood.am/ru
 
   [https://yandex.com/maps/org/115771753004](https://yandex.com/maps/org/115771753004)
 
@@ -260,81 +412,81 @@ title: "Мастера и услуги"
 
 - <span id="contact-86"></span>**My Boots — обувь** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/12441160953>)
+  [На карте](https://yandex.com/maps/org/12441160953)
 
 - <span id="contact-96"></span>**Ocean Fish — магазин морепродуктов** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/211767787633>)
+  [На карте](https://yandex.com/maps/org/211767787633)
 
 - <span id="contact-81"></span>**Tasty Compliment — кондитерская, изготовление на заказ** — Кафе, Магазины
 
-  Тигран Мец, 38/2 · <https://www.instagram.com/tastycompliment/> · [+37494020474](tel:+37494020474)
+  Тигран Мец, 38/2 · https://www.instagram.com/tastycompliment/ · [+37494020474](tel:+37494020474)
 
 - <span id="contact-287"></span>**Total — магазин инструментов** — Магазины
 
-  Лусаворича, 29 · <https://www.instagram.com/totalvanadzor>
+  Лусаворича, 29 · https://www.instagram.com/totalvanadzor
 
 - <span id="contact-87"></span>**Uno Shoes — обувь** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/6890309184>)
+  [На карте](https://yandex.com/maps/org/6890309184)
 
 - <span id="contact-88"></span>**Воздушные шары, праздники** — Магазины
 
-  <https://www.instagram.com/partyshop_vanadzor> · [+37498760668](tel:+37498760668)
+  https://www.instagram.com/partyshop_vanadzor · [+37498760668](tel:+37498760668)
 
 - <span id="contact-92"></span>**Компьютерные столы на заказ, Овик** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/mebel/180068521414>) · [+37499999355](tel:+37499999355)
+  [На карте](https://yandex.com/maps/org/mebel/180068521414) · [+37499999355](tel:+37499999355)
 
   На улице стоят столы, надпись XEROX
 
 - <span id="contact-85"></span>**Материалы для рукоделия** — Магазины
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSEYAQFpqfXRxeHlhZQ==>)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSEYAQFpqfXRxeHlhZQ==)
 
 - <span id="contact-84"></span>**Материалы для рукоделия, ткани** — Магазины
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSUwFQFpqfXRxeXhjZg==>)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSUwFQFpqfXRxeXhjZg==)
 
 - <span id="contact-94"></span>**МушМар — компьютерная техника** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/12806054969>)
+  [На карте](https://yandex.com/maps/org/12806054969)
 
 - <span id="contact-91"></span>**Пастель — постельные принадлежности** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/223788902510>)
+  [На карте](https://yandex.com/maps/org/223788902510)
 
 - <span id="contact-98"></span>**Рыбный магазин** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/8601063622>)
+  [На карте](https://yandex.com/maps/org/8601063622)
 
 - <span id="contact-103"></span>**Травы и специи** — Магазины
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hS0YPQFpqfXRwcH9qZQ==>)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hS0YPQFpqfXRwcH9qZQ==)
 
 - <span id="contact-93"></span>**Универмаг, Мари (бытовые товары), Идеал (стройматериалы)** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/42605580581>)
+  [На карте](https://yandex.com/maps/org/42605580581)
 
 - <span id="contact-95"></span>**Флейта — музыкальные инструменты** — Магазины
 
-  [На карте](<https://yandex.com/maps/org/124052382951>)
+  [На карте](https://yandex.com/maps/org/124052382951)
 
 ## Клининг
 
 - <span id="contact-71"></span>**Hoori — химчистка мебели, матрасов, ковров** — Клининг
 
-  <https://www.facebook.com/hoori.cleaning> · [+37455299410](tel:+37455299410)
+  https://www.facebook.com/hoori.cleaning · [+37455299410](tel:+37455299410)
 
 - <span id="contact-75"></span>**Shiny House** — Клининг
 
-  <https://www.facebook.com/shiny.hause> · [+37494446310](tel:+37494446310)
+  https://www.facebook.com/shiny.hause · [+37494446310](tel:+37494446310)
 
   [https://wa.me/+37494446310](https://wa.me/+37494446310)
 
 - <span id="contact-314"></span>**Александр — химчистка мебели, матрасов, автомобильных сидений** — Клининг
 
-  <https://t.me/divanvesna>
+  https://t.me/divanvesna
 
   > 30.07.2026 [https://t.me/vanadzor_reloc/649/54330](https://t.me/vanadzor_reloc/649/54330)
 
@@ -372,7 +524,7 @@ title: "Мастера и услуги"
 
 - <span id="contact-78"></span>**Химчистка** — Клининг
 
-  [На карте](<https://yandex.com/maps/org/2767992956>)
+  [На карте](https://yandex.com/maps/org/2767992956)
 
 - <span id="contact-79"></span>**Чистка ковров: забирают, чистят, привозят** — Клининг
 

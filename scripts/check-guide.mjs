@@ -7,8 +7,10 @@ const pages = new Map(),
   images = [],
   external = new Set();
 const inline = new Set(),
-  directory = new Set(),
   services = new Set();
+const accommodations = [];
+const housing = readFileSync('src/content/docs/housing.md', 'utf8').split('id="hotels"')[1];
+const expected = [...housing.matchAll(/^#### (.+)$/gm)].map(match => match[1]);
 let placements = 0,
   routes = 0;
 const origin = 'https://guide.invalid';
@@ -28,6 +30,11 @@ for (const file of readdirSync('dist', { recursive: true })) {
     const attrs = Object.fromEntries(
       (node.attrs ?? []).map((a) => [a.name, a.value]),
     );
+    if (path === '/housing/' && ids.has('hotels') && node.tagName === 'h4') {
+      assert(attrs.id && !ids.has(attrs.id), 'Missing or duplicate accommodation anchor');
+      accommodations.push(node.childNodes[0].value);
+      placements++;
+    }
     if (attrs.id) {
       if (/^(contact|service)-\d+(-\d+)?$/.test(attrs.id)) {
         assert(!ids.has(attrs.id), attrs.id);
@@ -40,11 +47,8 @@ for (const file of readdirSync('dist', { recursive: true })) {
               node.parentNode.parentNode.tagName === 'li',
             path + ' ' + attrs.id,
           );
-          if (path === '/contacts/') directory.add(key);
-          else {
-            inline.add(key);
-            placements++;
-          }
+          inline.add(key);
+          placements++;
         }
       }
       ids.add(attrs.id);
@@ -75,12 +79,10 @@ const index = JSON.parse(
   readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'),
 );
 assert.equal(index.languages.ru.page_count, pages.size);
-for (const key of directory)
-  assert(!inline.has(key), 'Duplicate directory entry ' + key);
+assert.deepEqual(accommodations, expected);
 assert(
-  inline.size >= 272 &&
-    placements >= 297 &&
-    inline.size + directory.size >= 323 &&
+  accommodations.length > 0 &&
+    inline.size >= 291 &&
     services.size >= 70 &&
     routes >= 23 &&
     images.length >= 2,
@@ -90,8 +92,8 @@ console.log({
   pages: pages.size,
   localLinks: links.length,
   placements,
+  accommodations: accommodations.length,
   inline: inline.size,
-  additional: directory.size,
   services: services.size,
   routes,
   images: images.length,

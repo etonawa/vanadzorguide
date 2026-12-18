@@ -128,7 +128,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Luna Pet Taxi**
 
-<https://www.instagram.com/lunapettaxi>
+https://www.instagram.com/lunapettaxi
 
 Ереван, 🐶 Можно с животными
 
@@ -140,7 +140,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚛 Международные
 
-<https://t.me/Dmitriyyy111>
+https://t.me/Dmitriyyy111
 
 РФ
 
@@ -152,7 +152,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Арен**
 
-<https://t.me/aren2727>
+https://t.me/aren2727
 
 Возможно, это тот же, не проверял [Минивэн 6 мест, поездки, туры, Арен](/transport/directory/#service-42)
 
@@ -203,7 +203,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Yev Yev**
 
-[Android](<https://play.google.com/store/apps/details?id=com.yevyev>) · [iOS](<https://apps.apple.com/am/app/yev-yev/id1564473555>) · [+37493110081](tel:+37493110081)
+[Android](https://play.google.com/store/apps/details?id=com.yevyev) · [iOS](https://apps.apple.com/am/app/yev-yev/id1564473555) · [+37493110081](tel:+37493110081)
 
 Гюмри, Дилижан, Ереван, 📦 Передача посылок, 📱 Есть приложение
 
@@ -363,7 +363,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚙 Трансфер
 
-<https://t.me/Tbilisi_Yerevan_transfer> · [+37477974477](tel:+37477974477) · [+995597447722](tel:+995597447722)
+https://t.me/Tbilisi_Yerevan_transfer · [+37477974477](tel:+37477974477) · [+995597447722](tel:+995597447722)
 
 Грузия, Дилижан
 
@@ -389,7 +389,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Файтон**
 
-<https://www.facebook.com/TaxiFayton/> · [+37494464615](tel:+37494464615)
+https://www.facebook.com/TaxiFayton/ · [+37494464615](tel:+37494464615)
 
 Грузия
 
@@ -415,7 +415,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚖 Такси
 
-[Android](<https://play.google.com/store/apps/details?id=am.ggtaxi.main>) · [iOS](<https://apps.apple.com/us/app/gg-transportation-service/id852874923>)
+[Android](https://play.google.com/store/apps/details?id=am.ggtaxi.main) · [iOS](https://apps.apple.com/us/app/gg-transportation-service/id852874923)
 
 Дилижан, Ереван, 📱 Есть приложение
 
@@ -429,7 +429,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚖 Такси
 
-<https://go.yandex/en_am/> · [Android](<https://play.google.com/store/apps/details?id=ru.yandex.taxi>) · [iOS](<https://apps.apple.com/us/app/yandex-go-taxi-food-delivery/id472650686>) · [+37410770770](tel:+37410770770)
+https://go.yandex/en_am/ · [Android](https://play.google.com/store/apps/details?id=ru.yandex.taxi) · [iOS](https://apps.apple.com/us/app/yandex-go-taxi-food-delivery/id472650686) · [+37410770770](tel:+37410770770)
 
 📱 Есть приложение
 
@@ -449,7 +449,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Vana Rent — аренда авто**
 
-https://vanarent.am · <https://t.me/Tiger0033> · [+37498125188](tel:+37498125188) · [+37477774446](tel:+37477774446)
+https://vanarent.am · https://t.me/Tiger0033 · [+37498125188](tel:+37498125188) · [+37477774446](tel:+37477774446)
 
 ---
 
@@ -457,7 +457,7 @@ https://vanarent.am · <https://t.me/Tiger0033> · [+37498125188](tel:+374981251
 
 **Boo Mountain Bike Park**
 
-https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark> · [+37433808069](tel:+37433808069)
+https://yandex.com/maps/org/26634366325 · https://www.instagram.com/boomtbpark · [+37433808069](tel:+37433808069)
 
 ---
 
@@ -465,7 +465,7 @@ https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark
 
 **Аренда велосипедов**
 
-<https://t.me/Tiger0033>
+https://t.me/Tiger0033
 
 ## 🚚 Грузоперевозки по Ванадзору
 
@@ -568,7 +568,7 @@ https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark
 
 **Хово**
 
-<https://t.me/Hovo_Grigoryan>
+https://t.me/Hovo_Grigoryan
 
 ---
 
@@ -624,7 +624,7 @@ https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark
 
 **Arpi Taxi**
 
-[Android](<https://play.google.com/store/apps/details?id=ru.taximaster.tmtaxicaller.id2930>) · [iOS](<https://apps.apple.com/am/app/taxi-arpi/id1500879805>) · [+37477960666](tel:+37477960666)
+[Android](https://play.google.com/store/apps/details?id=ru.taximaster.tmtaxicaller.id2930) · [iOS](https://apps.apple.com/am/app/taxi-arpi/id1500879805) · [+37477960666](tel:+37477960666)
 
 Ереван, 🐶 Можно с животными, 📦 Передача посылок, 📱 Есть приложение
 
@@ -690,7 +690,7 @@ https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark
 
 **SkyNetArmenia**
 
-<http://www.skynetarmenia.com> · [+37410585585](tel:+37410585585)
+http://www.skynetarmenia.com · [+37410585585](tel:+37410585585)
 
 Международное, РФ
 
@@ -702,7 +702,7 @@ https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark
 
 **СДЭК**
 
-<https://www.cdek.ru/ru>
+https://www.cdek.ru/ru
 
 РФ
 
@@ -714,7 +714,7 @@ https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark
 
 **Амтранс**
 
-https://yandex.com/maps/org/232844596737 · <https://amtrans.am/ru> · [+37494020285](tel:+37494020285) · [+37494893233](tel:+37494893233)
+https://yandex.com/maps/org/232844596737 · https://amtrans.am/ru · [+37494020285](tel:+37494020285) · [+37494893233](tel:+37494893233)
 
 РФ
 
@@ -728,7 +728,7 @@ https://yandex.com/maps/org/232844596737 · <https://amtrans.am/ru> · [+3749402
 
 **Express Courier**
 
-<https://exco.am> · [+37441511515](tel:+37441511515)
+https://exco.am · [+37441511515](tel:+37441511515)
 
 РФ
 

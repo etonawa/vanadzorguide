@@ -1,15 +1,17 @@
 ---
 title: "Поиск жилья"
+prev: false
+next: false
 ---
 
 Искать жильё в Ванадзоре можно здесь:
 
-- [https://www.list.am/ru](https://www.list.am/ru)
-- [https://www.facebook.com/groups/579410209987058](https://www.facebook.com/groups/579410209987058)
-- [https://www.facebook.com/groups/398746697709618](https://www.facebook.com/groups/398746697709618)
+- https://www.list.am/ru
+- https://www.facebook.com/groups/579410209987058
+- https://www.facebook.com/groups/398746697709618
 - [~~https://t.me/vanadzor_reloc/544~~](https://t.me/vanadzor_reloc/544)
-- [https://banali.am/ru](https://banali.am/ru)
-- [https://t.me/room_vanadzor](https://t.me/room_vanadzor) — чат поиска совместного жилья
+- https://banali.am/ru
+- https://t.me/room_vanadzor — чат поиска совместного жилья
 - А также сарафанное радио. Будет полезно прогуляться по центру и по дворам, и поспрашивать людей, не сдаёт ли кто-то жильё. Изредка люди даже подходят и предлагают сами.
 
 ## Полезная информация
@@ -36,7 +38,7 @@ title: "Поиск жилья"
 - **Тарон:** дешёвый спальник на ещё большем отдалении от центра города — если Базум хотя бы связан с остальным городом, то Тарон от него оторван, добираться можно исключительно на транспорте. Но дома в Тароне построены уже после землетрясения и (вроде бы) по более высоким нормам сейсмоустойчивости, чем остальной Ванадзор.
 - **Дарпас, Гугарк и Шаумян** стоит рассматривать, если любите деревенскую жизнь.
 
-Можно и даже рекомендуется приехать без выбранной квартиры, заселиться в гостиницу, а уже на месте пройтись по городу и выбрать хороший вариант.
+Можно и даже рекомендуется не выбирать жильё заранее, а найти гостиницу через Airbnb или Booking, приехать, и уже на месте посмотреть своими глазами и выбрать хороший вариант.
 
 <div id="hotels"></div>
 
@@ -44,148 +46,97 @@ title: "Поиск жилья"
 
 ### Кентрон
 
-- <span id="contact-215"></span>**Argishti**
+#### Argishti
+[На карте](https://yandex.com/maps/org/151267666915)
 
-  [На карте](<https://yandex.com/maps/org/151267666915>)
+#### AuRoom
+[На карте](https://yandex.com/maps/org/214686816606)
 
-- <span id="contact-210"></span>**AuRoom**
+#### Downtown
+[На карте](https://yandex.com/maps/org/118727290054)
 
-  [На карте](<https://yandex.com/maps/org/214686816606>)
+#### Forest 1961 Boutique Hotel & Restaurant
+[На карте](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · https://forest1961.am/home
 
-- <span id="contact-196"></span>**Downtown**
+#### Lori Guest House
+[На карте](https://yandex.com/maps/org/166414953771)
 
-  [На карте](<https://yandex.com/maps/org/118727290054>)
+#### MagHay B&B
+[На карте](https://yandex.com/maps/org/127207547282)
 
-- <span id="contact-213"></span>**Forest 1961 Boutique Hotel & Restaurant**
+#### Royal Palace
+[На карте](https://yandex.com/maps/org/57441000098)
 
-  [На карте](<https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031>) · <https://forest1961.am/home>
+#### Van Garden
+[На карте](https://yandex.com/maps/org/218315762181) · [+37494225805](tel:+37494225805)
 
-- <span id="contact-206"></span>**Lori Guest House**
+#### Гугарк
+[На карте](https://yandex.com/maps/org/23943315974)
 
-  [На карте](<https://yandex.com/maps/org/166414953771>)
+#### Санаторий Ванадзор Армения
+[На карте](https://yandex.com/maps/org/194269302880)
 
-- <span id="contact-223"></span>**MagHay B&B**
+Время работы: пн-сб 9-17
+Процедуры: 12000 сутки за всё. Отдельно массаж одной зоны 2000 драм, бассейн 5000 драм (за двоих). Гидромассажные ванны 3000 драм.
+Грязевые ванны только в пн, ср, пт.
 
-  [На карте](<https://yandex.com/maps/org/127207547282>)
+#### Arsego
+[На карте](https://yandex.com/maps/org/124533283815)
 
-- <span id="contact-202"></span>**Royal Palace**
-
-  [На карте](<https://yandex.com/maps/org/57441000098>)
-
-- <span id="contact-214"></span>**Van Garden**
-
-  [На карте](<https://yandex.com/maps/org/218315762181>) · [+37494225805](tel:+37494225805)
-
-- <span id="contact-195"></span>**Гугарк**
-
-  [На карте](<https://yandex.com/maps/org/23943315974>)
-
-- <span id="contact-204"></span>**Санаторий Ванадзор Армения**
-
-  [На карте](<https://yandex.com/maps/org/194269302880>)
-
-  Время работы: пн-сб 9-17
-
-  Процедуры: 12000 сутки за всё. Отдельно массаж одной зоны 2000 драм, бассейн 5000 драм (за двоих). Гидромассажные ванны 3000 драм.
-
-  Грязевые ванны только в пн, ср, пт.
-
-- <span id="contact-199"></span>**Arsego**
-
-  [На карте](<https://yandex.com/maps/org/124533283815>)
-
-- <span id="contact-220"></span>**Green House**
-
-  [На карте](<https://yandex.com/maps/org/48609741488>)
+#### Green House
+[На карте](https://yandex.com/maps/org/48609741488)
 
 ### Димац
 
-- <span id="contact-209"></span>**Apart Hotel Sayat-Nova**
+#### Apart Hotel Sayat-Nova
+[На карте](https://yandex.com/maps/org/93666326176)
 
-  [На карте](<https://yandex.com/maps/org/93666326176>)
+#### Baron
+[На карте](https://yandex.com/maps/org/89538257006)
 
-- <span id="contact-219"></span>**Baron**
+#### Nairi
+[На карте](https://yandex.com/maps/org/233904340306)
 
-  [На карте](<https://yandex.com/maps/org/89538257006>)
+#### Кировакан
+[На карте](https://yandex.com/maps/org/201710583015) · https://hotelkirovakan.com/ru-ru
 
-- <span id="contact-218"></span>**Nairi**
-
-  [На карте](<https://yandex.com/maps/org/233904340306>)
-
-- <span id="contact-201"></span>**Кировакан**
-
-  [На карте](<https://yandex.com/maps/org/201710583015>) · <https://hotelkirovakan.com/ru-ru>
-
-- <span id="contact-212"></span>**Noy**
-
-  [На карте](<https://yandex.com/maps/org/121782199417>) · <https://www.facebook.com/loriguesthousenoy>
+#### Noy
+[На карте](https://yandex.com/maps/org/121782199417) · https://www.facebook.com/loriguesthousenoy
 
 ### Химзавод
 
-- <span id="contact-211"></span>**Palermo**
-
-  [На карте](<https://yandex.com/maps/org/86798107822>) · <https://www.facebook.com/hotel.palermo.vanadzor>
+#### Palermo
+[На карте](https://yandex.com/maps/org/86798107822) · https://www.facebook.com/hotel.palermo.vanadzor
 
 ### Базум
 
-- <span id="contact-217"></span>**B&B Balcony**
+#### B&B Balcony
+улица Зоравара Андраника, 3/10 · https://www.facebook.com/balconyvanadzor · [+37477507997](tel:+37477507997)
 
-  улица Зоравара Андраника, 3/10 · <https://www.facebook.com/balconyvanadzor> · [+37477507997](tel:+37477507997)
+#### J&S Hotel
+[На карте](https://yandex.com/maps/org/9187804751)
 
-- <span id="contact-207"></span>**J&S Hotel**
+#### Laguna
+[На карте](https://yandex.com/maps/org/135346816979) · http://www.laguna.am/ru
 
-  [На карте](<https://yandex.com/maps/org/9187804751>)
-
-- <span id="contact-198"></span>**Laguna**
-
-  [На карте](<https://yandex.com/maps/org/135346816979>) · <http://www.laguna.am/ru>
-
-- <span id="contact-221"></span>**Шале Резорт**
-
-  Шаумян · <https://www.facebook.com/chalet.resort.1> · [+37494777177](tel:+37494777177)
+#### Шале Резорт
+Шаумян · https://www.facebook.com/chalet.resort.1 · [+37494777177](tel:+37494777177)
 
 ### Маймех
 
-- <span id="contact-197"></span>**Van Hotel & Resort**
+#### Van Hotel & Resort
+[На карте](https://yandex.com/maps/org/van_hotel_resorts/191630032696)
 
-  [На карте](<https://yandex.com/maps/org/van_hotel_resorts/191630032696>)
+#### Boo Alternative House
+[На карте](https://yandex.com/maps/org/boo_alternative_house/240196043401) · https://ecohub.am/en/boo-alt-house/
 
-- <span id="contact-200"></span>**Boo Alternative House**
+### Прочее
 
-  [На карте](<https://yandex.com/maps/org/boo_alternative_house/240196043401>) · <https://ecohub.am/en/boo-alt-house/>
+#### Glamping Park
+[На карте](https://yandex.com/maps/org/glamping_park/60923708256)
 
-### За городом
+#### Гостевой дом Dacha
+[На карте](https://yandex.com/maps/org/217224390785)
 
-- <span id="contact-302"></span>**Angine Resort**
-
-  село Арджут
-
-- <span id="contact-301"></span>**V&V Hotel**
-
-  Гюлагарак
-
-- <span id="contact-203"></span>**Vintage & Mansard**
-
-  Гугарк · <https://en.planetofhotels.com/armenia/vanadzor/vintage-mansard-bb> · [+37499210362](tel:+37499210362)
-
-- <span id="contact-208"></span>**Glamping Park**
-
-  [На карте](<https://yandex.com/maps/org/glamping_park/60923708256>)
-
-- <span id="contact-216"></span>**Гостевой дом Dacha**
-
-  [На карте](<https://yandex.com/maps/org/217224390785>)
-
-- <span id="contact-222"></span>**Коттедж рядом с д. Дебет**
-
-  [На карте](<https://yandex.com/maps/geo/1508541058>) · [+37441883343](tel:+37441883343)
-
-- <span id="contact-303"></span>**Salute A Frame House / Cottage**
-
-  село Дарпас, 7-я улица
-
-### Район не указан
-
-- <span id="contact-205"></span>**Степса**
-
-  [+37477978300](tel:+37477978300)
+#### Коттедж рядом с д. Дебет
+[На карте](https://yandex.com/maps/geo/1508541058) · [+37441883343](tel:+37441883343)

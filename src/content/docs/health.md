@@ -1,5 +1,7 @@
 ---
 title: "Медицина"
+prev: false
+next: false
 ---
 
 Скорая и неотложная медицинская помощь в РА (телефоны 103 и 112) оказывается бесплатно гражданам любых государств. Для получения качественной медицинской помощи гражданину РФ, проживающему на территории РА, необходимо:
@@ -31,7 +33,7 @@ title: "Медицина"
 
 - <span id="contact-31"></span>**1-я поликлиника** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/38612875215>)
+  [На карте](https://yandex.com/maps/org/38612875215)
 
   Прием врача 2000 драм
 
@@ -45,17 +47,17 @@ title: "Медицина"
 
 - <span id="contact-33"></span>**Sana Medical Center** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/95307047046>) · [+37493493490](tel:+37493493490)
+  [На карте](https://yandex.com/maps/org/95307047046) · [+37493493490](tel:+37493493490)
 
   Специализируется на акупунктуре
 
 - <span id="contact-25-2"></span>**Yan Clinic — КТ, МРТ, УЗИ** — Анализы, Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/yan_clinic_medical_center/29996528893>)
+  [На карте](https://yandex.com/maps/org/yan_clinic_medical_center/29996528893)
 
 - <span id="contact-32"></span>**Ванадзорский медицинский центр** — Аптеки, Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/238422793847>) · [+37432223658](tel:+37432223658) · [+37432224445](tel:+37432224445)
+  [На карте](https://yandex.com/maps/org/238422793847) · [+37432223658](tel:+37432223658) · [+37432224445](tel:+37432224445)
 
   Первый телефон — приёмная, второй — справочная
 
@@ -72,35 +74,35 @@ title: "Медицина"
 
 - <span id="contact-27"></span>**Лорийский региональный психиатрический диспансер, ПНД** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9jQEAEQFpqfXRxc3RlYg==>) · [+37432224163](tel:+37432224163)
+  [На карте](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9jQEAEQFpqfXRxc3RlYg==) · [+37432224163](tel:+37432224163)
 
   Бесплатно с направлением из поликлиники, учёта никакого нет, всё демократично, помогут
 
 - <span id="contact-36"></span>**Медцентр Вардананц** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/22630224169>) · <https://vardanants.am/ru>
+  [На карте](https://yandex.com/maps/org/22630224169) · https://vardanants.am/ru
 
   Цены выше среднего
 
 - <span id="contact-37"></span>**Медцентр Лоримед** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/22132084852>)
+  [На карте](https://yandex.com/maps/org/22132084852)
 
   Рекомендуют эндокринолога Джавеляна
 
 - <span id="contact-35-2"></span>**Медцентр Нормед** — Анализы, Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/225577167138>) · <https://normed.am/ru>
+  [На карте](https://yandex.com/maps/org/225577167138) · https://normed.am/ru
 
   Много рекомендаций, прием врача около 5000
 
 - <span id="contact-34"></span>**Ортопедический салон Planta Sana** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/226954399970>)
+  [На карте](https://yandex.com/maps/org/226954399970)
 
 - <span id="contact-30"></span>**Офтальмологическая клиника, окулист** — Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/197201622524>) · [+37493385888](tel:+37493385888) · [+37432242540](tel:+37432242540)
+  [На карте](https://yandex.com/maps/org/197201622524) · [+37493385888](tel:+37493385888) · [+37432242540](tel:+37432242540)
 
   Врач в пятницу или субботу по записи 8000 полный осмотр
 
@@ -110,21 +112,21 @@ title: "Медицина"
 
 - <span id="contact-38"></span>**Stimul (работает до 01:00)** — Аптеки
 
-  [На карте](<https://yandex.com/maps/org/23624096031>)
+  [На карте](https://yandex.com/maps/org/23624096031)
 
 - <span id="contact-40"></span>**Альфа Фарм** — Аптеки
 
-  <https://www.alfapharm.am>
+  https://www.alfapharm.am
 
   Есть приложение, доставка в аптеки Ванадзора
 
 - <span id="contact-39"></span>**Аптека (работает до полуночи)** — Аптеки
 
-  [На карте](<https://yandex.com/maps/org/126682552885>)
+  [На карте](https://yandex.com/maps/org/126682552885)
 
 - <span id="contact-32-2"></span>**Ванадзорский медицинский центр** — Аптеки, Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/238422793847>) · [+37432223658](tel:+37432223658) · [+37432224445](tel:+37432224445)
+  [На карте](https://yandex.com/maps/org/238422793847) · [+37432223658](tel:+37432223658) · [+37432224445](tel:+37432224445)
 
   Первый телефон — приёмная, второй — справочная
 
@@ -143,13 +145,13 @@ title: "Медицина"
 
 - <span id="contact-8"></span>**Aghababyan dental clinic** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/7900884792/>)
+  [На карте](https://yandex.com/maps/org/7900884792/)
 
   Отзыв в чате https://t.me/vanadzor_reloc/2092/19242#
 
 - <span id="contact-12"></span>**Dens Clinic, Ваграм Никогосян** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/58826774255>) · [+37477951093](tel:+37477951093)
+  [На карте](https://yandex.com/maps/org/58826774255) · [+37477951093](tel:+37477951093)
 
   Также доктор Ованес на 2 этаже и Арен Артурович +37477951093
 
@@ -159,7 +161,7 @@ title: "Медицина"
 
 - <span id="contact-13"></span>**Optimum Dental Clinic** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/120963849196>)
+  [На карте](https://yandex.com/maps/org/120963849196)
 
   Отзыв в чате https://t.me/chatvanadzor/27187
 
@@ -177,7 +179,7 @@ title: "Медицина"
 
 - <span id="contact-15"></span>**Ванмед** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/64066599106>)
+  [На карте](https://yandex.com/maps/org/64066599106)
 
   Многие рекомендовали всех врачей, кроме главврача, его антирекомендовали. Особенно рекомендовали Нарека Исаакяна или Асмик Калантарян
 
@@ -185,7 +187,7 @@ title: "Медицина"
 
 - <span id="contact-11"></span>**Витадент, Саркис** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/17825339296/>)
+  [На карте](https://yandex.com/maps/org/17825339296/)
 
 - <span id="contact-4"></span>**Гагик Калантарян** — Стоматология
 
@@ -193,7 +195,7 @@ title: "Медицина"
 
 - <span id="contact-6"></span>**Георгий Тадевосян** — Стоматология
 
-  <https://www.instagram.com/dr.georgitadevosyan/> · [+37499075507](tel:+37499075507) · [+37455075507](tel:+37455075507)
+  https://www.instagram.com/dr.georgitadevosyan/ · [+37499075507](tel:+37499075507) · [+37455075507](tel:+37455075507)
 
   Работает и в Ванадзоре и в Ереване, делает сложные операции
 
@@ -203,23 +205,23 @@ title: "Медицина"
 
 - <span id="contact-14"></span>**Клиника Ами дент** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/223544630231>)
+  [На карте](https://yandex.com/maps/org/223544630231)
 
   Рекомендовали доктора Ашота Амиряна, не рекомендовали Татевик
 
 - <span id="contact-17"></span>**Клиника Давинчи, врач Искандарян** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/242342227659>)
+  [На карте](https://yandex.com/maps/org/242342227659)
 
   Цена выше среднего, умеют работать со страховыми, есть гарантия
 
 - <span id="contact-18"></span>**Клиника Жпит, Ирина Гамбарян** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/55477705490/>)
+  [На карте](https://yandex.com/maps/org/55477705490/)
 
 - <span id="contact-10"></span>**Клиника Оганян, врач Ваник Оганян, врач Армен** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/26147571199/>)
+  [На карте](https://yandex.com/maps/org/26147571199/)
 
   Отзыв в чате https://t.me/vanadzor_reloc/2092/19243
 
@@ -229,7 +231,7 @@ title: "Медицина"
 
 - <span id="contact-9"></span>**Эдгар Варосян, "Варосян Дент"** — Стоматология
 
-  [На карте](<https://yandex.com/maps/org/23388556211>)
+  [На карте](https://yandex.com/maps/org/23388556211)
 
   Отзыв в чате https://t.me/vanadzor_reloc/2092/19242#
 
@@ -237,47 +239,47 @@ title: "Медицина"
 
 - <span id="contact-22"></span>**EcoSense** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/166501280523>)
+  [На карте](https://yandex.com/maps/org/166501280523)
 
   Цена выше среднего, но есть некоторые анализы, которых нет в других
 
 - <span id="contact-21"></span>**Eva Lab** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/167282383275>)
+  [На карте](https://yandex.com/maps/org/167282383275)
 
 - <span id="contact-24"></span>**Invitro** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/invitro/151623541751>)
+  [На карте](https://yandex.com/maps/org/invitro/151623541751)
 
 - <span id="contact-26"></span>**VanMax Ray — КТ** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/220527235392>)
+  [На карте](https://yandex.com/maps/org/220527235392)
 
 - <span id="contact-25"></span>**Yan Clinic — КТ, МРТ, УЗИ** — Анализы, Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/yan_clinic_medical_center/29996528893>)
+  [На карте](https://yandex.com/maps/org/yan_clinic_medical_center/29996528893)
 
 - <span id="contact-23"></span>**Диагностический центр Оганян — массаж, УЗИ, ЭхоКГ, дуплекс** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/153984768584>) · [+37499045709](tel:+37499045709) · [+37432245709](tel:+37432245709)
+  [На карте](https://yandex.com/maps/org/153984768584) · [+37499045709](tel:+37499045709) · [+37432245709](tel:+37432245709)
 
   Анализы не делают
 
 - <span id="contact-20"></span>**Лаборатории Давидянц** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/197134676513>)
+  [На карте](https://yandex.com/maps/org/197134676513)
 
   Высылают анализы на email. На странице в Яндекс Картах есть прайс
 
 - <span id="contact-35"></span>**Медцентр Нормед** — Анализы, Медцентры и клиники
 
-  [На карте](<https://yandex.com/maps/org/225577167138>) · <https://normed.am/ru>
+  [На карте](https://yandex.com/maps/org/225577167138) · https://normed.am/ru
 
   Много рекомендаций, прием врача около 5000
 
 - <span id="contact-19"></span>**Пром-тест** — Анализы
 
-  [На карте](<https://yandex.com/maps/org/208278942832>)
+  [На карте](https://yandex.com/maps/org/208278942832)
 
   Высылают анализы на email. На странице в Яндекс Картах есть прайс
 

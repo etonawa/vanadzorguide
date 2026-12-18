@@ -1,5 +1,7 @@
 ---
 title: "Туризм"
+prev: false
+next: false
 ---
 
 :::note
@@ -12,19 +14,19 @@ title: "Туризм"
 
 - <span id="contact-289"></span>**Bar B.Q.** — Кафе, Фастфуд · 💯 Рекомендуем, 🥖 Хорошая шаурма
 
-  Тигран Мец, 36 · [На карте](<https://yandex.com/maps/org/bar_b_q_vanadzor/171378021289>) · <https://www.instagram.com/barbq.evn> · [+37441333022](tel:+37441333022)
+  Тигран Мец, 36 · [На карте](https://yandex.com/maps/org/bar_b_q_vanadzor/171378021289) · https://www.instagram.com/barbq.evn · [+37441333022](tel:+37441333022)
 
 - <span id="contact-189"></span>**Poodle Coffee** — Кафе · 💯 Рекомендуем · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/94429436567>) · <https://instagram.com/poodle__coffee>
+  [На карте](https://yandex.com/maps/org/94429436567) · https://instagram.com/poodle__coffee
 
 - <span id="contact-173"></span>**Shamam's Macarons** — Кафе · 💯 Рекомендуем · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/180319484829>)
+  [На карте](https://yandex.com/maps/org/180319484829)
 
 - <span id="contact-172"></span>**Viewpoint Cafe / Boo Cafe** — Кафе · 💯 Рекомендуем · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/90335937892>)
+  [На карте](https://yandex.com/maps/org/90335937892)
 
   Кафе на горе с видом на город. Сама еда подороже, чем в других местах, но вид того стоит. Расположено на отшибе и дорога туда слегка странная, это нормально, вы не заблудились, продолжайте идти по навигации.
 
@@ -34,13 +36,13 @@ title: "Туризм"
 
 - <span id="contact-263"></span>**Forest 1961 Boutique Hotel & Restaurant** — Ресторан · 💯 Рекомендуем
 
-  [На карте](<https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031>) · <https://forest1961.am/home>
+  [На карте](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · https://forest1961.am/home
 
   Посещение парка при ресторане платное, 1000 драм
 
 - <span id="contact-278"></span>**Joy Cafe** — Ресторан · 💯 Рекомендуем · Для туристов
 
-  [На карте](<https://maps.app.goo.gl/1QcSVHDoB8hbJLZM8>) · <https://www.instagram.com/joycafe.am>
+  [На карте](https://maps.app.goo.gl/1QcSVHDoB8hbJLZM8) · https://www.instagram.com/joycafe.am
 
   >
   >
@@ -54,29 +56,29 @@ title: "Туризм"
 
 - <span id="contact-192"></span>**Salori** — Ресторан · 💯 Рекомендуем · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/122700398354>) · <https://instagram.com/salori_restaurant>
+  [На карте](https://yandex.com/maps/org/122700398354) · https://instagram.com/salori_restaurant
 
   Европейская кухня, живая музыка
 
 - <span id="contact-283"></span>**Ботанический сад, Артек** — Достопримечательность / Туризм, Досуг · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/vanadzori_busabanakan_aygi/15134161904>)
+  [На карте](https://yandex.com/maps/org/vanadzori_busabanakan_aygi/15134161904)
 
   От Ботсада можно подняться до заброшенного лагеря Артек [https://maps.app.goo.gl/kRaG4jmta2FFzxhi8](https://maps.app.goo.gl/kRaG4jmta2FFzxhi8)
 
 - <span id="contact-290"></span>**Zeppelin** — Бар · 💯 Рекомендуем
 
-  пр. Тигран Мец, 20/1 · [На карте](<https://yandex.com/maps/-/CTvVu21e>) · <https://www.instagram.com/zeppubarmenia> · [+37498279193](tel:+37498279193)
+  пр. Тигран Мец, 20/1 · [На карте](https://yandex.com/maps/-/CTvVu21e) · https://www.instagram.com/zeppubarmenia · [+37498279193](tel:+37498279193)
 
 - <span id="contact-225"></span>**Дом-музей Степана Зоряна** — Музей · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/169398258787>)
+  [На карте](https://yandex.com/maps/org/169398258787)
 
   На заднем дворе бывают мероприятия с костром и танцами
 
 - <span id="contact-224"></span>**Краеведческий музей Лори-Памбака** — Музей · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/103916646397>)
+  [На карте](https://yandex.com/maps/org/103916646397)
 
   Есть много ковров, древние карасы и хачкары
 
@@ -84,17 +86,17 @@ title: "Туризм"
 
 - <span id="contact-226"></span>**Музей изобразительных искусств** — Музей · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/216178227470>)
+  [На карте](https://yandex.com/maps/org/216178227470)
 
   Есть постоянная экспозиция и регулярно проходят временные
 
 - <span id="contact-285"></span>**Кжер — магазин винтажной мелочёвки** — Достопримечательность / Туризм · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/200664516338>)
+  [На карте](https://yandex.com/maps/org/200664516338)
 
 - <span id="contact-235"></span>**Русская Православная Церковь** — Достопримечательность / Туризм · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/10214136611>) · <https://t.me/RusChurchArmenia> · [+37496183333](tel:+37496183333)
+  [На карте](https://yandex.com/maps/org/10214136611) · https://t.me/RusChurchArmenia · [+37496183333](tel:+37496183333)
 
   В Telegram расписание богослужений
 
@@ -102,17 +104,43 @@ title: "Туризм"
 
 - <span id="contact-282"></span>**Храм Пресвятой Богородицы (Старая Церковь)** — Достопримечательность / Туризм · Для туристов
 
-  <https://yandex.com/maps/org/surb_astvatsamor_tachar/223522795426>
+  https://yandex.com/maps/org/surb_astvatsamor_tachar/223522795426
 
 - <span id="contact-284"></span>**Церковь Святого Григора Нарекаци** — Достопримечательность / Туризм · Для туристов
 
-  [На карте](<https://yandex.com/maps/org/surb_grigor_narekatsi_yekeghetsi/223139339532>)
+  [На карте](https://yandex.com/maps/org/surb_grigor_narekatsi_yekeghetsi/223139339532)
 
 - площадь Айка
 - вокзал
 - Лчер, парк за ним
 - Тту Джур
 - заброшки?
+
+## Досуг
+
+- <span id="contact-308"></span>**Парк Саят-Нова** — Достопримечательность / Туризм
+
+  Мхитар Гераци, 17
+
+- <span id="contact-309"></span>**Парк химиков** — Достопримечательность / Туризм
+
+  проспект Тигран Мец
+
+- <span id="contact-310"></span>**Парк Солидарности** — Достопримечательность / Туризм
+
+  Тигран Мец, 14
+
+- <span id="contact-311"></span>**Привокзальный парк** — Достопримечательность / Туризм
+
+  Гр. Лусаворич, 32
+
+- <span id="contact-312"></span>**Минеральный источник Тту Джур** — Достопримечательность / Туризм
+
+  Тигран Мец, 52
+
+- <span id="contact-313"></span>**Площадь Арцаха** — Достопримечательность / Туризм
+
+  Тигран Мец, 34
 
 ## Вне Ванадзора
 

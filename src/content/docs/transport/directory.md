@@ -128,7 +128,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Luna Pet Taxi**
 
-[Ссылка](<https://www.instagram.com/lunapettaxi>)
+<https://www.instagram.com/lunapettaxi>
 
 Ереван, 🐶 Можно с животными
 
@@ -140,7 +140,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚛 Международные
 
-[Ссылка](<https://t.me/Dmitriyyy111>)
+<https://t.me/Dmitriyyy111>
 
 РФ
 
@@ -152,7 +152,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Арен**
 
-[Ссылка](<https://t.me/aren2727>)
+<https://t.me/aren2727>
 
 Возможно, это тот же, не проверял [Минивэн 6 мест, поездки, туры, Арен](/transport/directory/#service-42)
 
@@ -363,7 +363,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚙 Трансфер
 
-[Ссылка](<https://t.me/Tbilisi_Yerevan_transfer>) · [+37477974477](tel:+37477974477) · [+995597447722](tel:+995597447722)
+<https://t.me/Tbilisi_Yerevan_transfer> · [+37477974477](tel:+37477974477) · [+995597447722](tel:+995597447722)
 
 Грузия, Дилижан
 
@@ -389,7 +389,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Файтон**
 
-[Ссылка](<https://www.facebook.com/TaxiFayton/>) · [+37494464615](tel:+37494464615)
+<https://www.facebook.com/TaxiFayton/> · [+37494464615](tel:+37494464615)
 
 Грузия
 
@@ -429,7 +429,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 🚖 Такси
 
-[Ссылка](<https://go.yandex/en_am/>) · [Android](<https://play.google.com/store/apps/details?id=ru.yandex.taxi>) · [iOS](<https://apps.apple.com/us/app/yandex-go-taxi-food-delivery/id472650686>) · [+37410770770](tel:+37410770770)
+<https://go.yandex/en_am/> · [Android](<https://play.google.com/store/apps/details?id=ru.yandex.taxi>) · [iOS](<https://apps.apple.com/us/app/yandex-go-taxi-food-delivery/id472650686>) · [+37410770770](tel:+37410770770)
 
 📱 Есть приложение
 
@@ -449,7 +449,7 @@ wa.me/+37493122244 · [+37493122244](tel:+37493122244)
 
 **Vana Rent — аренда авто**
 
-https://vanarent.am · [Ссылка](<https://t.me/Tiger0033>) · [+37498125188](tel:+37498125188) · [+37477774446](tel:+37477774446)
+https://vanarent.am · <https://t.me/Tiger0033> · [+37498125188](tel:+37498125188) · [+37477774446](tel:+37477774446)
 
 ---
 
@@ -457,7 +457,7 @@ https://vanarent.am · [Ссылка](<https://t.me/Tiger0033>) · [+37498125188
 
 **Boo Mountain Bike Park**
 
-https://yandex.com/maps/org/26634366325 · [Ссылка](<https://www.instagram.com/boomtbpark>) · [+37433808069](tel:+37433808069)
+https://yandex.com/maps/org/26634366325 · <https://www.instagram.com/boomtbpark> · [+37433808069](tel:+37433808069)
 
 ---
 
@@ -465,7 +465,7 @@ https://yandex.com/maps/org/26634366325 · [Ссылка](<https://www.instagram
 
 **Аренда велосипедов**
 
-[Ссылка](<https://t.me/Tiger0033>)
+<https://t.me/Tiger0033>
 
 ## 🚚 Грузоперевозки по Ванадзору
 
@@ -568,7 +568,7 @@ https://yandex.com/maps/org/26634366325 · [Ссылка](<https://www.instagram
 
 **Хово**
 
-[Ссылка](<https://t.me/Hovo_Grigoryan>)
+<https://t.me/Hovo_Grigoryan>
 
 ---
 
@@ -690,7 +690,7 @@ https://yandex.com/maps/org/26634366325 · [Ссылка](<https://www.instagram
 
 **SkyNetArmenia**
 
-[Ссылка](<http://www.skynetarmenia.com>) · [+37410585585](tel:+37410585585)
+<http://www.skynetarmenia.com> · [+37410585585](tel:+37410585585)
 
 Международное, РФ
 
@@ -702,7 +702,7 @@ https://yandex.com/maps/org/26634366325 · [Ссылка](<https://www.instagram
 
 **СДЭК**
 
-[Ссылка](<https://www.cdek.ru/ru>)
+<https://www.cdek.ru/ru>
 
 РФ
 
@@ -714,7 +714,7 @@ https://yandex.com/maps/org/26634366325 · [Ссылка](<https://www.instagram
 
 **Амтранс**
 
-https://yandex.com/maps/org/232844596737 · [Ссылка](<https://amtrans.am/ru>) · [+37494020285](tel:+37494020285) · [+37494893233](tel:+37494893233)
+https://yandex.com/maps/org/232844596737 · <https://amtrans.am/ru> · [+37494020285](tel:+37494020285) · [+37494893233](tel:+37494893233)
 
 РФ
 
@@ -728,7 +728,7 @@ https://yandex.com/maps/org/232844596737 · [Ссылка](<https://amtrans.am/r
 
 **Express Courier**
 
-[Ссылка](<https://exco.am>) · [+37441511515](tel:+37441511515)
+<https://exco.am> · [+37441511515](tel:+37441511515)
 
 РФ
 

@@ -10,22 +10,103 @@ title: "Туризм"
 
 ## Места для туристов
 
-- [Bar B.Q.](/contacts/food/#contact-289) — Кафе, Фастфуд
-- [Poodle Coffee](/contacts/food/#contact-189) — Кафе
-- [Shamam's Macarons](/contacts/food/#contact-173) — Кафе
-- [Viewpoint Cafe / Boo Cafe](/contacts/food/#contact-172) — Кафе
-- [Forest 1961 Boutique Hotel & Restaurant](/contacts/food/#contact-263) — Ресторан
-- [Joy Cafe](/contacts/food/#contact-278) — Ресторан
-- [Salori](/contacts/food/#contact-192) — Ресторан
-- [Ботанический сад, Артек](/contacts/leisure/#contact-283) — Достопримечательность / Туризм, Досуг
-- [Zeppelin](/contacts/leisure/#contact-290) — Бар
-- [Дом-музей Степана Зоряна](/contacts/leisure/#contact-225) — Музей
-- [Краеведческий музей Лори-Памбака](/contacts/leisure/#contact-224) — Музей
-- [Музей изобразительных искусств](/contacts/leisure/#contact-226) — Музей
-- [Кжер — магазин винтажной мелочёвки](/contacts/leisure/#contact-285) — Достопримечательность / Туризм
-- [Русская Православная Церковь](/contacts/leisure/#contact-235) — Достопримечательность / Туризм
-- [Храм Пресвятой Богородицы (Старая Церковь)](/contacts/leisure/#contact-282) — Достопримечательность / Туризм
-- [Церковь Святого Григора Нарекаци](/contacts/leisure/#contact-284) — Достопримечательность / Туризм
+- <span id="contact-289"></span>**Bar B.Q.** — Кафе, Фастфуд · 💯 Рекомендуем, 🥖 Хорошая шаурма
+
+  Тигран Мец, 36 · [На карте](<https://yandex.com/maps/org/bar_b_q_vanadzor/171378021289>) · <https://www.instagram.com/barbq.evn> · [+37441333022](tel:+37441333022)
+
+- <span id="contact-189"></span>**Poodle Coffee** — Кафе · 💯 Рекомендуем · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/94429436567>) · <https://instagram.com/poodle__coffee>
+
+- <span id="contact-173"></span>**Shamam's Macarons** — Кафе · 💯 Рекомендуем · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/180319484829>)
+
+- <span id="contact-172"></span>**Viewpoint Cafe / Boo Cafe** — Кафе · 💯 Рекомендуем · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/90335937892>)
+
+  Кафе на горе с видом на город. Сама еда подороже, чем в других местах, но вид того стоит. Расположено на отшибе и дорога туда слегка странная, это нормально, вы не заблудились, продолжайте идти по навигации.
+
+  Организуют концерты, сеты электронной музыки и другие ивенты.
+
+  Рядом велопарк [Boo Mountain Bike Park](/transport/directory/#service-36)
+
+- <span id="contact-263"></span>**Forest 1961 Boutique Hotel & Restaurant** — Ресторан · 💯 Рекомендуем
+
+  [На карте](<https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031>) · <https://forest1961.am/home>
+
+  Посещение парка при ресторане платное, 1000 драм
+
+- <span id="contact-278"></span>**Joy Cafe** — Ресторан · 💯 Рекомендуем · Для туристов
+
+  [На карте](<https://maps.app.goo.gl/1QcSVHDoB8hbJLZM8>) · <https://www.instagram.com/joycafe.am>
+
+  >
+  >
+  >
+  > 27.05.2026 [https://t.me/chatvanadzor/53286](https://t.me/chatvanadzor/53286)
+  >
+  > В общем отзыв: чикен бургер был хорош, фрай тоже очень даже. Интересно, как у них бургер с говядиной и пастой. Подали с перчатками, так что по сервису всё 10/10. Моя рекомендация - если сомневаетесь, стоит обязательно зайти, я вышел очень довольный.
+  >
+  > Дисклеймер: я не гурман, скорее даже наоборот, но между вкусно и не вкусно это прям вкусно
+  >
+
+- <span id="contact-192"></span>**Salori** — Ресторан · 💯 Рекомендуем · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/122700398354>) · <https://instagram.com/salori_restaurant>
+
+  Европейская кухня, живая музыка
+
+- <span id="contact-283"></span>**Ботанический сад, Артек** — Достопримечательность / Туризм, Досуг · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/vanadzori_busabanakan_aygi/15134161904>)
+
+  От Ботсада можно подняться до заброшенного лагеря Артек [https://maps.app.goo.gl/kRaG4jmta2FFzxhi8](https://maps.app.goo.gl/kRaG4jmta2FFzxhi8)
+
+- <span id="contact-290"></span>**Zeppelin** — Бар · 💯 Рекомендуем
+
+  пр. Тигран Мец, 20/1 · [На карте](<https://yandex.com/maps/-/CTvVu21e>) · <https://www.instagram.com/zeppubarmenia> · [+37498279193](tel:+37498279193)
+
+- <span id="contact-225"></span>**Дом-музей Степана Зоряна** — Музей · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/169398258787>)
+
+  На заднем дворе бывают мероприятия с костром и танцами
+
+- <span id="contact-224"></span>**Краеведческий музей Лори-Памбака** — Музей · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/103916646397>)
+
+  Есть много ковров, древние карасы и хачкары
+
+  1000 драм
+
+- <span id="contact-226"></span>**Музей изобразительных искусств** — Музей · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/216178227470>)
+
+  Есть постоянная экспозиция и регулярно проходят временные
+
+- <span id="contact-285"></span>**Кжер — магазин винтажной мелочёвки** — Достопримечательность / Туризм · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/200664516338>)
+
+- <span id="contact-235"></span>**Русская Православная Церковь** — Достопримечательность / Туризм · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/10214136611>) · <https://t.me/RusChurchArmenia> · [+37496183333](tel:+37496183333)
+
+  В Telegram расписание богослужений
+
+  +37496183333 — отец Галактион
+
+- <span id="contact-282"></span>**Храм Пресвятой Богородицы (Старая Церковь)** — Достопримечательность / Туризм · Для туристов
+
+  <https://yandex.com/maps/org/surb_astvatsamor_tachar/223522795426>
+
+- <span id="contact-284"></span>**Церковь Святого Григора Нарекаци** — Достопримечательность / Туризм · Для туристов
+
+  [На карте](<https://yandex.com/maps/org/surb_grigor_narekatsi_yekeghetsi/223139339532>)
 
 - площадь Айка
 - вокзал

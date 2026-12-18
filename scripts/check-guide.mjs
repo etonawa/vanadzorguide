@@ -6,7 +6,10 @@ const pages = new Map(),
   links = [],
   images = [],
   external = new Set();
-let records = 0,
+const inline = new Set(),
+  directory = new Set(),
+  services = new Set();
+let placements = 0,
   routes = 0;
 const origin = 'https://guide.invalid';
 for (const file of readdirSync('dist', { recursive: true })) {
@@ -26,9 +29,23 @@ for (const file of readdirSync('dist', { recursive: true })) {
       (node.attrs ?? []).map((a) => [a.name, a.value]),
     );
     if (attrs.id) {
-      if (/^(contact|service)-\d+$/.test(attrs.id)) {
+      if (/^(contact|service)-\d+(-\d+)?$/.test(attrs.id)) {
         assert(!ids.has(attrs.id), attrs.id);
-        records++;
+        if (attrs.id.startsWith('service-')) services.add(attrs.id);
+        else {
+          const key = attrs.id.split('-').slice(0, 2).join('-');
+          assert.equal(node.tagName, 'span', path);
+          assert(
+            node.parentNode.tagName === 'li' ||
+              node.parentNode.parentNode.tagName === 'li',
+            path + ' ' + attrs.id,
+          );
+          if (path === '/contacts/') directory.add(key);
+          else {
+            inline.add(key);
+            placements++;
+          }
+        }
       }
       ids.add(attrs.id);
     }
@@ -58,14 +75,24 @@ const index = JSON.parse(
   readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'),
 );
 assert.equal(index.languages.ru.page_count, pages.size);
+for (const key of directory)
+  assert(!inline.has(key), 'Duplicate directory entry ' + key);
 assert(
-  records >= 394 && routes >= 23 && images.length >= 2,
+  inline.size >= 272 &&
+    placements >= 297 &&
+    inline.size + directory.size >= 323 &&
+    services.size >= 70 &&
+    routes >= 23 &&
+    images.length >= 2,
   'Missing directory records, schedule rows or images',
 );
 console.log({
   pages: pages.size,
   localLinks: links.length,
-  records,
+  placements,
+  inline: inline.size,
+  additional: directory.size,
+  services: services.size,
   routes,
   images: images.length,
 });

@@ -91,33 +91,19 @@ for (const f of full)
     html.find((g) => g.id === f.id && g.path.endsWith('.csv')).body,
   );
 
-const categories = {
-  Медицина: 'medicine',
-  Госуслуги: 'government',
-  'Мастера и услуги': 'services',
-  Досуг: 'leisure',
-  Еда: 'food',
-  Гостиницы: 'hotels',
-  Транспорт: 'transport',
-  '': 'other',
-};
-const groups = new Map();
+const directory = [];
+const carriers = [];
 const records = new Map();
 function bind(index, table) {
   const folder = basename(full[index].path).split(' ' + full[index].id)[0];
   const files = cards.filter((f) => f.path.split('/')[1] === folder);
   for (const [i, r] of table.entries()) {
     const name = (r.Заголовок || r.Name).trim();
-    const group =
-      index === 2
-        ? 'transport/directory'
-        : 'contacts/' + categories[r.Категория];
-    assert(!group.includes('undefined'));
+    const group = index === 2 ? 'transport/directory' : 'contacts';
     const anchor = (index === 2 ? 'service-' : 'contact-') + (i + 1);
     const url = '/' + group + '/#' + anchor;
     const item = { r, name, anchor, url };
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push(item);
+    (index === 2 ? carriers : directory).push(item);
     let matches = files.filter((f) => title(f) === name);
     if (matches.length > 1)
       matches = matches.filter((f) =>
@@ -129,6 +115,7 @@ function bind(index, table) {
     if (matches.length) {
       const f = matches[0];
       assert(!records.has(f.id), name);
+      item.file = f.path;
       records.set(f.id, item);
       paths[f.path] = url;
       item.note = notes(f);
@@ -175,7 +162,7 @@ const rootLinks = {
   'информацией для родителей': 'children',
   'раздел аренды': 'housing',
   'раздел грузоперевозок': 'transport/directory',
-  'список отелей': 'contacts/hotels',
+  'список отелей': 'housing/#hotels',
   'междугородних сборных такси': 'transport/directory',
   'теннисная академия': 'leisure',
   ссылка: 'housing',
@@ -183,7 +170,10 @@ const rootLinks = {
   'адрес для открытия ИП': 'documents',
   'таблица контактов': 'contacts',
 };
+const [intro, ...parts] = root.body.split(/^## /m);
+assert.equal(parts.length, sections.length);
 const views = new Map();
+const occurrences = new Map();
 const used = new Set();
 let placements = 0;
 for (const f of md.filter((f) => basename(f.path).startsWith('Untitled '))) {
@@ -198,23 +188,40 @@ for (const f of md.filter((f) => basename(f.path).startsWith('Untitled '))) {
   );
   const list = rows(f);
   assert.equal(ids.length, list.length);
+  const slug =
+    source === tour
+      ? 'tourism'
+      : sections[parts.findIndex((part) => part.includes(f.id))];
+  assert(slug, f.path);
   views.set(
     f.id,
-    ids
-      .map((id, i) => {
-        const item = records.get(id);
-        assert.equal(item.name, list[i].Заголовок.trim());
+    ids.map((id, i) => {
+      const item = records.get(id);
+      assert.equal(item.name, list[i].Заголовок.trim());
+      // Resolve every destination before rendering cross-references in notes.
+      if (!used.has(id)) {
+        item.url = '/' + slug + '/#' + item.anchor;
+        paths[item.file] = item.url;
         used.add(id);
-        placements++;
-        const kind = list[i].Подкатегория;
-        return (
-          '- [' + item.name + '](' + item.url + ')' + (kind ? ' — ' + kind : '')
-        );
-      })
-      .join('\n'),
+      }
+      const key = slug + '/' + item.anchor;
+      const n = (occurrences.get(key) ?? 0) + 1;
+      occurrences.set(key, n);
+      placements++;
+      return { item, anchor: item.anchor + (n === 1 ? '' : '-' + n) };
+    }),
   );
 }
 assert.deepEqual([views.size, placements, used.size], [22, 297, 272]);
+const pointer = directory.find(
+  (item) =>
+    item.r.Категория === 'Транспорт' && item.r.Ссылка.includes(full[2].id),
+);
+assert(pointer?.file);
+pointer.url = paths[pointer.file] = '/transport/directory/';
+const remaining = directory.filter((item) => item.url.startsWith('/contacts/'));
+assert.equal(remaining.length, 51);
+
 function rewrite(text, slug) {
   return text.replace(
     /(!?)\[([^\]\n]*)\]\(((?:[^()\n]|\([^()\n]*\))+)\)/g,
@@ -228,7 +235,13 @@ function rewrite(text, slug) {
       if (views.has(id)) {
         paths[md.find((f) => f.id === id).path] =
           slug === 'index' ? '/' : '/' + slug + '/';
-        return views.get(id);
+        const list = views
+          .get(id)
+          .map(({ item, anchor }) => entry(item, slug, anchor))
+          .join('\n\n');
+        return slug === 'housing'
+          ? '<div id="hotels"></div>\n\n## Гостиницы\n\n' + list
+          : list;
       }
       let url = targets.get(id) || records.get(id)?.url;
       if (id === root.id) {
@@ -249,16 +262,12 @@ function rewrite(text, slug) {
 function field(label, value) {
   if (!value) return '';
   if (value.includes('etonawa.notion.site/')) return '';
-  if (/^https?:\/\/\S+$/.test(value)) return '[' + label + '](<' + value + '>)';
+  if (/^https?:\/\/\S+$/.test(value))
+    return label === 'Ссылка' ? '<' + value + '>' : '[' + label + '](<' + value + '>)';
   if (/^\+?\d{6,}$/.test(value)) return '[' + value + '](tel:' + value + ')';
   return value.trim();
 }
-function card({ r, name, anchor, note }, slug) {
-  const tags = [
-    (r.Подкатегория || r.Категория).split(', ').slice(1).join(', '),
-    r.Метки,
-    r['Для туристов'] === 'Yes' && 'Для туристов',
-  ];
+function details({ r, note }, slug) {
   const info = [
     r.Адрес,
     field('На карте', r.Локация),
@@ -270,35 +279,63 @@ function card({ r, name, anchor, note }, slug) {
       .map((k) => field(k, r[k])),
   ];
   return [
-    '<div id="' + anchor + '"></div>\n\n**' + name + '**',
-    tags.filter(Boolean).join(' · '),
     info.filter(Boolean).join(' · '),
     r.Детали,
     r.Цены,
     note && rewrite(note, slug),
-  ]
-    .filter(Boolean)
-    .join('\n\n');
+  ].filter(Boolean);
 }
-const directory = [];
-for (const [slug, items] of groups) {
-  const name =
-    slug === 'transport/directory'
-      ? 'Транспорт и доставка'
-      : items[0].r.Категория || 'Прочее';
-  const buckets = Map.groupBy(
-    items,
-    ({ r }) => (r.Подкатегория || (r.Name && r.Категория) || '').split(', ')[0],
+function entry(item, slug, anchor = item.anchor) {
+  const { r, name } = item;
+  const tags = [
+    r.Подкатегория,
+    r.Метки,
+    r['Для туристов'] === 'Yes' && 'Для туристов',
+  ].filter(Boolean);
+  const heading =
+    '<span id="' +
+    anchor +
+    '"></span>**' +
+    name +
+    '**' +
+    (tags.length ? ' — ' + tags.join(' · ') : '');
+  const [info, ...extra] = details(item, slug);
+  const content = [heading, info, ...extra].filter(Boolean).join('\n\n');
+  return '- ' + content.replace(/\n(?=.)/g, '\n  ');
+}
+const otherContacts = [
+  'Здесь собраны дополнительные контакты, которые не вошли в тематические разделы гида.',
+];
+for (const [category, items] of Map.groupBy(
+  remaining,
+  (item) => item.r.Категория,
+)) {
+  otherContacts.push(
+    '## ' + category,
+    items.map((item) => entry(item, 'contacts')).join('\n\n'),
   );
-  let content = '';
-  for (const [category, subset] of buckets) {
-    if (category) content += '## ' + category + '\n\n';
-    content +=
-      subset.map((item) => card(item, slug)).join('\n\n---\n\n') + '\n\n';
-  }
-  article(slug, name, content);
-  directory.push('- [' + name + '](/' + slug + '/) — ' + items.length);
 }
+const transportSections = [];
+for (const [category, items] of Map.groupBy(
+  carriers,
+  (item) => item.r.Категория.split(', ')[0],
+)) {
+  const blocks = items.map((item) =>
+    [
+      '<div id="' + item.anchor + '"></div>\n\n**' + item.name + '**',
+      item.r.Категория.split(', ').slice(1).join(', '),
+      ...details(item, 'transport/directory'),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
+  );
+  transportSections.push('## ' + category, blocks.join('\n\n---\n\n'));
+}
+article(
+  'transport/directory',
+  'Транспорт и доставка',
+  transportSections.join('\n\n'),
+);
 const cols = [
   'Направление',
   'Время выезда',
@@ -356,7 +393,8 @@ article(
     .split('\n')
     .slice(1)
     .map((line) => rewrite(line, 'changes'))
-    .join('\n'),
+    .join('\n')
+    .replace('Добавлена [ссылка](/housing/) на чат по поиску коливинга', 'На странице [/housing/](/housing/) добавлена ссылка на чат по поиску коливинга'),
 );
 const tourism = tour.body
   .split('\n')
@@ -369,12 +407,13 @@ const tourism = tour.body
   )
   .replace('вне Ванадзора', '## Вне Ванадзора');
 article('tourism', 'Туризм', rewrite(tourism, 'tourism'));
-const [intro, ...parts] = root.body.split(/^## /m);
-assert.equal(parts.length, sections.length);
 const nav = [];
 for (const [i, part] of parts.entries()) {
   const slug = sections[i];
-  const name = part.split('\n')[0].replace('🚧 ', '').trim();
+  const name =
+    slug === 'contacts'
+      ? 'Справочник'
+      : part.split('\n')[0].replace('🚧 ', '').trim();
   nav.push('- [' + name + '](/' + slug + '/)');
   let content = part
     .slice(part.indexOf('\n'))
@@ -399,16 +438,10 @@ for (const [i, part] of parts.entries()) {
         '## Что делать, если сжигают листья',
         '<div id="leaves"></div>\n\n## Что делать, если сжигают листья',
       );
-  if (slug === 'contacts')
-    content =
-      content
-        .split('[Контакты и база знаний]')[0]
-        .replace(
-          'а здесь стоит ссылка на общую неотфильтрованную базу данных',
-          'а здесь собраны все категории',
-        ) +
-      '\n' +
-      directory.join('\n');
+  if (slug === 'contacts') {
+    article(slug, name, otherContacts.join('\n\n'));
+    continue;
+  }
   if (slug === 'help') content = content.replace(/^https?:/gm, '- $&');
   article(slug, name, rewrite(content, slug));
 }

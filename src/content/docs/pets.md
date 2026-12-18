@@ -4,13 +4,35 @@ title: "Животные"
 
 В Ванадзоре есть ветеринарная клиника «Шунн у Катун», основанная релокантами — их [адрес](https://yandex.com/maps/org/161597163350) и [сайт](https://shunnukatun.am).
 
-- [Ветеринарная клиника Шунн у Катун](/contacts/services/#contact-268)
-- [Zoo Market](/contacts/services/#contact-259)
-- [Зоомагазин](/contacts/services/#contact-261)
-- [Зоомагазин Antarain Dzayner](/contacts/services/#contact-260)
-- [Зоомагазин Bonm Ascota](/contacts/services/#contact-258)
-- [Кинолог Йоль (Ольга Беренцева)](/contacts/services/#contact-269)
-- [Магазин](/contacts/services/#contact-262)
+- <span id="contact-268"></span>**Ветеринарная клиника Шунн у Катун** — Уход за животными · 💯 Рекомендуем
+
+  [На карте](<https://yandex.com/maps/org/161597163350>) · <https://shunnukatun.am>
+
+- <span id="contact-259"></span>**Zoo Market** — Уход за животными
+
+  [На карте](<https://yandex.com/maps/org/83727697304>)
+
+- <span id="contact-261"></span>**Зоомагазин** — Уход за животными
+
+  [На карте](<https://yandex.com/maps/org/243959519261>)
+
+- <span id="contact-260"></span>**Зоомагазин Antarain Dzayner** — Уход за животными
+
+  [На карте](<https://yandex.com/maps/org/27702919185>)
+
+- <span id="contact-258"></span>**Зоомагазин Bonm Ascota** — Уход за животными
+
+  [На карте](<https://yandex.com/maps/org/187851172957>)
+
+  Есть доставка по телефону
+
+- <span id="contact-269"></span>**Кинолог Йоль (Ольга Беренцева)** — Уход за животными
+
+  [На карте](<https://t.me/canis_shamanis>) · <https://www.instagram.com/kinolog.lori>
+
+- <span id="contact-262"></span>**Магазин** — Уход за животными
+
+  [На карте](<https://yandex.com/maps/org/23299910553>)
 
 В Ванадзоре существует проблема бродячих животных — на улицах много бездомных собак и немного кошек, многие из которых не стерилизованы и не чипированы. Есть [группа инициативных жителей города](https://t.me/pethelpvanadzor), которая занимается этой проблемой. Подавляющее большинство местных уличных собак доброжелательны, прикормлены и будут ходить за вами хвостом, чтобы вы их кормили и чесали. Тем не менее, для агрессивных собак стоит носить с собой ультразвуковое устройство или электрошокер (собаки боятся его звука). Или просто держать расстояние и спокойно уходить.
 

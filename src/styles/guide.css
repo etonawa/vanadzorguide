@@ -1,11 +1,72 @@
-.sl-markdown-content :is([id^="contact-"], [id^="service-"], #leaves) {
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist/wght-italic.css';
+
+:root {
+  --sl-font: 'Geist Variable';
+}
+
+/* The Notion export uses #37352f for both text and underlined links. */
+:root[data-theme='light'] {
+  --sl-color-white: #37352f;
+  --sl-color-gray-1: #37352f;
+  --sl-color-gray-2: #37352f;
+  --sl-color-gray-3: #625f59;
+  --sl-color-gray-4: #85837e;
+  --sl-color-gray-5: #cfceca;
+  --sl-color-gray-6: #efefed;
+  --sl-color-gray-7: #f7f7f5;
+  --sl-color-accent: #37352f;
+  --sl-color-accent-high: #37352f;
+  --sl-color-accent-low: #efefed;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-black: #191919;
+  --sl-color-gray-1: #eeeeec;
+  --sl-color-gray-2: #dededc;
+  --sl-color-gray-3: #aaa9a6;
+  --sl-color-gray-4: #777673;
+  --sl-color-gray-5: #40403e;
+  --sl-color-gray-6: #242424;
+  --sl-color-accent: #dededc;
+  --sl-color-accent-high: #eeeeec;
+  --sl-color-accent-low: #30302f;
+}
+
+:root[data-theme] {
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-blue: var(--sl-color-accent);
+  --sl-color-blue-low: var(--sl-color-accent-low);
+  --sl-color-blue-high: var(--sl-color-accent-high);
+}
+
+.sl-markdown-content a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.sl-markdown-content a:hover {
+  text-decoration-color: currentColor;
+}
+
+.sl-markdown-content :is([id^="contact-"], [id^="service-"], #leaves, #hotels) {
   scroll-margin-top: calc(var(--sl-nav-height) + 2rem);
 }
 
+.sl-markdown-content span:target + strong,
 .sl-markdown-content div:target + p > strong {
   color: var(--sl-color-text-accent);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+.sl-markdown-content li:has(> p > span[id^="contact-"]) {
+  padding-block: 0.45rem;
+}
+
+.sl-markdown-content li:has(> p > span[id^="contact-"]) > p + p {
+  margin-top: 0.25rem;
 }
 
 .sl-markdown-content a {

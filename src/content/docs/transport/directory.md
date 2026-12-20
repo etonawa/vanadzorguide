@@ -458,7 +458,7 @@ https://vanarent.am · https://t.me/Tiger0033 · [+374 98 125188](tel:+374981251
 <div id="service-36"></div>
 
 ### Boo Mountain Bike Park
-[Яндекс.Карты](https://yandex.com/maps/org/26634366325) · [Сайт](https://www.boopark.am/) · [Instagram](https://www.instagram.com/boomtbpark) · [Facebook](https://www.facebook.com/Boomountainbikepark) · [+374 33 808069](tel:+37433808069)
+[Яндекс Карты](https://yandex.com/maps/org/26634366325) · [Сайт](https://www.boopark.am/) · [Instagram](https://www.instagram.com/boomtbpark) · [Facebook](https://www.facebook.com/Boomountainbikepark) · [+374 33 808069](tel:+37433808069)
 
 ---
 
@@ -714,7 +714,7 @@ https://www.cdek.ru/ru
 <div id="service-63"></div>
 
 ### Амтранс
-[Яндекс.Карты](https://yandex.com/maps/org/232844596737) · ул. Мясникяна, 18Б · [Сайт](https://amtrans.am/ru) · [+374 94 020285](tel:+37494020285) · [+374 94 893233](tel:+37494893233) · [+374 94 893333](tel:+37494893333)
+[Яндекс Карты](https://yandex.com/maps/org/232844596737) · ул. Мясникяна, 18Б · [Сайт](https://amtrans.am/ru) · [+374 94 020285](tel:+37494020285) · [+374 94 893233](tel:+37494893233) · [+374 94 893333](tel:+37494893333)
 
 РФ
 

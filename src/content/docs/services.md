@@ -38,17 +38,17 @@ next: false
   В Ванадзор доставляют каждый вторник и пятницу
 
 ### Loft — коворкинг<span id="contact-238"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/37978917509) · пр. Тиграна Меца, 24 · [Instagram](http://instagram.com/loft.vanadzor) · [Facebook](https://www.facebook.com/112965448047143) · [+374 41 408835](tel:+37441408835)
+[Яндекс Карты](https://yandex.com/maps/org/37978917509) · пр. Тиграна Меца, 24 · [Instagram](http://instagram.com/loft.vanadzor) · [Facebook](https://www.facebook.com/112965448047143) · [+374 41 408835](tel:+37441408835)
 
 Услуги
 
 ### Mega Profile — закаливание стекла<span id="contact-267"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/201525457642) · ул. Степана Зоряна, 15 · [+374 94 020685](tel:+37494020685)
+[Яндекс Карты](https://yandex.com/maps/org/201525457642) · ул. Степана Зоряна, 15 · [+374 94 020685](tel:+37494020685)
 
 Услуги
 
 ### Optimist — печать, типография<span id="contact-68"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/156826853632) · пр. Тиграна Меца, 63 · [+374 77 404051](tel:+37477404051)
+[Яндекс Карты](https://yandex.com/maps/org/156826853632) · пр. Тиграна Меца, 63 · [+374 77 404051](tel:+37477404051)
 
 Услуги
 
@@ -62,7 +62,7 @@ next: false
 
 - <span id="contact-153"></span>**Изготовление ключей, Эдгар** — Услуги
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5gT0YBQFpqfXRwc3hrZw==) · [+374 98 046151](tel:+37498046151)
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5gT0YBQFpqfXRwc3hrZw==) · [+374 98 046151](tel:+37498046151)
 
 - <span id="contact-104"></span>**Изготовление мебели, Владик** — Услуги
 
@@ -71,12 +71,12 @@ next: false
   По отзывам, стаж больше 15 лет
 
 ### Мир Ткани — пошив постельного белья<span id="contact-105"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/40787963307) · ул. Григора Лусаворича, 50/17
+[Яндекс Карты](https://yandex.com/maps/org/40787963307) · ул. Григора Лусаворича, 50/17
 
 Услуги
 
 ### Нарезка стекол и зеркал<span id="contact-266"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/stekolnaya/100972436798) · ул. Ширванзаде, 3
+[Яндекс Карты](https://yandex.com/maps/org/stekolnaya/100972436798) · ул. Ширванзаде, 3
 
 Услуги
 
@@ -93,7 +93,7 @@ next: false
   [instagram.com/ra_tattoo._](https://instagram.com/ra_tattoo._)
 
 ### Хельсинкская Гражданская Ассамблея — правозащита<span id="contact-274"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/231553003204) · пр. Тиграна Меца, 59 · [Сайт](https://hcav.am/en/) · [+374 322 42268](tel:+37432242268)
+[Яндекс Карты](https://yandex.com/maps/org/231553003204) · пр. Тиграна Меца, 59 · [Сайт](https://hcav.am/en/) · [+374 322 42268](tel:+37432242268)
 
 Услуги, Учреждения
 
@@ -143,12 +143,12 @@ next: false
 ## Ремонт
 
 ### Ремонт компьютеров, техника б/у<span id="contact-137"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/patchenahanum/230619589203) · пр. Тиграна Меца, 34/9-12 · [+374 93 840012](tel:+37493840012) · [+374 99 840012](tel:+37499840012)
+[Яндекс Карты](https://yandex.com/maps/org/patchenahanum/230619589203) · пр. Тиграна Меца, 34/9-12 · [+374 93 840012](tel:+37493840012) · [+374 99 840012](tel:+37499840012)
 
 Ремонт электроники · 💯 Рекомендуем
 
 ### Red Mobile — ремонт телефонов, компьютеров и электроники<span id="contact-135"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/149108719669) · пр. Тиграна Меца, 65A · [+374 95 866662](tel:+37495866662)
+[Яндекс Карты](https://yandex.com/maps/org/149108719669) · пр. Тиграна Меца, 65A · [+374 95 866662](tel:+37495866662)
 
 Ремонт электроники
 
@@ -157,7 +157,7 @@ next: false
   https://t.me/Repair_lab_vanadzor
 
 ### Ремонт телефонов, компьютеров и электроники<span id="contact-136"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/83975249912) · ул. Вардананц, 35Z · [+374 99 374484](tel:+37499374484) · [+374 55 314199](tel:+37455314199)
+[Яндекс Карты](https://yandex.com/maps/org/83975249912) · ул. Вардананц, 35Z · [+374 99 374484](tel:+37499374484) · [+374 55 314199](tel:+37455314199)
 
 Ремонт электроники
 
@@ -297,7 +297,7 @@ next: false
 ## Уход за собой
 
 ### Dr. Sara — массаж, косметология<span id="contact-112"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/dr_sara/87870673206) · ул. Мовсеса Хоренаци, 8 · [Instagram](https://www.instagram.com/dr.sara_aesthetic) · [Instagram 2](https://www.instagram.com/dr.sara_.vanadzor) · [Facebook](https://www.facebook.com/www.sara.cosmetology.center) · [+374 93 036906](tel:+37493036906) · [+374 96 036900](tel:+37496036900)
+[Яндекс Карты](https://yandex.com/maps/org/dr_sara/87870673206) · ул. Мовсеса Хоренаци, 8 · [Instagram](https://www.instagram.com/dr.sara_aesthetic) · [Instagram 2](https://www.instagram.com/dr.sara_.vanadzor) · [Facebook](https://www.facebook.com/www.sara.cosmetology.center) · [+374 93 036906](tel:+37493036906) · [+374 96 036900](tel:+37496036900)
 
 Уход за собой
 
@@ -312,12 +312,12 @@ next: false
   Доставка в Ванадзор 1500 драм
 
 ### Vanill Aesthetics Studio<span id="contact-80"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/167951776981) · Ереванское шоссе, 103А · [Instagram](https://www.instagram.com/vanill_aesthetics_studio/) · [+374 98 419030](tel:+37498419030)
+[Яндекс Карты](https://yandex.com/maps/org/167951776981) · Ереванское шоссе, 103А · [Instagram](https://www.instagram.com/vanill_aesthetics_studio/) · [+374 98 419030](tel:+37498419030)
 
 Уход за собой
 
 ### Барбер, Давид Погосян<span id="contact-125"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/173131769773) · пр. Тиграна Меца, 48 · [Instagram](https://www.instagram.com/barber_dav_ak) · [+374 93 210217](tel:+37493210217)
+[Яндекс Карты](https://yandex.com/maps/org/173131769773) · пр. Тиграна Меца, 48 · [Instagram](https://www.instagram.com/barber_dav_ak) · [+374 93 210217](tel:+37493210217)
 
 Уход за собой
 
@@ -360,11 +360,11 @@ next: false
 
 - <span id="contact-124"></span>**Мужские стрижки, Армен** — Уход за собой
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9iS0QHQFpqfXRwc39rZQ==) · [+374 91 023706](tel:+37491023706)
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9iS0QHQFpqfXRwc39rZQ==) · [+374 91 023706](tel:+37491023706)
 
 - <span id="contact-123"></span>**Парикмахер** — Уход за собой
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==)
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==)
 
 - <span id="contact-119"></span>**Парикмахер женский, в т.ч. с выездом, Эдита Погосян** — Уход за собой
 
@@ -380,7 +380,7 @@ next: false
 
 - <span id="contact-121"></span>**Салон красоты И. Саакян** — Уход за собой
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==) · https://www.instagram.com/i.sahakyan_beauty_space
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==) · https://www.instagram.com/i.sahakyan_beauty_space
 
 - <span id="contact-272"></span>**Татуировки, Ирина** — Услуги, Уход за собой
 
@@ -389,53 +389,53 @@ next: false
 ## Магазины
 
 ### Best Step — изготовление кожаной обуви<span id="contact-106"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/best_step/99692981539) · ул. Вардананц, 35Z
+[Яндекс Карты](https://yandex.com/maps/org/best_step/99692981539) · ул. Вардананц, 35Z
 
 Магазины, Ремонт прочее
 
 ### Domus — мебельный и строительный магазин<span id="contact-89"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/242826436867) · пр. Маршала Баграмяна, 60 · [Сайт](https://www.domus.am/) · [Instagram](https://www.instagram.com/domus_stores/) · [Facebook](https://www.facebook.com/domushipermarket/) · [+374 12 657657](tel:+37412657657)
+[Яндекс Карты](https://yandex.com/maps/org/242826436867) · пр. Маршала Баграмяна, 60 · [Сайт](https://www.domus.am/) · [Instagram](https://www.instagram.com/domus_stores/) · [Facebook](https://www.facebook.com/domushipermarket/) · [+374 12 657657](tel:+37412657657)
 
 Магазины
 
 ### Ferma — свежая курица, замороженные продукты<span id="contact-99"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/86723770361) · ул. Гарегина Нжде, 9/2 · [Facebook](https://www.facebook.com/profile.php?id=100090319869141)
+[Яндекс Карты](https://yandex.com/maps/org/86723770361) · ул. Гарегина Нжде, 9/2 · [Facebook](https://www.facebook.com/profile.php?id=100090319869141)
 
 Магазины
 
 ### Fish'ка — магазин морепродуктов<span id="contact-97"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/162654913834) · пр. Тиграна Меца, 48 · [+374 44 477400](tel:+37444477400) · [+374 44 733744](tel:+37444733744)
+[Яндекс Карты](https://yandex.com/maps/org/162654913834) · пр. Тиграна Меца, 48 · [+374 44 477400](tel:+37444477400) · [+374 44 733744](tel:+37444733744)
 
 Магазины
 
 ### Grifus — компьютерная техника, б/у, ремонт<span id="contact-90"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/grifus_computers/63106089114) · пр. Тиграна Меца, 32 · [Сайт](https://grifus.am) · [Facebook](https://www.facebook.com/grifusarmenia) · [+374 94 130170](tel:+37494130170) · [+374 99 130170](tel:+37499130170) · [+374 55 250850](tel:+37455250850)
+[Яндекс Карты](https://yandex.com/maps/org/grifus_computers/63106089114) · пр. Тиграна Меца, 32 · [Сайт](https://grifus.am) · [Facebook](https://www.facebook.com/grifusarmenia) · [+374 94 130170](tel:+37494130170) · [+374 99 130170](tel:+37499130170) · [+374 55 250850](tel:+37455250850)
 
 Магазины
 
 ### Kamila — пекарня и домашние пельмени<span id="contact-100"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/235722959216) · ул. Усанохакан, 12-6
+[Яндекс Карты](https://yandex.com/maps/org/235722959216) · ул. Усанохакан, 12-6
 
 Магазины
 
 ### Lara — материалы для рукоделия<span id="contact-83"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/50645441471) · пр. Тиграна Меца, 75
+[Яндекс Карты](https://yandex.com/maps/org/50645441471) · пр. Тиграна Меца, 75
 
 Магазины
 
 ### Lusia Food — замороженные полуфабрикаты<span id="contact-101"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/115771753004) · пр. Тиграна Меца, 8 · [Сайт](https://lusiafood.am/ru) · [Сайт 2](https://lusiafood.am/hy) · [+374 77 848429](tel:+37477848429) · [+374 94 400760](tel:+37494400760) · [+374 98 840760](tel:+37498840760)\
-[Яндекс.Карты](https://yandex.com/maps/org/187871902710) · пр. Тиграна Меца, 46 · [Сайт](https://lusiafood.am/ru) · [+374 77 848429](tel:+37477848429)
+[Яндекс Карты](https://yandex.com/maps/org/115771753004) · пр. Тиграна Меца, 8 · [Сайт](https://lusiafood.am/ru) · [Сайт 2](https://lusiafood.am/hy) · [+374 77 848429](tel:+37477848429) · [+374 94 400760](tel:+37494400760) · [+374 98 840760](tel:+37498840760)\
+[Яндекс Карты](https://yandex.com/maps/org/187871902710) · пр. Тиграна Меца, 46 · [Сайт](https://lusiafood.am/ru) · [+374 77 848429](tel:+37477848429)
 
 Магазины
 
 ### My Boots — обувь<span id="contact-86"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/12441160953) · пр. Тиграна Меца, 77
+[Яндекс Карты](https://yandex.com/maps/org/12441160953) · пр. Тиграна Меца, 77
 
 Магазины
 
 ### Ocean Fish — магазин морепродуктов<span id="contact-96"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/211767787633) · ул. Вардананц, 49 · [+374 99 977797](tel:+37499977797)
+[Яндекс Карты](https://yandex.com/maps/org/211767787633) · ул. Вардананц, 49 · [+374 99 977797](tel:+37499977797)
 
 Магазины
 
@@ -448,7 +448,7 @@ next: false
   Лусаворича, 29 · https://www.instagram.com/totalvanadzor
 
 ### Uno Shoes — обувь<span id="contact-87"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/6890309184) · пр. Тиграна Меца, 67Б · [Сайт](http://www.uno.am/) · [+374 60 529903](tel:+37460529903)
+[Яндекс Карты](https://yandex.com/maps/org/6890309184) · пр. Тиграна Меца, 67Б · [Сайт](http://www.uno.am/) · [+374 60 529903](tel:+37460529903)
 
 Магазины
 
@@ -457,7 +457,7 @@ next: false
   https://www.instagram.com/partyshop_vanadzor · [+374 98 760668](tel:+37498760668)
 
 ### Компьютерные столы на заказ, Овик<span id="contact-92"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/mebel/180068521414) · ул. Вардананц, 43 · [+374 99 999355](tel:+37499999355)
+[Яндекс Карты](https://yandex.com/maps/org/mebel/180068521414) · ул. Вардананц, 43 · [+374 99 999355](tel:+37499999355)
 
 Магазины
 
@@ -465,38 +465,38 @@ next: false
 
 - <span id="contact-85"></span>**Материалы для рукоделия** — Магазины
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSEYAQFpqfXRxeHlhZQ==)
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSEYAQFpqfXRxeHlhZQ==)
 
 - <span id="contact-84"></span>**Материалы для рукоделия, ткани** — Магазины
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSUwFQFpqfXRxeXhjZg==)
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5iSUwFQFpqfXRxeXhjZg==)
 
 ### МушМар — компьютерная техника<span id="contact-94"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/12806054969) · ул. Гарегина Нжде, 11 · [+374 322 44510](tel:+37432244510)
+[Яндекс Карты](https://yandex.com/maps/org/12806054969) · ул. Гарегина Нжде, 11 · [+374 322 44510](tel:+37432244510)
 
 Магазины
 
 ### Пастель — постельные принадлежности<span id="contact-91"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/223788902510) · ул. Григора Лусаворича, 49 · [+374 322 21811](tel:+37432221811) · [+374 55 950953](tel:+37455950953)
+[Яндекс Карты](https://yandex.com/maps/org/223788902510) · ул. Григора Лусаворича, 49 · [+374 322 21811](tel:+37432221811) · [+374 55 950953](tel:+37455950953)
 
 Магазины
 
 ### Рыбный магазин<span id="contact-98"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/8601063622) · ул. Ованеса Туманяна, 4
+[Яндекс Карты](https://yandex.com/maps/org/8601063622) · ул. Ованеса Туманяна, 4
 
 Магазины
 
 - <span id="contact-103"></span>**Травы и специи** — Магазины
 
-  [Яндекс.Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hS0YPQFpqfXRwcH9qZQ==)
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hS0YPQFpqfXRwcH9qZQ==)
 
 ### Универмаг, Мари (бытовые товары), Идеал (стройматериалы)<span id="contact-93"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/42605580581) · пр. Тиграна Меца, 81
+[Яндекс Карты](https://yandex.com/maps/org/42605580581) · пр. Тиграна Меца, 81
 
 Магазины
 
 ### Флейта — музыкальные инструменты<span id="contact-95"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/124052382951) · ул. Мясникяна, 18Д · [Facebook](https://www.facebook.com/fleytaerjshtakanxanut) · [+374 93 926928](tel:+37493926928)
+[Яндекс Карты](https://yandex.com/maps/org/124052382951) · ул. Мясникяна, 18Д · [Facebook](https://www.facebook.com/fleytaerjshtakanxanut) · [+374 93 926928](tel:+37493926928)
 
 Магазины
 
@@ -551,7 +551,7 @@ next: false
   [+374 98 524903](tel:+37498524903)
 
 ### Химчистка<span id="contact-78"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/2767992956) · пр. Тиграна Меца, 11 · [Сайт](https://radiance.am/hy) · [+374 93 360913](tel:+37493360913)
+[Яндекс Карты](https://yandex.com/maps/org/2767992956) · пр. Тиграна Меца, 11 · [Сайт](https://radiance.am/hy) · [+374 93 360913](tel:+37493360913)
 
 Клининг
 

@@ -13,7 +13,7 @@ next: false
 - https://viva.foundation/donorstvo-krovi/
 
 ### Центр Орран
-[Яндекс.Карты](https://yandex.com/maps/org/orran_center/15309860321/) · пр. Тиграна Меца, 4/1 · [Сайт](http://orran.am/) · [Сайт 2](http://www.orran.am/vanadzor-center) · [Facebook](https://www.facebook.com/265139164142570) · [+374 322 45598](tel:+37432245598)
+[Яндекс Карты](https://yandex.com/maps/org/orran_center/15309860321/) · пр. Тиграна Меца, 4/1 · [Сайт](http://orran.am/) · [Сайт 2](http://www.orran.am/vanadzor-center) · [Facebook](https://www.facebook.com/265139164142570) · [+374 322 45598](tel:+37432245598)
 
 Принимают чистую одежду на благотворительность, с 10:00 до 18:00 в будни.
 

@@ -10,25 +10,25 @@ next: false
 
 - <span id="contact-268"></span>**Ветеринарная клиника Шунн у Катун** — Уход за животными · 💯 Рекомендуем
 
-  [Яндекс.Карты](https://yandex.com/maps/org/161597163350) · https://shunnukatun.am
+  [Яндекс Карты](https://yandex.com/maps/org/161597163350) · https://shunnukatun.am
 
 ### Zoo Market<span id="contact-259"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/83727697304) · ул. Вардананц, 116B/8 · [+374 98 036080](tel:+37498036080)
+[Яндекс Карты](https://yandex.com/maps/org/83727697304) · ул. Вардананц, 116B/8 · [+374 98 036080](tel:+37498036080)
 
 Уход за животными
 
 ### Зоомагазин<span id="contact-261"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/243959519261) · ул. Гарегина Нжде, 6
+[Яндекс Карты](https://yandex.com/maps/org/243959519261) · ул. Гарегина Нжде, 6
 
 Уход за животными
 
 ### Зоомагазин Antarain Dzayner<span id="contact-260"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/27702919185) · ул. Татеракан, 4 · [+374 93 272703](tel:+37493272703)
+[Яндекс Карты](https://yandex.com/maps/org/27702919185) · ул. Татеракан, 4 · [+374 93 272703](tel:+37493272703)
 
 Уход за животными
 
 ### Зоомагазин Bonm Ascota<span id="contact-258"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/187851172957) · ул. Мовсеса Хоренаци, 1Г · [+374 93 560993](tel:+37493560993)
+[Яндекс Карты](https://yandex.com/maps/org/187851172957) · ул. Мовсеса Хоренаци, 1Г · [+374 93 560993](tel:+37493560993)
 
 Уход за животными
 
@@ -39,7 +39,7 @@ next: false
   [Telegram](https://t.me/canis_shamanis) · https://www.instagram.com/kinolog.lori
 
 ### Магазин<span id="contact-262"></span>
-[Яндекс.Карты](https://yandex.com/maps/org/23299910553) · ул. Алабяна, 6
+[Яндекс Карты](https://yandex.com/maps/org/23299910553) · ул. Алабяна, 6
 
 Уход за животными
 

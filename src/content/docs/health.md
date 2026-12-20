@@ -1,5 +1,7 @@
 ---
-title: "Медицина"
+title: Медицина
+sidebar:
+  order: 240
 prev: false
 next: false
 ---

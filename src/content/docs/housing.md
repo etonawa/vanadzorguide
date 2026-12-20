@@ -1,5 +1,7 @@
 ---
-title: "Поиск жилья"
+title: Поиск жилья
+sidebar:
+  order: 200
 prev: false
 next: false
 ---

@@ -1,5 +1,7 @@
 ---
-title: "Помощь и благотворительность"
+title: Помощь и благотворительность
+sidebar:
+  order: 340
 prev: false
 next: false
 ---

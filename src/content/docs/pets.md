@@ -1,5 +1,7 @@
 ---
-title: "Животные"
+title: Животные
+sidebar:
+  order: 260
 prev: false
 next: false
 ---

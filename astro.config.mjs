@@ -32,34 +32,6 @@ export default defineConfig({
       routeMiddleware: './src/routeMiddleware.mjs',
       customCss: ['./src/styles/guide.css'],
       locales: { root: { label: 'Русский', lang: 'ru' } },
-      sidebar: [
-        { label: 'Главная', link: '/' },
-        {
-          label: 'Знакомство с городом',
-          items: ['city', 'moving', 'community'],
-        },
-        {
-          label: 'Жизнь в Ванадзоре',
-          items: [
-            'housing',
-            'utilities',
-            'documents',
-            'documents/social-card',
-            'health',
-            'children',
-            'pets',
-          ],
-        },
-        {
-          label: 'Досуг и услуги',
-          items: ['leisure', 'tourism', 'shopping', 'services', 'help'],
-        },
-        {
-          label: 'Транспорт',
-          items: ['transport', 'transport/minibuses', 'transport/directory'],
-        },
-        'changes',
-      ],
     }),
   ],
 });

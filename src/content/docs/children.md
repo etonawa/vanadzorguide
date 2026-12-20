@@ -1,5 +1,7 @@
 ---
-title: "Дети"
+title: Дети
+sidebar:
+  order: 250
 prev: false
 next: false
 ---

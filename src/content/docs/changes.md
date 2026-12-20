@@ -1,5 +1,7 @@
 ---
-title: "История изменений"
+title: История изменений
+sidebar:
+  hidden: true
 prev: false
 next: false
 ---

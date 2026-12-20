@@ -14,6 +14,19 @@ mobile-starlight-toc summary {
   border: none;
 }
 
+/* Use Starlight's compact article styling for the flat navigation. */
+.sidebar-pane .top-level > li + li {
+  margin-top: 0;
+}
+
+.sidebar-pane .top-level > li > a {
+  font-size: var(--sl-text-base);
+}
+
+.sidebar-pane .top-level > li > a:not([aria-current]) {
+  font-weight: 400;
+}
+
 /* Keep the reading column centered even when a page omits either sidebar. */
 @media screen {
   .page {
@@ -26,6 +39,10 @@ mobile-starlight-toc summary {
 }
 
 @media screen and (min-width: 50rem) {
+  .sidebar-pane .top-level > li > a {
+    font-size: var(--sl-text-sm);
+  }
+
   :root {
     --sl-sidebar-width: min(24vw, 18.75rem);
   }

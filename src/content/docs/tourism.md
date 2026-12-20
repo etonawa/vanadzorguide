@@ -1,5 +1,7 @@
 ---
-title: "Туризм"
+title: Туризм
+sidebar:
+  order: 310
 prev: false
 next: false
 ---

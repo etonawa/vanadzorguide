@@ -1,5 +1,7 @@
 ---
-title: "Ванадзорские чаты и новости"
+title: Ванадзорские чаты и новости
+sidebar:
+  order: 120
 prev: false
 next: false
 ---

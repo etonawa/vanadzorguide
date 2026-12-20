@@ -1,5 +1,7 @@
 ---
-title: "Покупки и доставка из-за границы"
+title: Покупки и доставка из-за границы
+sidebar:
+  order: 320
 prev: false
 next: false
 ---

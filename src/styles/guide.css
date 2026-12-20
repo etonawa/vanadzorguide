@@ -153,8 +153,15 @@ mobile-starlight-toc summary {
   font-weight: 600;
 }
 
-.sl-markdown-content #hotels ~ .level-h4 + p {
+.sl-markdown-content #hotels ~ .level-h4 + p,
+.sl-markdown-content .level-h3 + p:has(> a:first-child[href^="https://yandex.com/maps/"]) {
   margin-top: 0.25rem;
+}
+
+.sl-markdown-content .level-h3:has(span[id^="contact-"]) + p + p {
+  margin-top: 0.25rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
 }
 
 .sl-markdown-content :is([id^="contact-"], [id^="service-"], #leaves, #hotels) {
@@ -162,6 +169,8 @@ mobile-starlight-toc summary {
 }
 
 .sl-markdown-content span:target + strong,
+.sl-markdown-content h3:has(> span:target),
+.sl-markdown-content div:target + .level-h3 h3,
 .sl-markdown-content div:target + p > strong {
   color: var(--sl-color-text-accent);
   text-decoration: underline;

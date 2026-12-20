@@ -12,25 +12,29 @@ next: false
 
 Однако есть отзывы, что в школе №4 могут принимать по блату, если мест не хватает.
 
-- <span id="contact-243"></span>**Школа №4 — 1-9 классы на русском** — Школа
+### Школа №4 — 1-9 классы на русском<span id="contact-243"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/111180248304) · пр. Тиграна Меца, 23 · [Facebook](https://www.facebook.com/393579467805509) · [+374 322 25450](tel:+37432225450) · [+374 322 25460](tel:+37432225460)
 
-  [На карте](https://yandex.com/maps/org/111180248304)
+Школа
 
-- <span id="contact-320"></span>**Школа №18 — 1-9 классы на русском** — Школа
+### Школа №18 — 1-9 классы на русском<span id="contact-320"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/tiv_18_dprots/128670162640) · Ереванское шоссе, 151 · [Facebook](https://www.facebook.com/Vanadzor18school) · [+374 322 37809](tel:+37432237809)
 
-  [На карте](https://yandex.com/maps/org/tiv_18_dprots/128670162640)
+Школа
 
-- <span id="contact-244"></span>**Школа №11 — 10-12 классы на русском** — Школа
+### Школа №11 — 10-12 классы на русском<span id="contact-244"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/158588956298) · [+374 322 20937](tel:+37432220937)
 
-  [На карте](https://yandex.com/maps/org/158588956298)
+Школа
 
-- <span id="contact-247"></span>**Kiddi City — частный детский сад** — Школа
+### Kiddi City — частный детский сад<span id="contact-247"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/146030900638) · ул. Хачатура Абовяна, 21 · [+374 93 333192](tel:+37493333192)
 
-  [На карте](https://yandex.com/maps/org/146030900638) · [+37493333192](tel:+37493333192)
+Школа
 
 - <span id="contact-246"></span>**Школа Карханян — частный детский сад** — Школа
 
-  [На карте](https://yandex.com/maps/org/83043165513) · https://www.facebook.com/people/%D5%94%D5%A1%D6%80%D5%B0%D5%A1%D5%B6%D5%B5%D5%A1%D5%B6-%D4%B4%D5%BA%D6%80%D5%B8%D6%81Karhanyan-School/100063253357311 · [+37498000723](tel:+37498000723) · [+37491000843](tel:+37491000843)
+  [Яндекс.Карты](https://yandex.com/maps/org/83043165513) · https://www.facebook.com/people/%D5%94%D5%A1%D6%80%D5%B0%D5%A1%D5%B6%D5%B5%D5%A1%D5%B6-%D4%B4%D5%BA%D6%80%D5%B8%D6%81Karhanyan-School/100063253357311 · [+374 98 000723](tel:+37498000723) · [+374 91 000843](tel:+37491000843)
 
   08:30-18:30, с питанием
 
@@ -59,56 +63,63 @@ next: false
 
 ## Досуг
 
-- <span id="contact-321"></span>**Panorama Kids / V Play** — Детский досуг
+### Panorama Kids / V Play<span id="contact-321"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/panorama_kids/38847801696) · пр. Тиграна Меца, 81 · [Instagram](https://www.instagram.com/panorama_kids_vanadzor) · [+374 93 901199](tel:+37493901199)
 
-  [На карте](https://yandex.com/maps/org/panorama_kids/38847801696) · https://www.instagram.com/panorama_kids_vanadzor
+Детский досуг
 
-- <span id="contact-249"></span>**Гаянна Центр — многофункциональный досугово-образовательный центр** — Детский досуг
+### Гаянна Центр — многофункциональный досугово-образовательный центр<span id="contact-249"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/125246497527) · пр. Тиграна Меца, 17 · [Instagram](http://instagram.com/gayanna_armenia_wedding_show) · [Facebook](https://www.facebook.com/GayannaNGO) · [Facebook 2](https://www.facebook.com/GayannaArmenia) · [Instagram 2](https://www.instagram.com/gayanna_event_show) · [+374 55 898799](tel:+37455898799)
 
-  [На карте](https://yandex.com/maps/org/125246497527)
+Детский досуг
 
-  Танцы, уроки кулинарии, мультипликации, обучение детей и взрослых
+Танцы, уроки кулинарии, мультипликации, обучение детей и взрослых
 
-- <span id="contact-276"></span>**Alpha Educational Center** — Детский досуг, Обучение
+### Alpha Educational Center<span id="contact-276"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/alpha_educational_center/28309597771) · ул. Вардананц, 11A · [Instagram](https://www.instagram.com/alpha.educentre)
 
-  [На карте](https://yandex.com/maps/org/alpha_educational_center/28309597771)
+Детский досуг, Обучение
 
 - <span id="contact-253"></span>**Yan Dance — танцевальная студия** — Детский досуг, Обучение
 
-  [+37441117799](tel:+37441117799)
+  [+374 41 117799](tel:+37441117799)
 
 - <span id="contact-252"></span>**Mamurr Pottery — гончарная студия** — Детский досуг, Обучение
 
-  [На карте](https://yandex.com/maps/org/94429436567) · https://www.instagram.com/mamurr_pottery
+  [Яндекс.Карты](https://yandex.com/maps/org/94429436567) · https://www.instagram.com/mamurr_pottery
 
   Находится там же, где и [Poodle Coffee](/leisure/#contact-189)
 
 - <span id="contact-118"></span>**Обучение игре на гитаре, Марат Акопян** — Детский досуг, Обучение
 
-  [+37493314099](tel:+37493314099)
+  [+374 93 314099](tel:+37493314099)
 
 - <span id="contact-117"></span>**Обучение игре на фортепиано, Наталья** — Детский досуг, Обучение
 
-  [+37491959585](tel:+37491959585)
+  [+374 91 959585](tel:+37491959585)
 
-- <span id="contact-245"></span>**Национальный центр эстетики** — Детский досуг, Обучение
+### Национальный центр эстетики<span id="contact-245"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/203059176233) · ул. Мясникяна, 19A · [+374 322 25394](tel:+37432225394) · [+374 93 653338](tel:+37493653338)
 
-  [На карте](https://yandex.com/maps/org/203059176233) · [+37432225394](tel:+37432225394) · [+37493653338](tel:+37493653338)
+Детский досуг, Обучение
 
-  Детский сад и кружки для детей и взрослых
+Детский сад и кружки для детей и взрослых
 
-  Рисование батик по ткани, ковроткачество, шитье кукол
+Рисование батик по ткани, ковроткачество, шитье кукол
 
-  Занятие 3000 драм
+Занятие 3000 драм
 
-- <span id="contact-250"></span>**Музыкальная школа №1** — Детский досуг, Обучение
+### Музыкальная школа №1<span id="contact-250"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/76752393581) · ул. Вардананц, 41 · [Facebook](https://www.facebook.com/sharatalyan) · [+374 322 20956](tel:+37432220956) · [+374 322 44932](tel:+37432244932)
 
-  [На карте](https://yandex.com/maps/org/76752393581)
+Детский досуг, Обучение
 
-- <span id="contact-229"></span>**Kукольный театр** — Детский досуг
+### Kукольный театр<span id="contact-229"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/213731695619) · ул. Арапня, 4-1 · [Facebook](https://www.facebook.com/profile.php?id=100063892896880) · [+374 77 070293](tel:+37477070293)
 
-  [На карте](https://yandex.com/maps/org/213731695619)
+Детский досуг
 
-- <span id="contact-288"></span>**Теннисная академия** — Детский досуг, Досуг, Фитнес
+### Теннисная академия<span id="contact-288"></span>
+[Яндекс.Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
 
-  [На карте](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · https://www.instagram.com/vanadzor_tennis_academy · [+37499522009](tel:+37499522009) · [+37444222547](tel:+37444222547)
+Детский досуг, Досуг, Фитнес

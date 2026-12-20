@@ -1,36 +1,38 @@
 ---
-title: Поиск жилья
+title: Жильё
 sidebar:
   order: 200
 prev: false
 next: false
 ---
 
-Искать жильё в Ванадзоре можно здесь:
+## Где искать жильё
 
 - https://www.list.am/ru
 - https://www.facebook.com/groups/579410209987058
 - https://www.facebook.com/groups/398746697709618
 - [~~https://t.me/vanadzor_reloc/544~~](https://t.me/vanadzor_reloc/544)
-- https://banali.am/ru
+- https://banali.am/ru — достаточно заброшенный
 - https://t.me/room_vanadzor — чат поиска совместного жилья
 - А также сарафанное радио. Будет полезно прогуляться по центру и по дворам, и поспрашивать людей, не сдаёт ли кто-то жильё. Изредка люди даже подходят и предлагают сами.
 
-## Полезная информация
+Риэлторских услуг по поиску арендного жилья в Ванадзоре нет, но и большой необходимости в них тоже нет — всё можно изучить самостоятельно.
+
+## Рекомендации
 
 Центрального отопления в Армении нет, каждая квартира отапливается самостоятельно газом или электричеством. Рекомендуем не брать то, что отапливается электричеством — при экономии на аренде вы потеряете больше на отоплении. В Ванадзоре холодная зима, и отопление вам понадобится. Иранские печи по возможности тоже лучше избегать, так как они неравномерно греют и потребляют больше газа, чем бакси. В совсем дешёвых квартирах отопления может не быть вообще.
 
-При выборе квартиры проверяйте дыры и щели в окнах и дверях, чтобы зимой тепло не уходило. Ещё стоит проверять плесень, в некоторых квартирах может быть сырость.
+При выборе квартиры проверяйте дыры и щели в окнах и дверях, чтобы зимой тепло не уходило. Ещё стоит проверять плесень, в некоторых квартирах может быть слишком влажный воздух и сырость.
 
 Если вы приезжаете с животными, имеет смысл не говорить об этом сразу по телефону, а прийти смотреть квартиру и уже на месте договариваться с владельцем — так больше шансов, что согласится. Также не помешает уточнить у владельца, не против ли он вас прописать. Это самый [простой способ легализоваться в Армении](https://ponaehali.am/registratsiya-po-mestu-prozhivaniya-v-ra-chto-ona-daet-i-pochemu-ochen-vazhno-ee-imet) и не ездить на визараны раз в полгода.
 
 В 2026 заметно выросли цены на аренду и активизировались недобросовестные арендодатели, которые могут даже выселять текущих жильцов, чтобы заселить новых. По возможности делайте финальные расчёты уже при выселении, а не заранее. Рекомендуем перед арендой свериться с [доской почёта арендодателей Ванадзора](https://perspective-foundation.am/vanadzor-info/doska-pocheta), чтобы избежать проблем.
 
-Наличие договора здесь обычно не имеет значения — адекватным арендодателям не нужен договор, чтобы быть адекватным, а дельцы могут устроить проблемы и с договором, и без. Впрочем, по возможности договор всё равно лучше оформлять. Мы вместе с юристами составили простой и бесплатный конструктор договора аренды: [https://awf.am/contract/](https://awf.am/contract/)
+Наличие договора здесь обычно не имеет значения — адекватным арендодателям не нужен договор, чтобы быть адекватным, а дельцы могут устроить проблемы и с договором, и без. Впрочем, по возможности договор всё равно лучше оформлять. Мы вместе с юристами составили простой и бесплатный конструктор договора аренды: https://awf.am/contract/
 
 ## Районы
 
-Мы собрали [карту районов Ванадзора](https://yandex.com/maps/10258/vanadzor/?ll=44.512112%2C40.804322&mode=usermaps&source=constructorLink&um=constructor%3A0651d776235f976bb7a70eb5af6866a6f5ed7bbf38b1118479f899cfdad766da&z=14.43), по которой можно ориентироваться, когда вам дают рекомендации.
+Мы собрали [карту районов Ванадзора](https://yandex.com/maps/10258/vanadzor/?ll=44.512112%2C40.804322&mode=usermaps&um=constructor%3A0651d776235f976bb7a70eb5af6866a6f5ed7bbf38b1118479f899cfdad766da&z=14.43), по которой можно ориентироваться, когда вам дают рекомендации.
 
 - **Кентрон (центр):** вся жизнь, конечно, в центре, и лучше жить либо в нём, либо выбирать район по связности с Кентроном. Но и жильё тут самое дорогое. Большой минус — качество воздуха в период сжигания листьев, так как это самый низкий район города, и весь дым опускается туда.
 - **Димац и Квартал Нерсисян:** комфортны для жизни, практически везде есть супермаркеты в пешей доступности, и сами районы расположены достаточно близко к центру. Димац расположен на возвышенности, квартал Нерсисян — ниже, соответственно, и воздух в Димаце получше.
@@ -49,96 +51,96 @@ next: false
 ### Кентрон
 
 #### Argishti
-[На карте](https://yandex.com/maps/org/151267666915)
+[Яндекс.Карты](https://yandex.com/maps/org/151267666915) · ул. Батуми, 1 · [+374 95 442556](tel:+37495442556)
 
 #### AuRoom
-[На карте](https://yandex.com/maps/org/214686816606)
+[Яндекс.Карты](https://yandex.com/maps/org/214686816606)
 
 #### Downtown
-[На карте](https://yandex.com/maps/org/118727290054)
+[Яндекс.Карты](https://yandex.com/maps/org/118727290054) · ул. Гарегина Нжде, 9/1-1 · [Сайт](https://www.downtownvanadzor.am/) · [+374 77 020299](tel:+37477020299) · [+374 94 020299](tel:+37494020299)
 
 #### Forest 1961 Boutique Hotel & Restaurant
-[На карте](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · https://forest1961.am/home
+[Яндекс.Карты](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · ул. Бусабанакан, 3 · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
 
 #### Lori Guest House
-[На карте](https://yandex.com/maps/org/166414953771)
+[Яндекс.Карты](https://yandex.com/maps/org/166414953771) · ул. Батуми, 10 · [Facebook](https://www.facebook.com/LoriGuestHouse2021/) · [Instagram](https://www.instagram.com/lori_guest_house_pandok) · [WhatsApp](https://wa.me/37493202055) · [+374 93 202055](tel:+37493202055) · [+374 98 423504](tel:+37498423504)
 
 #### MagHay B&B
-[На карте](https://yandex.com/maps/org/127207547282)
+[Яндекс.Карты](https://yandex.com/maps/org/127207547282) · ул. Арапня, 21 · [Facebook](https://www.facebook.com/BB.MagHay) · [+374 77 094029](tel:+37477094029) · [+374 91 380305](tel:+37491380305)
 
 #### Royal Palace
-[На карте](https://yandex.com/maps/org/57441000098)
+[Яндекс.Карты](https://yandex.com/maps/org/57441000098) · ул. Степана Зоряна, 2 · [Facebook](https://www.facebook.com/475862983186841) · [+374 41 858080](tel:+37441858080) · [+374 43 858080](tel:+37443858080)
 
 #### Van Garden
-[На карте](https://yandex.com/maps/org/218315762181) · [+37494225805](tel:+37494225805)
+[Яндекс.Карты](https://yandex.com/maps/org/218315762181) · ул. Лалвар · [+374 94 225805](tel:+37494225805)
 
 #### Гугарк
-[На карте](https://yandex.com/maps/org/23943315974)
+[Яндекс.Карты](https://yandex.com/maps/org/23943315974) · пр. Тиграна Меца, 20/1 · [+374 322 41519](tel:+37432241519)
 
 #### Санаторий Ванадзор Армения
-[На карте](https://yandex.com/maps/org/194269302880)
+[Яндекс.Карты](https://yandex.com/maps/org/194269302880) · ул. Зоравара Андраника, 2/2 · [Сайт](https://vanadzorsanatorium.am/) · [Instagram](http://instagram.com/vanadzor_armenia_health_resort) · [Facebook](https://www.facebook.com/261604714639774) · [ВКонтакте](https://vk.ru/club228459784) · [+374 96 362222](tel:+37496362222) · [+374 96 361111](tel:+37496361111)
 
 Время работы: пн-сб 9-17
 Процедуры: 12000 сутки за всё. Отдельно массаж одной зоны 2000 драм, бассейн 5000 драм (за двоих). Гидромассажные ванны 3000 драм.
 Грязевые ванны только в пн, ср, пт.
 
 #### Arsego
-[На карте](https://yandex.com/maps/org/124533283815)
+[Яндекс.Карты](https://yandex.com/maps/org/124533283815) · ул. Гарегина Нжде, 9А · [+374 98 751530](tel:+37498751530)
 
 #### Green House
-[На карте](https://yandex.com/maps/org/48609741488)
+[Яндекс.Карты](https://yandex.com/maps/org/48609741488) · ул. Банаки, 8 · [Facebook](https://www.facebook.com/GreenHouseHyuratun/) · [+374 91 310070](tel:+37491310070)
 
 ### Димац
 
 #### Apart Hotel Sayat-Nova
-[На карте](https://yandex.com/maps/org/93666326176)
+[Яндекс.Карты](https://yandex.com/maps/org/93666326176) · ул. Саят-Новы, 14 · [Viber](https://viber.click/37455309999) · [WhatsApp](https://wa.me/37455309999) · [Facebook](https://www.facebook.com/people/Hotel-apart-Sayat-Nova/100064167819619/) · [+374 55 309999](tel:+37455309999)
 
 #### Baron
-[На карте](https://yandex.com/maps/org/89538257006)
+[Яндекс.Карты](https://yandex.com/maps/org/89538257006) · ул. Алабяна, 1-1 · [Instagram](http://www.instagram.com/baron_hotel_vanadzor) · [+374 94 098840](tel:+37494098840)
 
 #### Nairi
-[На карте](https://yandex.com/maps/org/233904340306)
+[Яндекс.Карты](https://yandex.com/maps/org/233904340306) · ул. Наири, 10/2 · [+374 77 360360](tel:+37477360360)
 
 #### Кировакан
-[На карте](https://yandex.com/maps/org/201710583015) · https://hotelkirovakan.com/ru-ru
+[Яндекс.Карты](https://yandex.com/maps/org/201710583015) · ул. Месропа Маштоца, 1-1 · [Сайт](https://hotelkirovakan.com/ru-ru) · [Telegram](https://t.me/kirovakan_hotel) · [Viber](https://viber.click/37498417010) · [WhatsApp](https://wa.me/37498417010) · [Facebook](https://www.facebook.com/KirovakanHotel) · [Instagram](https://www.instagram.com/hotelkirovakan) · [+374 99 417010](tel:+37499417010) · [+374 98 417010](tel:+37498417010)
 
 #### Noy
-[На карте](https://yandex.com/maps/org/121782199417) · https://www.facebook.com/loriguesthousenoy
+[Яндекс.Карты](https://yandex.com/maps/org/121782199417) · ул. Чапаева, 3 · [Facebook](https://www.facebook.com/loriguesthousenoy) · [+374 93 749702](tel:+37493749702)
 
 ### Химзавод
 
 #### Palermo
-[На карте](https://yandex.com/maps/org/86798107822) · https://www.facebook.com/hotel.palermo.vanadzor
+[Яндекс.Карты](https://yandex.com/maps/org/86798107822) · ул. Карена Демирчяна, 1/35 · [Facebook](https://www.facebook.com/hotel.palermo.vanadzor) · [+374 98 758875](tel:+37498758875)
 
 ### Базум
 
 #### B&B Balcony
-улица Зоравара Андраника, 3/10 · https://www.facebook.com/balconyvanadzor · [+37477507997](tel:+37477507997)
+улица Зоравара Андраника, 3/10 · https://www.facebook.com/balconyvanadzor · [+374 77 507997](tel:+37477507997)
 
 #### J&S Hotel
-[На карте](https://yandex.com/maps/org/9187804751)
+[Яндекс.Карты](https://yandex.com/maps/org/9187804751) · ул. Сасунцинери, 32-2 · [+374 77 551714](tel:+37477551714)
 
 #### Laguna
-[На карте](https://yandex.com/maps/org/135346816979) · http://www.laguna.am/ru
+[Яндекс.Карты](https://yandex.com/maps/org/135346816979) · [Сайт](http://www.laguna.am/ru) · [Facebook](http://facebook.com/lagunahotelvanadzor) · [+374 93 877222](tel:+37493877222) · [+374 99 877222](tel:+37499877222)
 
 #### Шале Резорт
-Шаумян · https://www.facebook.com/chalet.resort.1 · [+37494777177](tel:+37494777177)
+Шаумян · https://www.facebook.com/chalet.resort.1 · [+374 94 777177](tel:+37494777177)
 
 ### Маймех
 
 #### Van Hotel & Resort
-[На карте](https://yandex.com/maps/org/van_hotel_resorts/191630032696)
+[Яндекс.Карты](https://yandex.com/maps/org/van_hotel_resorts/191630032696) · ул. Хачатура Абовяна, 104 · [Сайт](http://vanresort.com/) · [+374 77 550770](tel:+37477550770)
 
 #### Boo Alternative House
-[На карте](https://yandex.com/maps/org/boo_alternative_house/240196043401) · https://ecohub.am/en/boo-alt-house/
+[Яндекс.Карты](https://yandex.com/maps/org/boo_alternative_house/240196043401) · ул. Амараноцаин, 28 · [Сайт](https://ecohub.am/en/boo-alt-house/) · [Сайт 2](http://ecolab.am/) · [+374 95 794029](tel:+37495794029)
 
 ### Прочее
 
 #### Glamping Park
-[На карте](https://yandex.com/maps/org/glamping_park/60923708256)
+[Яндекс.Карты](https://yandex.com/maps/org/glamping_park/60923708256) · [Instagram](https://instagram.com/glampingpark.am) · [WhatsApp](https://wa.me/37455515254) · [Facebook](https://www.facebook.com/100534222407048) · [+374 55 515254](tel:+37455515254)
 
 #### Гостевой дом Dacha
-[На карте](https://yandex.com/maps/org/217224390785)
+[Яндекс.Карты](https://yandex.com/maps/org/217224390785) · с. Шаумян, 5-я улица, 12 · [Instagram](https://instagram.com/artwork_house_1) · [+374 98 333329](tel:+37498333329)
 
 #### Коттедж рядом с д. Дебет
-[На карте](https://yandex.com/maps/geo/1508541058) · [+37441883343](tel:+37441883343)
+[Яндекс.Карты](https://yandex.com/maps/geo/1508541058) · [+374 41 883343](tel:+37441883343)

@@ -43,7 +43,8 @@ for (const file of readdirSync('dist', { recursive: true })) {
           const key = attrs.id.split('-').slice(0, 2).join('-');
           assert.equal(node.tagName, 'span', path);
           assert(
-            node.parentNode.tagName === 'li' ||
+              node.parentNode.tagName === 'h3' ||
+                node.parentNode.tagName === 'li' ||
               node.parentNode.parentNode.tagName === 'li',
             path + ' ' + attrs.id,
           );

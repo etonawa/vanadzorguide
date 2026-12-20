@@ -1,17 +1,27 @@
 ---
-title: Ванадзорские чаты и новости
+title: Чаты и новости
 sidebar:
   order: 120
 prev: false
 next: false
 ---
 
-Есть несколько основных чатов:
+**Основной городской чат релокантов: https://t.me/chatvanadzor**
 
-- Главный: [https://t.me/chatvanadzor](https://t.me/chatvanadzor)
-- Тематический с категориями: [https://t.me/vanadzor_reloc](https://t.me/vanadzor_reloc)
-- Альтернативный: [https://t.me/ru_vanadzor_ru](https://t.me/ru_vanadzor_ru)
+Новостных каналов или сайтов на русском о Ванадзоре нет. Обычно все новости появляются в основном чате.
 
-Также есть канал, где публикуются события в Ванадзоре: [https://t.me/eventsVanadzor](https://t.me/eventsVanadzor). Тематические чаты объединены в сообщество, которое вы увидите при вступлении в главный чат. Новостных каналов или сайтов на русском о Ванадзоре нет. Обычно все новости появляются в чатах выше.
+Наши тематические чаты:
+- Канал с событиями в Ванадзоре: https://t.me/eventsVanadzor
+- Барахолка: https://t.me/vanadzor_sale
+- Чат родителей: https://t.me/vanadzor_parents
+- Хайкинг: https://t.me/+rTCCsj5k68I1ZmFi
+- Бег, велопоездки и другой спорт: https://t.me/+P_WEOMCwyQkyZDAy
+- Футбол: https://t.me/+7sxufkxZRlRjN2Iy
+- Киноклуб: https://t.me/kinoklubvvanadzore
+- Комнатные растения: https://t.me/vanadzor_jungles
+- Садоводство: https://t.me/Vanadzorgarden
+- Помощь бездомным животным: https://t.me/pethelpvanadzor
 
-Муниципалитет Ванадзора [instagram.com/vanadzormunicipality](https://www.instagram.com/vanadzormunicipality) и марзпет Лори (глава области) Арен Мкртчян [instagram.com/aren.mkrtchyan_](https://www.instagram.com/aren.mkrtchyan_) выкладывают новости о том, какие работы ведутся в Ванадзоре и Лори. Можете вооружиться переводчиками и читать их.
+Тематические чаты также объединены в сообщество, которое вы увидите при вступлении в главный чат.
+
+Муниципалитет Ванадзора https://www.instagram.com/vanadzormunicipality и марзпет Лори (глава области) Арен Мкртчян https://www.instagram.com/aren.mkrtchyan_ выкладывают новости о том, какие работы ведутся в Ванадзоре и Лори. На армянском, но у Instagram есть возможность сгенерировать сводку рилса, по которой можно понять, о чём речь.

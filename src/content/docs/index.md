@@ -1,5 +1,7 @@
 ---
 title: "Гид по Ванадзору"
+template: splash
+tableOfContents: false
 prev: false
 next: false
 ---

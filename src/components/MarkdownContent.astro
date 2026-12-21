@@ -1,0 +1,33 @@
+---
+import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import { Aside } from '@astrojs/starlight/components';
+import { getEntry } from 'astro:content';
+import { parseFragment, serialize } from 'parse5';
+
+// Reuse the first rendered bullet so its Markdown links and formatting stay intact.
+async function latestChange() {
+  const changes = await getEntry('docs', 'changes');
+  const content = parseFragment(changes?.rendered?.html ?? '');
+  const list = content.childNodes.find(node => node.nodeName === 'ul');
+  if (!list || !('childNodes' in list)) return;
+  const item = list.childNodes.find(node => node.nodeName === 'li');
+  if (!item || !('childNodes' in item)) return;
+
+  const html = serialize(item);
+  const date = /^(?:<p>)?(\d{2}\.\d{2}\.\d{4}):\s*/.exec(html)?.[1];
+  const body = date ? html.replace(date + ':', '').trim() : html;
+  return { date, html: body.startsWith('<p>') ? body : `<p>${body}</p>` };
+}
+
+const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
+---
+
+<MarkdownContent>
+  <slot />
+  {change && (
+    <Aside title={change.date ? `Последнее обновление: ${change.date}` : 'Последнее обновление'}>
+      <Fragment set:html={change.html} />
+      <p><a href="/changes/">Чейнджлоги</a></p>
+    </Aside>
+  )}
+</MarkdownContent>

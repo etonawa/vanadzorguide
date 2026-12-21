@@ -1,7 +1,7 @@
 ---
 title: Жильё
 sidebar:
-  order: 200
+  order: 130
 prev: false
 next: false
 ---

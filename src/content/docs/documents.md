@@ -1,7 +1,7 @@
 ---
 title: Регистрация, соцкарта, банки, обмен валюты, ИП, ВНЖ
 sidebar:
-  order: 220
+  order: 140
 prev: false
 next: false
 ---

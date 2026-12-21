@@ -106,11 +106,12 @@ next: false
 ### Переезжающим
 
 <nav class="guide-tiles" aria-label="Переезжающим">
-  <a href="/moving/"><span aria-hidden="true">🧳</span><span class="tile-title">Если вы уезжаете из России впервые</span></a>
   <a href="/city/"><span aria-hidden="true">🏔️</span><span class="tile-title">Что такое Ванадзор</span></a>
   <a href="/community/"><span aria-hidden="true">💬</span><span class="tile-title">Ванадзорские чаты и новости</span></a>
   <a href="/housing/"><span aria-hidden="true">🏠</span><span class="tile-title">Поиск жилья</span></a>
-  <a href="/documents/"><span aria-hidden="true">📄</span><span class="tile-title">Регистрация, соцкарта, банки, обмен валюты, ИП, ВНЖ</span></a>
+  <a href="/documents/"><span aria-hidden="true">📄</span><span class="tile-title">Регистрация, банки, обмен валюты, ИП, ВНЖ</span></a>
+  <a href="/social-card/"><span aria-hidden="true">🪪</span><span class="tile-title">Получение соцкарты</span></a>
+  <a href="/moving/"><span aria-hidden="true">🧳</span><span class="tile-title">Если вы уезжаете из России впервые</span></a>
 </nav>
 
 ### Основные разделы
@@ -121,7 +122,7 @@ next: false
   <a href="/health/"><span aria-hidden="true">🩺</span><span class="tile-title">Медицина</span></a>
   <a href="/children/"><span aria-hidden="true">🧸</span><span class="tile-title">Дети</span></a>
   <a href="/pets/"><span aria-hidden="true">🐾</span><span class="tile-title">Животные</span></a>
-  <a href="/leisure/"><span aria-hidden="true">🎭</span><span class="tile-title">Развлечения, учёба, хобби и туризм</span></a>
+  <a href="/leisure/"><span aria-hidden="true">🎭</span><span class="tile-title">Развлечения, учёба, хобби и туризм</span><span class="tile-badge" lang="ru">В разработке</span></a>
   <a href="/services/"><span aria-hidden="true">🛠️</span><span class="tile-title">Мастера и услуги</span></a>
   <a role="link" aria-disabled="true"><span aria-hidden="true">💼</span><span class="tile-title">Услуги релокантов</span><span class="tile-badge" lang="ru">В разработке</span></a>
   <a href="/shopping/"><span aria-hidden="true">🛍️</span><span class="tile-title">Покупки и доставка из-за границы</span></a>
@@ -129,17 +130,3 @@ next: false
 </nav>
 
 ---
-
-:::note[Последнее обновление: 03.11.2026]
-
-В [разделе транспорта](/transport/) сделана отдельная таблица для расписания маршруток. Добавлена [инструкция](/utilities/#leaves), что делать, если сжигают листья.
-
-[Чейнджлоги](/changes/)
-
-:::
-
-## Авторы и лицензия
-
-Если у вас есть предложения, замечания, комментарии или вопросы, вы можете написать в один из [городских чатов](/community/), или прямо [в личку одному из авторов](https://t.me/etonawa). В гайде использовались материалы от [Анны](https://t.me/AnnaKarkat) ([docs.google.com](https://docs.google.com/spreadsheets/d/1Q2KXRP4kCGEf3hStERUjka-vGT4M6m5N03qIqIL_s3M)) и [Василия](https://t.me/mva_root) ([teletype.in](https://teletype.in/@vanadzor_live/FAQ_Kirivikan)). Спасибо им за собранные данные! Фото в шапке сделано [Донатом](https://t.me/donatb8) ([t.me/donat_ph](https://t.me/donat_ph)).
-
-Материал опубликован под [лицензией Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Вы можете копировать эту информацию со ссылкой на оригинал, но только для использования в некоммерческих целях.

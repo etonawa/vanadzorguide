@@ -1,0 +1,51 @@
+---
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
+---
+
+<footer data-pagefind-ignore>
+  <Pagination />
+  <p>Заметили ошибку? Предложить исправление</p>
+  <nav aria-label="О гиде">
+    <a href="/about/">О проекте</a>
+    <a href="/changes/">История изменений</a>
+    <span>GitHub</span>
+    <a href="https://t.me/etonawa" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+  <p>
+    Материалы доступны по лицензии&nbsp;
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
+  </p>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 3rem 1rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  nav > :not(:last-child)::after {
+    content: '·';
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    color: var(--sl-color-gray-4);
+  }
+
+  a {
+    color: var(--sl-color-text);
+    text-underline-offset: 0.15em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

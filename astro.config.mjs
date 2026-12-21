@@ -30,6 +30,10 @@ export default defineConfig({
       title: 'Гид по Ванадзору',
       defaultLocale: 'root',
       routeMiddleware: './src/routeMiddleware.mjs',
+      components: {
+        Footer: './src/components/Footer.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+      },
       customCss: ['./src/styles/guide.css'],
       locales: { root: { label: 'Русский', lang: 'ru' } },
     }),

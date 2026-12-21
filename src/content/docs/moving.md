@@ -2,7 +2,7 @@
 title: Если вы уезжаете из России впервые
 sidebar:
   label: Переезд из РФ
-  order: 110
+  order: 160
 prev: false
 next: false
 ---

@@ -1,7 +1,7 @@
 ---
 title: Мастера и услуги
 sidebar:
-  order: 330
+  order: 320
 prev: false
 next: false
 ---

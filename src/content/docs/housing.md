@@ -52,66 +52,66 @@ next: false
 ### Кентрон
 
 #### Argishti
-[Яндекс Карты](https://yandex.com/maps/org/151267666915) · ул. Батуми, 1 · [+374 95 442556](tel:+37495442556)
+[**ул. Батуми, 1**](https://yandex.com/maps/org/151267666915) · [+374 95 442556](tel:+37495442556)
 
 #### AuRoom
-[Яндекс Карты](https://yandex.com/maps/org/214686816606)
+[**ул. Бошяна**](https://yandex.com/maps/org/214686816606)
 
 #### Downtown
-[Яндекс Карты](https://yandex.com/maps/org/118727290054) · ул. Гарегина Нжде, 9/1-1 · [Сайт](https://www.downtownvanadzor.am/) · [+374 77 020299](tel:+37477020299) · [+374 94 020299](tel:+37494020299)
+[**ул. Гарегина Нжде, 9/1-1**](https://yandex.com/maps/org/118727290054) · [Сайт](https://www.downtownvanadzor.am/) · [+374 77 020299](tel:+37477020299) · [+374 94 020299](tel:+37494020299)
 
 #### Forest 1961 Boutique Hotel & Restaurant
-[Яндекс Карты](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · ул. Бусабанакан, 3 · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
+[**ул. Бусабанакан, 3**](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
 
 #### Lori Guest House
-[Яндекс Карты](https://yandex.com/maps/org/166414953771) · ул. Батуми, 10 · [Facebook](https://www.facebook.com/LoriGuestHouse2021/) · [Instagram](https://www.instagram.com/lori_guest_house_pandok) · [WhatsApp](https://wa.me/37493202055) · [+374 93 202055](tel:+37493202055) · [+374 98 423504](tel:+37498423504)
+[**ул. Батуми, 10**](https://yandex.com/maps/org/166414953771) · [Facebook](https://www.facebook.com/LoriGuestHouse2021/) · [Instagram](https://www.instagram.com/lori_guest_house_pandok) · [WhatsApp](https://wa.me/37493202055) · [+374 93 202055](tel:+37493202055) · [+374 98 423504](tel:+37498423504)
 
 #### MagHay B&B
-[Яндекс Карты](https://yandex.com/maps/org/127207547282) · ул. Арапня, 21 · [Facebook](https://www.facebook.com/BB.MagHay) · [+374 77 094029](tel:+37477094029) · [+374 91 380305](tel:+37491380305)
+[**ул. Арапня, 21**](https://yandex.com/maps/org/127207547282) · [Facebook](https://www.facebook.com/BB.MagHay) · [+374 77 094029](tel:+37477094029) · [+374 91 380305](tel:+37491380305)
 
 #### Royal Palace
-[Яндекс Карты](https://yandex.com/maps/org/57441000098) · ул. Степана Зоряна, 2 · [Facebook](https://www.facebook.com/475862983186841) · [+374 41 858080](tel:+37441858080) · [+374 43 858080](tel:+37443858080)
+[**ул. Степана Зоряна, 2**](https://yandex.com/maps/org/57441000098) · [Facebook](https://www.facebook.com/475862983186841) · [+374 41 858080](tel:+37441858080) · [+374 43 858080](tel:+37443858080)
 
 #### Van Garden
-[Яндекс Карты](https://yandex.com/maps/org/218315762181) · ул. Лалвар · [+374 94 225805](tel:+37494225805)
+[**ул. Лалвар**](https://yandex.com/maps/org/218315762181) · [+374 94 225805](tel:+37494225805)
 
 #### Гугарк
-[Яндекс Карты](https://yandex.com/maps/org/23943315974) · пр. Тиграна Меца, 20/1 · [+374 322 41519](tel:+37432241519)
+[**пр. Тиграна Меца, 20/1**](https://yandex.com/maps/org/23943315974) · [+374 322 41519](tel:+37432241519)
 
 #### Санаторий Ванадзор Армения
-[Яндекс Карты](https://yandex.com/maps/org/194269302880) · ул. Зоравара Андраника, 2/2 · [Сайт](https://vanadzorsanatorium.am/) · [Instagram](http://instagram.com/vanadzor_armenia_health_resort) · [Facebook](https://www.facebook.com/261604714639774) · [ВКонтакте](https://vk.ru/club228459784) · [+374 96 362222](tel:+37496362222) · [+374 96 361111](tel:+37496361111)
+[**ул. Зоравара Андраника, 2/2**](https://yandex.com/maps/org/194269302880) · [Сайт](https://vanadzorsanatorium.am/) · [Instagram](http://instagram.com/vanadzor_armenia_health_resort) · [Facebook](https://www.facebook.com/261604714639774) · [ВКонтакте](https://vk.ru/club228459784) · [+374 96 362222](tel:+37496362222) · [+374 96 361111](tel:+37496361111)
 
 Время работы: пн-сб 9-17
 Процедуры: 12000 сутки за всё. Отдельно массаж одной зоны 2000 драм, бассейн 5000 драм (за двоих). Гидромассажные ванны 3000 драм.
 Грязевые ванны только в пн, ср, пт.
 
 #### Arsego
-[Яндекс Карты](https://yandex.com/maps/org/124533283815) · ул. Гарегина Нжде, 9А · [+374 98 751530](tel:+37498751530)
+[**ул. Гарегина Нжде, 9А**](https://yandex.com/maps/org/124533283815) · [+374 98 751530](tel:+37498751530)
 
 #### Green House
-[Яндекс Карты](https://yandex.com/maps/org/48609741488) · ул. Банаки, 8 · [Facebook](https://www.facebook.com/GreenHouseHyuratun/) · [+374 91 310070](tel:+37491310070)
+[**ул. Банаки, 8**](https://yandex.com/maps/org/48609741488) · [Facebook](https://www.facebook.com/GreenHouseHyuratun/) · [+374 91 310070](tel:+37491310070)
 
 ### Димац
 
 #### Apart Hotel Sayat-Nova
-[Яндекс Карты](https://yandex.com/maps/org/93666326176) · ул. Саят-Новы, 14 · [Viber](https://viber.click/37455309999) · [WhatsApp](https://wa.me/37455309999) · [Facebook](https://www.facebook.com/people/Hotel-apart-Sayat-Nova/100064167819619/) · [+374 55 309999](tel:+37455309999)
+[**ул. Саят-Новы, 14**](https://yandex.com/maps/org/93666326176) · [Viber](https://viber.click/37455309999) · [WhatsApp](https://wa.me/37455309999) · [Facebook](https://www.facebook.com/people/Hotel-apart-Sayat-Nova/100064167819619/) · [+374 55 309999](tel:+37455309999)
 
 #### Baron
-[Яндекс Карты](https://yandex.com/maps/org/89538257006) · ул. Алабяна, 1-1 · [+374 94 098840](tel:+37494098840)
+[**ул. Алабяна, 1-1**](https://yandex.com/maps/org/89538257006) · [+374 94 098840](tel:+37494098840)
 
 #### Nairi
-[Яндекс Карты](https://yandex.com/maps/org/233904340306) · ул. Наири, 10/2 · [+374 77 360360](tel:+37477360360)
+[**ул. Наири, 10/2**](https://yandex.com/maps/org/233904340306) · [+374 77 360360](tel:+37477360360)
 
 #### Кировакан
-[Яндекс Карты](https://yandex.com/maps/org/201710583015) · ул. Месропа Маштоца, 1-1 · [Сайт](https://hotelkirovakan.com/ru-ru) · [Telegram](https://t.me/kirovakan_hotel) · [Viber](https://viber.click/37498417010) · [WhatsApp](https://wa.me/37498417010) · [Facebook](https://www.facebook.com/KirovakanHotel) · [Instagram](https://www.instagram.com/hotelkirovakan) · [+374 99 417010](tel:+37499417010) · [+374 98 417010](tel:+37498417010)
+[**ул. Месропа Маштоца, 1-1**](https://yandex.com/maps/org/201710583015) · [Сайт](https://hotelkirovakan.com/ru-ru) · [Telegram](https://t.me/kirovakan_hotel) · [Viber](https://viber.click/37498417010) · [WhatsApp](https://wa.me/37498417010) · [Facebook](https://www.facebook.com/KirovakanHotel) · [Instagram](https://www.instagram.com/hotelkirovakan) · [+374 99 417010](tel:+37499417010) · [+374 98 417010](tel:+37498417010)
 
 #### Noy
-[Яндекс Карты](https://yandex.com/maps/org/121782199417) · ул. Чапаева, 3 · [Facebook](https://www.facebook.com/loriguesthousenoy) · [+374 93 749702](tel:+37493749702)
+[**ул. Чапаева, 3**](https://yandex.com/maps/org/121782199417) · [Facebook](https://www.facebook.com/loriguesthousenoy) · [+374 93 749702](tel:+37493749702)
 
 ### Химзавод
 
 #### Palermo
-[Яндекс Карты](https://yandex.com/maps/org/86798107822) · ул. Карена Демирчяна, 1/35 · [Facebook](https://www.facebook.com/hotel.palermo.vanadzor) · [+374 98 758875](tel:+37498758875)
+[**ул. Карена Демирчяна, 1/35**](https://yandex.com/maps/org/86798107822) · [Facebook](https://www.facebook.com/hotel.palermo.vanadzor) · [+374 98 758875](tel:+37498758875)
 
 ### Базум
 
@@ -119,10 +119,10 @@ next: false
 улица Зоравара Андраника, 3/10 · https://www.facebook.com/balconyvanadzor · [+374 77 507997](tel:+37477507997)
 
 #### J&S Hotel
-[Яндекс Карты](https://yandex.com/maps/org/9187804751) · ул. Сасунцинери, 32-2 · [+374 77 551714](tel:+37477551714)
+[**ул. Сасунцинери, 32-2**](https://yandex.com/maps/org/9187804751) · [+374 77 551714](tel:+37477551714)
 
 #### Laguna
-[Яндекс Карты](https://yandex.com/maps/org/135346816979) · [Сайт](http://www.laguna.am/ru) · [Facebook](http://facebook.com/lagunahotelvanadzor) · [+374 93 877222](tel:+37493877222) · [+374 99 877222](tel:+37499877222)
+[**Ереванское шоссе, 68А**](https://yandex.com/maps/org/135346816979) · [Сайт](http://www.laguna.am/ru) · [Facebook](http://facebook.com/lagunahotelvanadzor) · [+374 93 877222](tel:+37493877222) · [+374 99 877222](tel:+37499877222)
 
 #### Шале Резорт
 Шаумян · https://www.facebook.com/chalet.resort.1 · [+374 94 777177](tel:+37494777177)
@@ -130,18 +130,18 @@ next: false
 ### Маймех
 
 #### Van Hotel & Resort
-[Яндекс Карты](https://yandex.com/maps/org/van_hotel_resorts/191630032696) · ул. Хачатура Абовяна, 104 · [Сайт](http://vanresort.com/) · [+374 77 550770](tel:+37477550770)
+[**ул. Хачатура Абовяна, 104**](https://yandex.com/maps/org/van_hotel_resorts/191630032696) · [Сайт](http://vanresort.com/) · [+374 77 550770](tel:+37477550770)
 
 #### Boo Alternative House
-[Яндекс Карты](https://yandex.com/maps/org/boo_alternative_house/240196043401) · ул. Амараноцаин, 28 · [Сайт](https://ecohub.am/en/boo-alt-house/) · [Сайт 2](http://ecolab.am/) · [+374 95 794029](tel:+37495794029)
+[**ул. Амараноцаин, 28**](https://yandex.com/maps/org/boo_alternative_house/240196043401) · [Сайт](https://ecohub.am/en/boo-alt-house/) · [Сайт 2](http://ecolab.am/) · [+374 95 794029](tel:+37495794029)
 
 ### Прочее
 
 #### Glamping Park
-[Яндекс Карты](https://yandex.com/maps/org/glamping_park/60923708256) · с. Шаумян, Дилижанское шоссе, 1-й тупик, 11 · [Instagram](https://instagram.com/glampingpark.am) · [WhatsApp](https://wa.me/37455515254) · [Facebook](https://www.facebook.com/100534222407048) · [+374 55 515254](tel:+37455515254)
+[**с. Шаумян, Дилижанское шоссе, 1-й тупик, 11**](https://yandex.com/maps/org/glamping_park/60923708256) · [Instagram](https://instagram.com/glampingpark.am) · [WhatsApp](https://wa.me/37455515254) · [Facebook](https://www.facebook.com/100534222407048) · [+374 55 515254](tel:+37455515254)
 
 #### Гостевой дом Dacha («Дом искусства»)
-[Яндекс Карты](https://yandex.com/maps/org/217224390785) · с. Шаумян, 5-я улица, 12 · [Instagram](https://instagram.com/artwork_house_1) · [+374 98 333329](tel:+37498333329)
+[**с. Шаумян, 5-я улица, 12**](https://yandex.com/maps/org/217224390785) · [Instagram](https://instagram.com/artwork_house_1) · [+374 98 333329](tel:+37498333329)
 
 #### Коттедж рядом с д. Дебет
-[Яндекс Карты](https://yandex.com/maps/geo/1508541058) · [+374 41 883343](tel:+37441883343)
+[**с. Дебет**](https://yandex.com/maps/geo/1508541058) · [+374 41 883343](tel:+37441883343)

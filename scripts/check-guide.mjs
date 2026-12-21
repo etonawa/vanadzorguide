@@ -9,6 +9,8 @@ const pages = new Map(),
 const inline = new Set(),
   services = new Set();
 const accommodations = [];
+const directory = readFileSync('src/content/docs/carriers.md', 'utf8');
+const directoryEntries = directory.match(/^### /gm)?.length ?? 0;
 const transportLinks = new Set();
 const housing = readFileSync('src/content/docs/housing.md', 'utf8').split('id="hotels"')[1];
 const expected = [...housing.matchAll(/^#### (.+)$/gm)].map(match => match[1]);
@@ -37,21 +39,22 @@ for (const file of readdirSync('dist', { recursive: true })) {
       placements++;
     }
     if (attrs.id) {
-      if (/^(contact|service)-\d+(-\d+)?$/.test(attrs.id)) {
+      if (path === '/carriers/' && node.tagName === 'h3') {
         assert(!ids.has(attrs.id), attrs.id);
-        if (attrs.id.startsWith('service-')) services.add(attrs.id);
-        else {
-          const key = attrs.id.split('-').slice(0, 2).join('-');
-          assert.equal(node.tagName, 'span', path);
-          assert(
-              node.parentNode.tagName === 'h3' ||
-                node.parentNode.tagName === 'li' ||
-              node.parentNode.parentNode.tagName === 'li',
-            path + ' ' + attrs.id,
-          );
-          inline.add(key);
-          placements++;
-        }
+        services.add(attrs.id);
+      }
+      if (/^contact-\d+(-\d+)?$/.test(attrs.id)) {
+        assert(!ids.has(attrs.id), attrs.id);
+        const key = attrs.id.split('-').slice(0, 2).join('-');
+        assert.equal(node.tagName, 'span', path);
+        assert(
+          node.parentNode.tagName === 'h3' ||
+            node.parentNode.tagName === 'li' ||
+            node.parentNode.parentNode.tagName === 'li',
+          path + ' ' + attrs.id,
+        );
+        inline.add(key);
+        placements++;
       }
       ids.add(attrs.id);
     }
@@ -91,7 +94,10 @@ assert(!inline.has('contact-316'), 'Retired furniture restoration listing');
 assert(
   accommodations.length > 0 &&
     inline.size >= 290 &&
-    services.size >= 57 &&
+    services.size > 0 && services.size === directoryEntries &&
+    pages.get('/services/').has('boo-mountain-bike-park') &&
+    pages.get('/shopping/').has('сдэк') &&
+    pages.get('/shopping/').has('амтранс') &&
     pages.get('/transport/').has('arpi-taxi') &&
     routes >= 21 &&
     images.length >= 2,

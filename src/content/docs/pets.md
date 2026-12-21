@@ -6,29 +6,29 @@ prev: false
 next: false
 ---
 
-В Ванадзоре есть ветеринарная клиника «Шунн у Катун», основанная релокантами — их [адрес](https://yandex.com/maps/org/161597163350) и [сайт](https://shunnukatun.am).
+В Ванадзоре есть ветеринарная клиника «Шунн у Катун», основанная релокантами — [**ул. Ованеса Туманяна, 7**](https://yandex.com/maps/org/161597163350) и [сайт](https://shunnukatun.am).
 
 - <span id="contact-268"></span>**Ветеринарная клиника Шунн у Катун** — Уход за животными · 💯 Рекомендуем
 
-  [Яндекс Карты](https://yandex.com/maps/org/161597163350) · https://shunnukatun.am
+  [**ул. Ованеса Туманяна, 7**](https://yandex.com/maps/org/161597163350) · https://shunnukatun.am
 
 ### Zoo Market<span id="contact-259"></span>
-[Яндекс Карты](https://yandex.com/maps/org/83727697304) · ул. Вардананц, 116B/8 · [+374 98 036080](tel:+37498036080)
+[**ул. Вардананц, 116B/8**](https://yandex.com/maps/org/83727697304) · [+374 98 036080](tel:+37498036080)
 
 Уход за животными
 
 ### Зоомагазин<span id="contact-261"></span>
-[Яндекс Карты](https://yandex.com/maps/org/243959519261) · ул. Гарегина Нжде, 6
+[**ул. Гарегина Нжде, 6**](https://yandex.com/maps/org/243959519261)
 
 Уход за животными
 
 ### Зоомагазин Antarain Dzayner<span id="contact-260"></span>
-[Яндекс Карты](https://yandex.com/maps/org/27702919185) · ул. Татеракан, 4 · [+374 93 272703](tel:+37493272703)
+[**ул. Татеракан, 4**](https://yandex.com/maps/org/27702919185) · [+374 93 272703](tel:+37493272703)
 
 Уход за животными
 
 ### Зоомагазин Bonm Ascota<span id="contact-258"></span>
-[Яндекс Карты](https://yandex.com/maps/org/187851172957) · ул. Мовсеса Хоренаци, 1Г · [+374 93 560993](tel:+37493560993)
+[**ул. Мовсеса Хоренаци, 1Г**](https://yandex.com/maps/org/187851172957) · [+374 93 560993](tel:+37493560993)
 
 Уход за животными
 
@@ -39,7 +39,7 @@ next: false
   [Telegram](https://t.me/canis_shamanis) · https://www.instagram.com/kinolog.lori
 
 ### Магазин<span id="contact-262"></span>
-[Яндекс Карты](https://yandex.com/maps/org/23299910553) · ул. Алабяна, 6
+[**ул. Алабяна, 6**](https://yandex.com/maps/org/23299910553)
 
 Уход за животными
 

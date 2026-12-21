@@ -1,22 +1,18 @@
 ---
-title: Транспорт
+title: Междугородний транспорт
 sidebar:
   order: 170
+tableOfContents:
+  maxHeadingLevel: 2
 prev: false
 next: false
 ---
 
-:::caution[*pages in progress*]
-
-[Транспорт и доставка](/directory/)
-
-[Обслуживание авто](/auto/)
-
-:::
+Возможно, вы ищете это: [Такси и грузоперевозки](/carriers/)
 
 <div id="schedule"></div>
 
-:::note[Перед поездкой]
+:::note[Внимание]
 Расписание и цены могли измениться. Заранее уточните время отправления и стоимость проезда у водителя или позвоните на автовокзал Ванадзора по номеру [+374 94 408233](tel:+37494408233).
 :::
 
@@ -61,6 +57,12 @@ next: false
 
 [Vladimir M. в чате «Ванадзор по темам»](https://t.me/vanadzor_reloc/7598/62610) · <time datetime="2026-12-08">8 декабря 2026 года</time>
 :::
+
+### Yandex Go
+
+[Android][yandex-go-android] · [iOS][yandex-go-ios] · [+374 10 770770](tel:+37410770770)
+
+В Yandex Go можно заказать сборное или индивидуальное такси из Ванадзора в Ереван.
 
 <div id="gyumri"></div>
 
@@ -148,7 +150,7 @@ next: false
 
 ### Сборное такси в Тбилиси
 
-- **Место отправления:** [Яндекс Карты](https://yandex.com/maps/org/98919070934/)
+- **Место отправления:** [**Лорийское шоссе, 1/6**](https://yandex.com/maps/org/98919070934/)
 - **Цена:** 8000 ֏ или 50 лари
 - **Контакты:** [+374 44 065555](tel:+37444065555) · [+374 44 320461](tel:+37444320461)
 
@@ -340,6 +342,9 @@ next: false
 - **Выезд из Степанавана:** 12:00
 - **Цена:** 3500 ֏
 - **Контакт:** [+374 99 343418](tel:+37499343418)
+
+[yandex-go-android]: https://play.google.com/store/apps/details?id=ru.yandex.taxi
+[yandex-go-ios]: https://apps.apple.com/us/app/yandex-go-taxi-food-delivery/id472650686
 
 [arpi-taxi-android]: https://play.google.com/store/apps/details?id=ru.taximaster.tmtaxicaller.id2930
 [arpi-taxi-ios]: https://apps.apple.com/am/app/taxi-arpi/id1500879805

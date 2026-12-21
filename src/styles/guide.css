@@ -181,6 +181,7 @@ mobile-starlight-toc summary {
 }
 
 .starlight-aside--tip {
+  position: relative;
   --guide-callout-icon: '💬';
   background-color: rgb(59 130 246 / 12%);
 }
@@ -189,9 +190,67 @@ mobile-starlight-toc summary {
   font-style: italic;
 }
 
-.starlight-aside--tip .starlight-aside__content > p:last-child:has(time) {
+.starlight-aside--tip:has(> .review-toggle:not([hidden])) .starlight-aside__title {
+  padding-inline-end: 2rem;
+}
+
+.starlight-aside--tip .starlight-aside__content > p:has(time) {
+  margin-top: 0.5rem;
   font-style: normal;
   font-size: 0.875rem;
+}
+
+@media screen {
+  .review-body.is-collapsed {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+
+  .review-body.is-collapsed > p {
+    margin-block: 0;
+  }
+}
+
+.starlight-aside--tip .review-toggle {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+
+.review-toggle::before {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-20%) rotate(45deg);
+}
+
+.review-toggle[aria-expanded="true"]::before {
+  transform: translateY(20%) rotate(225deg);
+}
+
+.review-toggle:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+@media print {
+  .review-toggle {
+    display: none;
+  }
 }
 
 .starlight-aside--caution {
@@ -561,22 +620,28 @@ mobile-starlight-toc summary {
   }
 }
 
-.sl-markdown-content #hotels ~ .level-h4 {
+.sl-markdown-content .level-h2:has(> #hotels) ~ .level-h4,
+.transport-directory > .level-h3 {
   display: list-item;
   list-style: disc outside;
   margin-top: 1.25rem;
 }
 
-.sl-markdown-content #hotels ~ :is(.level-h4, p) {
+.sl-markdown-content .level-h2:has(> #hotels) ~ :is(.level-h4, p),
+.transport-directory > .level-h3,
+.transport-directory > .level-h3 + p,
+.transport-directory > .level-h3 + p + p {
   margin-inline-start: 1.25rem;
 }
 
-.sl-markdown-content #hotels ~ .level-h4 h4 {
+.sl-markdown-content .level-h2:has(> #hotels) ~ .level-h4 h4,
+.transport-directory > .level-h3 h3 {
   font-size: 1rem;
   font-weight: 600;
 }
 
-.sl-markdown-content #hotels ~ .level-h4 + p,
+.sl-markdown-content .level-h2:has(> #hotels) ~ .level-h4 + p,
+.transport-directory > .level-h3 + p,
 .sl-markdown-content .level-h3 + p:has(> a:first-child[href^="https://yandex.com/maps/"]) {
   margin-top: 0.25rem;
 }

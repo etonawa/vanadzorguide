@@ -23,7 +23,9 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
 ---
 
 <MarkdownContent>
-  <slot />
+  {Astro.locals.starlightRoute.id === 'carriers' ? (
+    <div class="transport-directory"><slot /></div>
+  ) : <slot />}
   {change && (
     <Aside title={change.date ? `Последнее обновление: ${change.date}` : 'Последнее обновление'}>
       <Fragment set:html={change.html} />
@@ -31,3 +33,35 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
     </Aside>
   )}
 </MarkdownContent>
+
+<script>
+  const tips = document.querySelectorAll('.starlight-aside--tip .starlight-aside__content');
+  tips.forEach((content, index) => {
+    const source = content.querySelector(':scope > p:last-child:has(time)');
+    const body = document.createElement('div');
+    body.className = 'review-body';
+    body.id = `review-body-${index}`;
+    while (content.firstChild && content.firstChild !== source) {
+      body.append(content.firstChild);
+    }
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'review-toggle';
+    toggle.setAttribute('aria-controls', body.id);
+    toggle.hidden = true;
+    content.prepend(body);
+    content.before(toggle);
+
+    function setExpanded(expanded: boolean) {
+      body.classList.toggle('is-collapsed', !expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-label', expanded ? 'Свернуть отзыв' : 'Читать отзыв полностью');
+      toggle.hidden = !expanded && body.scrollHeight <= body.clientHeight + 1;
+    }
+    setExpanded(false);
+    toggle.addEventListener('click', () => setExpanded(body.classList.contains('is-collapsed')));
+    new ResizeObserver(() => {
+      if (body.classList.contains('is-collapsed')) setExpanded(false);
+    }).observe(body);
+  });
+</script>

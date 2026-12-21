@@ -34,7 +34,7 @@ next: false
   [+374 93 188673](tel:+37493188673)
 
 ### 1-я поликлиника<span id="contact-31"></span>
-[Яндекс Карты](https://yandex.com/maps/org/38612875215) · ул. Мясникяна, 17 · [Сайт](https://vanpol.ru/) · [Facebook](https://www.facebook.com/profile.php?id=100063498342894) · [+374 322 20414](tel:+37432220414)
+[**ул. Мясникяна, 17**](https://yandex.com/maps/org/38612875215) · [Сайт](https://vanpol.ru/) · [Facebook](https://www.facebook.com/profile.php?id=100063498342894) · [+374 322 20414](tel:+37432220414)
 
 Медцентры и клиники
 
@@ -49,19 +49,19 @@ next: false
 Прививки от гриппа бесплатно всем
 
 ### Sana Medical Center<span id="contact-33"></span>
-[Яндекс Карты](https://yandex.com/maps/org/95307047046) · ул. Ованеса Туманяна, 6 · [+374 93 493490](tel:+37493493490)
+[**ул. Ованеса Туманяна, 6**](https://yandex.com/maps/org/95307047046) · [+374 93 493490](tel:+37493493490)
 
 Медцентры и клиники
 
 Специализируется на акупунктуре
 
 ### Yan Clinic — КТ, МРТ, УЗИ<span id="contact-25-2"></span>
-[Яндекс Карты](https://yandex.com/maps/org/yan_clinic_medical_center/29996528893) · ул. Вардананц, 30/5 · [Facebook](https://www.facebook.com/share/16nbzfPMqg/) · [Instagram](https://www.instagram.com/yanclinic_vanadzor) · [+374 95 388800](tel:+37495388800)
+[**ул. Вардананц, 30/5**](https://yandex.com/maps/org/yan_clinic_medical_center/29996528893) · [Facebook](https://www.facebook.com/share/16nbzfPMqg/) · [Instagram](https://www.instagram.com/yanclinic_vanadzor) · [+374 95 388800](tel:+37495388800)
 
 Анализы, Медцентры и клиники
 
 ### Ванадзорский медицинский центр<span id="contact-32"></span>
-[Яндекс Карты](https://yandex.com/maps/org/238422793847) · [Сайт](https://vanmc.am/) · [Facebook](https://www.facebook.com/pages/category/Health-Beauty/%D5%8E%D5%A1%D5%B6%D5%A1%D5%B1%D5%B8%D6%80%D5%AB-%D4%B2%D5%AA%D5%B7%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6-%D4%BF%D5%A5%D5%B6%D5%BF%D6%80%D5%B8%D5%B6-1602914506495718/) · [+374 322 23658](tel:+37432223658) · [+374 322 24445](tel:+37432224445)
+[**ул. Гарегина Нжде, 2/42**](https://yandex.com/maps/org/238422793847) · [Сайт](https://vanmc.am/) · [Facebook](https://www.facebook.com/pages/category/Health-Beauty/%D5%8E%D5%A1%D5%B6%D5%A1%D5%B1%D5%B8%D6%80%D5%AB-%D4%B2%D5%AA%D5%B7%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6-%D4%BF%D5%A5%D5%B6%D5%BF%D6%80%D5%B8%D5%B6-1602914506495718/) · [+374 322 23658](tel:+37432223658) · [+374 322 24445](tel:+37432224445)
 
 Аптеки, Медцентры и клиники
 
@@ -80,38 +80,38 @@ next: false
 
 - <span id="contact-27"></span>**Лорийский региональный психиатрический диспансер, ПНД** — Медцентры и клиники
 
-  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9jQEAEQFpqfXRxc3RlYg==) · [+374 322 24163](tel:+37432224163)
+  [**ул. Гарегина Нжде, 57**](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg9jQEAEQFpqfXRxc3RlYg==) · [+374 322 24163](tel:+37432224163)
 
   Бесплатно с направлением из поликлиники, учёта никакого нет, всё демократично, помогут
 
 ### Медцентр Вардананц<span id="contact-36"></span>
-[Яндекс Карты](https://yandex.com/maps/org/22630224169) · ул. Татеракан, 2 · [Сайт](https://vardanants.am/ru) · [+374 10 592100](tel:+37410592100) · [+374 12 592100](tel:+37412592100) · [+374 98 592100](tel:+37498592100)
+[**ул. Татеракан, 2**](https://yandex.com/maps/org/22630224169) · [Сайт](https://vardanants.am/ru) · [+374 10 592100](tel:+37410592100) · [+374 12 592100](tel:+37412592100) · [+374 98 592100](tel:+37498592100)
 
 Медцентры и клиники
 
 Цены выше среднего
 
 ### Медцентр Лоримед<span id="contact-37"></span>
-[Яндекс Карты](https://yandex.com/maps/org/22132084852) · ул. Татеракан, 6 · [+374 322 23111](tel:+37432223111)
+[**ул. Татеракан, 6**](https://yandex.com/maps/org/22132084852) · [+374 322 23111](tel:+37432223111)
 
 Медцентры и клиники
 
 Рекомендуют эндокринолога Джавеляна
 
 ### Медцентр Нормед<span id="contact-35-2"></span>
-[Яндекс Карты](https://yandex.com/maps/org/225577167138) · ул. Гарегина Нжде, 24 · [Сайт](https://normed.am/ru) · [Сайт 2](https://www.normed.am/hy/contact) · [Facebook](http://facebook.com/normedmedicalcenter) · [Instagram](http://instagram.com/normed_medical_center) · [+374 322 24090](tel:+37432224090) · [+374 322 41164](tel:+37432241164) · [+374 55 422211](tel:+37455422211) · [+374 10 542424](tel:+37410542424) · [+374 312 32733](tel:+37431232733) · [+374 55 422206](tel:+37455422206) · [+374 10 289528](tel:+37410289528) · [+374 322 89528](tel:+37432289528) · [+374 55 422201](tel:+37455422201)
+[**ул. Гарегина Нжде, 24**](https://yandex.com/maps/org/225577167138) · [Сайт](https://normed.am/ru) · [Сайт 2](https://www.normed.am/hy/contact) · [Facebook](http://facebook.com/normedmedicalcenter) · [Instagram](http://instagram.com/normed_medical_center) · [+374 322 24090](tel:+37432224090) · [+374 322 41164](tel:+37432241164) · [+374 55 422211](tel:+37455422211) · [+374 10 542424](tel:+37410542424) · [+374 312 32733](tel:+37431232733) · [+374 55 422206](tel:+37455422206) · [+374 10 289528](tel:+37410289528) · [+374 322 89528](tel:+37432289528) · [+374 55 422201](tel:+37455422201)
 
 Анализы, Медцентры и клиники
 
 Много рекомендаций, прием врача около 5000
 
 ### Ортопедический салон Planta Sana<span id="contact-34"></span>
-[Яндекс Карты](https://yandex.com/maps/org/226954399970) · ул. Газароса Агаяна, 82-3 · [Сайт](https://plantasana.am/) · [+374 95 778383](tel:+37495778383)
+[**ул. Газароса Агаяна, 82-3**](https://yandex.com/maps/org/226954399970) · [Сайт](https://plantasana.am/) · [+374 95 778383](tel:+37495778383)
 
 Медцентры и клиники
 
 ### Офтальмологическая клиника, окулист<span id="contact-30"></span>
-[Яндекс Карты](https://yandex.com/maps/org/197201622524) · ул. Гарегина Нжде, 11 · [+374 93 385888](tel:+37493385888) · [+374 322 42540](tel:+37432242540)
+[**ул. Гарегина Нжде, 11**](https://yandex.com/maps/org/197201622524) · [+374 93 385888](tel:+37493385888) · [+374 322 42540](tel:+37432242540)
 
 Медцентры и клиники
 
@@ -122,7 +122,7 @@ next: false
 ## Аптеки
 
 ### Stimul (работает до 01:00)<span id="contact-38"></span>
-[Яндекс Карты](https://yandex.com/maps/org/23624096031) · пр. Тиграна Меца, 34B/2
+[**пр. Тиграна Меца, 34B/2**](https://yandex.com/maps/org/23624096031)
 
 Аптеки
 
@@ -133,12 +133,12 @@ next: false
   Есть приложение, доставка в аптеки Ванадзора
 
 ### Аптека (работает до полуночи)<span id="contact-39"></span>
-[Яндекс Карты](https://yandex.com/maps/org/126682552885) · пр. Тиграна Меца, 55
+[**пр. Тиграна Меца, 55**](https://yandex.com/maps/org/126682552885)
 
 Аптеки
 
 ### Ванадзорский медицинский центр<span id="contact-32-2"></span>
-[Яндекс Карты](https://yandex.com/maps/org/238422793847) · [Сайт](https://vanmc.am/) · [Facebook](https://www.facebook.com/pages/category/Health-Beauty/%D5%8E%D5%A1%D5%B6%D5%A1%D5%B1%D5%B8%D6%80%D5%AB-%D4%B2%D5%AA%D5%B7%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6-%D4%BF%D5%A5%D5%B6%D5%BF%D6%80%D5%B8%D5%B6-1602914506495718/) · [+374 322 23658](tel:+37432223658) · [+374 322 24445](tel:+37432224445)
+[**ул. Гарегина Нжде, 2/42**](https://yandex.com/maps/org/238422793847) · [Сайт](https://vanmc.am/) · [Facebook](https://www.facebook.com/pages/category/Health-Beauty/%D5%8E%D5%A1%D5%B6%D5%A1%D5%B1%D5%B8%D6%80%D5%AB-%D4%B2%D5%AA%D5%B7%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6-%D4%BF%D5%A5%D5%B6%D5%BF%D6%80%D5%B8%D5%B6-1602914506495718/) · [+374 322 23658](tel:+37432223658) · [+374 322 24445](tel:+37432224445)
 
 Аптеки, Медцентры и клиники
 
@@ -158,7 +158,7 @@ next: false
 ## Стоматология
 
 ### Aghababyan dental clinic<span id="contact-8"></span>
-[Яндекс Карты](https://yandex.com/maps/org/7900884792/) · ул. Вардананц, 23 · [Facebook](https://www.facebook.com/Aghababyandentalclinic) · [+374 322 22636](tel:+37432222636) · [+374 93 922636](tel:+37493922636) · [+374 95 700100](tel:+37495700100)
+[**ул. Вардананц, 23**](https://yandex.com/maps/org/7900884792/) · [Facebook](https://www.facebook.com/Aghababyandentalclinic) · [+374 322 22636](tel:+37432222636) · [+374 93 922636](tel:+37493922636) · [+374 95 700100](tel:+37495700100)
 
 Стоматология
 
@@ -166,7 +166,7 @@ next: false
 
 - <span id="contact-12"></span>**Dens Clinic, Ваграм Никогосян** — Стоматология
 
-  [Яндекс Карты](https://yandex.com/maps/org/58826774255) · [+374 77 951093](tel:+37477951093)
+  [**ул. Вардананц, 80**](https://yandex.com/maps/org/58826774255) · [+374 77 951093](tel:+37477951093)
 
   Также доктор Ованес на 2 этаже и Арен Артурович +374 77 951093
 
@@ -175,7 +175,7 @@ next: false
   [+374 322 41383](tel:+37432241383) · [+374 77 509086](tel:+37477509086)
 
 ### Optimum Dental Clinic<span id="contact-13"></span>
-[Яндекс Карты](https://yandex.com/maps/org/120963849196) · пр. Тиграна Меца, 29 · [Facebook](https://www.facebook.com/pages/Optimum/1412736418997656) · [+374 322 23115](tel:+37432223115) · [+374 98 323115](tel:+37498323115)
+[**пр. Тиграна Меца, 29**](https://yandex.com/maps/org/120963849196) · [Facebook](https://www.facebook.com/pages/Optimum/1412736418997656) · [+374 322 23115](tel:+37432223115) · [+374 98 323115](tel:+37498323115)
 
 Стоматология
 
@@ -194,7 +194,7 @@ next: false
   [+374 93 893230](tel:+37493893230)
 
 ### Ванмед<span id="contact-15"></span>
-[Яндекс Карты](https://yandex.com/maps/org/64066599106) · ул. Закаряна, 29 · [Facebook](https://www.facebook.com/vanmedmsc/) · [+374 322 22401](tel:+37432222401) · [+374 322 44328](tel:+37432244328) · [+374 322 44606](tel:+37432244606) · [+374 98 662401](tel:+37498662401)
+[**ул. Закаряна, 29**](https://yandex.com/maps/org/64066599106) · [Facebook](https://www.facebook.com/vanmedmsc/) · [+374 322 22401](tel:+37432222401) · [+374 322 44328](tel:+37432244328) · [+374 322 44606](tel:+37432244606) · [+374 98 662401](tel:+37498662401)
 
 Стоматология
 
@@ -203,7 +203,7 @@ next: false
 Нарек Исаакян — запись через медсестру Кристину +374 94 914100
 
 ### Витадент, Саркис<span id="contact-11"></span>
-[Яндекс Карты](https://yandex.com/maps/org/17825339296/) · ул. Вардананц, 49 · [+374 322 41119](tel:+37432241119)
+[**ул. Вардананц, 49**](https://yandex.com/maps/org/17825339296/) · [+374 322 41119](tel:+37432241119)
 
 Стоматология
 
@@ -222,26 +222,26 @@ next: false
   Московян, 6 (с торца) · [+374 322 23837](tel:+37432223837) · [+374 96 514233](tel:+37496514233)
 
 ### Клиника Ами дент<span id="contact-14"></span>
-[Яндекс Карты](https://yandex.com/maps/org/223544630231) · Ереванское шоссе, 103А · [+374 94 753727](tel:+37494753727)
+[**Ереванское шоссе, 103А**](https://yandex.com/maps/org/223544630231) · [+374 94 753727](tel:+37494753727)
 
 Стоматология
 
 Рекомендовали доктора Ашота Амиряна, не рекомендовали Татевик
 
 ### Клиника Давинчи, врач Искандарян<span id="contact-17"></span>
-[Яндекс Карты](https://yandex.com/maps/org/242342227659) · ул. Ованеса Туманяна, 5 · [+374 93 333170](tel:+37493333170)
+[**ул. Ованеса Туманяна, 5**](https://yandex.com/maps/org/242342227659) · [+374 93 333170](tel:+37493333170)
 
 Стоматология
 
 Цена выше среднего, умеют работать со страховыми, есть гарантия
 
 ### Клиника Жпит, Ирина Гамбарян<span id="contact-18"></span>
-[Яндекс Карты](https://yandex.com/maps/org/55477705490/) · ул. Григора Лусаворича, 54Д/2 · [Сайт](https://www.pages.am/hy/pages/jpit-stomatologiakan-klinika/) · [Facebook](https://www.facebook.com/zpit.stomatologiakan.klinika.2025) · [+374 55 020502](tel:+37455020502)
+[**ул. Григора Лусаворича, 54Д/2**](https://yandex.com/maps/org/55477705490/) · [Сайт](https://www.pages.am/hy/pages/jpit-stomatologiakan-klinika/) · [Facebook](https://www.facebook.com/zpit.stomatologiakan.klinika.2025) · [+374 55 020502](tel:+37455020502)
 
 Стоматология
 
 ### Клиника Оганян, врач Ваник Оганян, врач Армен<span id="contact-10"></span>
-[Яндекс Карты](https://yandex.com/maps/org/26147571199/) · ул. Вардананц, 45 · [Facebook](https://www.facebook.com/100931229259028) · [+374 96 089979](tel:+37496089979) · [+374 95 089979](tel:+37495089979)
+[**ул. Вардананц, 45**](https://yandex.com/maps/org/26147571199/) · [Facebook](https://www.facebook.com/100931229259028) · [+374 96 089979](tel:+37496089979) · [+374 95 089979](tel:+37495089979)
 
 Стоматология
 
@@ -252,7 +252,7 @@ next: false
   [+374 91 113031](tel:+37491113031) · [+374 94 328492](tel:+37494328492)
 
 ### Эдгар Варосян, "Варосян Дент"<span id="contact-9"></span>
-[Яндекс Карты](https://yandex.com/maps/org/23388556211) · ул. Вардананц, 36 · [Facebook](https://www.facebook.com/351854294970827) · [+374 322 25445](tel:+37432225445) · [+374 94 520403](tel:+37494520403) · [+374 95 920403](tel:+37495920403)
+[**ул. Вардананц, 36**](https://yandex.com/maps/org/23388556211) · [Facebook](https://www.facebook.com/351854294970827) · [+374 322 25445](tel:+37432225445) · [+374 94 520403](tel:+37494520403) · [+374 95 920403](tel:+37495920403)
 
 Стоматология
 
@@ -261,55 +261,55 @@ next: false
 ## Анализы
 
 ### EcoSense<span id="contact-22"></span>
-[Яндекс Карты](https://yandex.com/maps/org/166501280523) · пр. Тиграна Меца, 26 · [Сайт](https://www.ecosense.am/) · [+374 322 42442](tel:+37432242442)
+[**пр. Тиграна Меца, 26**](https://yandex.com/maps/org/166501280523) · [Сайт](https://www.ecosense.am/) · [+374 322 42442](tel:+37432242442)
 
 Анализы
 
 Цена выше среднего, но есть некоторые анализы, которых нет в других
 
 ### Eva Lab<span id="contact-21"></span>
-[Яндекс Карты](https://yandex.com/maps/org/167282383275) · ул. Ованеса Туманяна, 3 · [Сайт](http://evalab.am/) · [+374 99 942200](tel:+37499942200) · [+374 322 42200](tel:+37432242200)
+[**ул. Ованеса Туманяна, 3**](https://yandex.com/maps/org/167282383275) · [Сайт](http://evalab.am/) · [+374 99 942200](tel:+37499942200) · [+374 322 42200](tel:+37432242200)
 
 Анализы
 
 ### Invitro<span id="contact-24"></span>
-[Яндекс Карты](https://yandex.com/maps/org/invitro/151623541751) · ул. Вардананц, 19 · [Сайт](https://www.invitromed.am/) · [FB Invitro Армения](https://www.facebook.com/Invitro.Armenia) · [Instagram](https://www.instagram.com/invitroarmenia) · [FB Invitro Ванадзор](https://www.facebook.com/953561327843569) · [+374 60 651010](tel:+37460651010)
+[**ул. Вардананц, 19**](https://yandex.com/maps/org/invitro/151623541751) · [Сайт](https://www.invitromed.am/) · [FB Invitro Армения](https://www.facebook.com/Invitro.Armenia) · [Instagram](https://www.instagram.com/invitroarmenia) · [FB Invitro Ванадзор](https://www.facebook.com/953561327843569) · [+374 60 651010](tel:+37460651010)
 
 Анализы
 
 ### VanMax Ray — КТ<span id="contact-26"></span>
-[Яндекс Карты](https://yandex.com/maps/org/220527235392) · ул. Вардананц, 122 · [Сайт](http://www.dimax-ray.com/) · [Viber](https://viber.click/37499075575) · [WhatsApp](https://wa.me/37499075575) · [Facebook](https://www.facebook.com/Vanmaxray/) · [+374 99 075575](tel:+37499075575) · [+374 322 75757](tel:+37432275757)
+[**ул. Вардананц, 122**](https://yandex.com/maps/org/220527235392) · [Сайт](http://www.dimax-ray.com/) · [Viber](https://viber.click/37499075575) · [WhatsApp](https://wa.me/37499075575) · [Facebook](https://www.facebook.com/Vanmaxray/) · [+374 99 075575](tel:+37499075575) · [+374 322 75757](tel:+37432275757)
 
 Анализы
 
 ### Yan Clinic — КТ, МРТ, УЗИ<span id="contact-25"></span>
-[Яндекс Карты](https://yandex.com/maps/org/yan_clinic_medical_center/29996528893) · ул. Вардананц, 30/5 · [Facebook](https://www.facebook.com/share/16nbzfPMqg/) · [Instagram](https://www.instagram.com/yanclinic_vanadzor) · [+374 95 388800](tel:+37495388800)
+[**ул. Вардананц, 30/5**](https://yandex.com/maps/org/yan_clinic_medical_center/29996528893) · [Facebook](https://www.facebook.com/share/16nbzfPMqg/) · [Instagram](https://www.instagram.com/yanclinic_vanadzor) · [+374 95 388800](tel:+37495388800)
 
 Анализы, Медцентры и клиники
 
 ### Диагностический центр Оганян — массаж, УЗИ, ЭхоКГ, дуплекс<span id="contact-23"></span>
-[Яндекс Карты](https://yandex.com/maps/org/153984768584) · ул. Мясникяна, 23 · [+374 99 045709](tel:+37499045709) · [+374 322 45709](tel:+37432245709)
+[**ул. Мясникяна, 23**](https://yandex.com/maps/org/153984768584) · [+374 99 045709](tel:+37499045709) · [+374 322 45709](tel:+37432245709)
 
 Анализы
 
 Анализы не делают
 
 ### Лаборатории Давидянц<span id="contact-20"></span>
-[Яндекс Карты](https://yandex.com/maps/org/197134676513) · ул. Мясникяна, 19 · [Сайт](https://davlab.am/hy) · [WhatsApp](https://wa.me/37495550303) · [Facebook](https://www.facebook.com/pages/category/Medical-Lab/DavidyantsVanadzor/posts) · [+374 94 230163](tel:+37494230163)
+[**ул. Мясникяна, 19**](https://yandex.com/maps/org/197134676513) · [Сайт](https://davlab.am/hy) · [WhatsApp](https://wa.me/37495550303) · [Facebook](https://www.facebook.com/pages/category/Medical-Lab/DavidyantsVanadzor/posts) · [+374 94 230163](tel:+37494230163)
 
 Анализы
 
 Высылают анализы на email. На странице в Яндекс Картах есть прайс
 
 ### Медцентр Нормед<span id="contact-35"></span>
-[Яндекс Карты](https://yandex.com/maps/org/225577167138) · ул. Гарегина Нжде, 24 · [Сайт](https://normed.am/ru) · [Сайт 2](https://www.normed.am/hy/contact) · [Facebook](http://facebook.com/normedmedicalcenter) · [Instagram](http://instagram.com/normed_medical_center) · [+374 322 24090](tel:+37432224090) · [+374 322 41164](tel:+37432241164) · [+374 55 422211](tel:+37455422211) · [+374 10 542424](tel:+37410542424) · [+374 312 32733](tel:+37431232733) · [+374 55 422206](tel:+37455422206) · [+374 10 289528](tel:+37410289528) · [+374 322 89528](tel:+37432289528) · [+374 55 422201](tel:+37455422201)
+[**ул. Гарегина Нжде, 24**](https://yandex.com/maps/org/225577167138) · [Сайт](https://normed.am/ru) · [Сайт 2](https://www.normed.am/hy/contact) · [Facebook](http://facebook.com/normedmedicalcenter) · [Instagram](http://instagram.com/normed_medical_center) · [+374 322 24090](tel:+37432224090) · [+374 322 41164](tel:+37432241164) · [+374 55 422211](tel:+37455422211) · [+374 10 542424](tel:+37410542424) · [+374 312 32733](tel:+37431232733) · [+374 55 422206](tel:+37455422206) · [+374 10 289528](tel:+37410289528) · [+374 322 89528](tel:+37432289528) · [+374 55 422201](tel:+37455422201)
 
 Анализы, Медцентры и клиники
 
 Много рекомендаций, прием врача около 5000
 
 ### Пром-тест<span id="contact-19"></span>
-[Яндекс Карты](https://yandex.com/maps/org/208278942832) · 1-й пер. Мясникяна, 2/2 · [Сайт](http://www.promtest.am/) · [Facebook](https://www.facebook.com/promtestlaboratories.am) · [Instagram](https://www.instagram.com/promtestlaboratories/) · [+374 11 585858](tel:+37411585858) · [8599](tel:8599) · [+374 95 445858](tel:+37495445858)
+[**1-й пер. Мясникяна, 2/2**](https://yandex.com/maps/org/208278942832) · [Сайт](http://www.promtest.am/) · [Facebook](https://www.facebook.com/promtestlaboratories.am) · [Instagram](https://www.instagram.com/promtestlaboratories/) · [+374 11 585858](tel:+37411585858) · [8599](tel:8599) · [+374 95 445858](tel:+37495445858)
 
 Анализы
 

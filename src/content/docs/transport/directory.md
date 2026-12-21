@@ -130,7 +130,7 @@ sidebar:
 
 **Luna Pet Taxi**
 
-https://www.instagram.com/lunapettaxi
+https://www.instagram.com/lunapettaxi · [+374 98 221818](tel:+37498221818)
 
 Ереван, 🐶 Можно с животными
 

@@ -50,7 +50,7 @@ next: false
 Кафе · 💯 Рекомендуем · Для туристов
 
 ### Viewpoint Cafe / Boo Cafe<span id="contact-172"></span>
-[Яндекс Карты](https://yandex.com/maps/org/90335937892) · ул. Мясникяна, 90/2-3 · [Сайт](https://www.boopark.am/) · [Instagram](https://www.instagram.com/the_boo_cafe/) · [Facebook](https://www.facebook.com/108632518689383) · [Instagram 2](https://instagram.com/the_viewpoint_cafe) · [+374 33 808069](tel:+37433808069)
+[Яндекс Карты](https://yandex.com/maps/org/90335937892) · ул. Мясникяна, 90/2-3 · [Сайт](https://www.boopark.am/) · [Facebook](https://www.facebook.com/108632518689383) · [Instagram](https://instagram.com/the_viewpoint_cafe) · [+374 33 808069](tel:+37433808069)
 
 Кафе · 💯 Рекомендуем · Для туристов
 
@@ -71,7 +71,7 @@ next: false
 Фастфуд · 🥖 Хорошая шаурма
 
 ### Davas<span id="contact-286"></span>
-[Яндекс Карты](https://yandex.com/maps/org/davas/99200471128) · ул. Шинарарнери, 19Б · [Facebook](https://www.facebook.com/share/16T7npDRfN/) · [+374 93 577944](tel:+37493577944)
+[Яндекс Карты](https://yandex.com/maps/org/davas/99200471128) · ул. Шинарарнери, 19-2/1 (рядом с VTC) · [Facebook](https://www.facebook.com/share/16T7npDRfN/) · [+374 93 577944](tel:+37493577944)
 
 Фастфуд · 🥖 Хорошая шаурма
 
@@ -101,7 +101,7 @@ next: false
   М. Мкртчян, 4, Арцах Пурак
 
 ### Asteri<span id="contact-179"></span>
-[Яндекс Карты](https://yandex.com/maps/org/231450016166) · ул. Мясникяна, 5 · [Сайт](http://asteri.am/) · [Facebook](https://www.facebook.com/asterigreekbakery) · [Instagram](https://www.instagram.com/asterigreekbakery/) · [+374 99 171760](tel:+37499171760) · [+374 322 21229](tel:+37432221229)
+[Яндекс Карты](https://yandex.com/maps/org/231450016166) · ул. Мясникяна, 5/5-1 · [Сайт](http://asteri.am/) · [Facebook](https://www.facebook.com/asterigreekbakery) · [Instagram](https://www.instagram.com/asterigreekbakery/) · [+374 99 171760](tel:+37499171760) · [+374 322 21229](tel:+37432221229)
 
 Фудкорт
 
@@ -198,13 +198,13 @@ next: false
 Ресторан
 
 ### Masoor<span id="contact-176"></span>
-[Яндекс Карты](https://yandex.com/maps/org/229546493074) · [Instagram](https://www.instagram.com/masoorvanadzor) · [Facebook](https://www.facebook.com/MasoorFamilyRestaurant) · [+374 60 515515](tel:+37460515515)
+[Яндекс Карты](https://yandex.com/maps/org/229546493074) · рядом с центральной площадью · [Instagram](https://www.instagram.com/masoorvanadzor) · [Facebook](https://www.facebook.com/MasoorFamilyRestaurant) · [+374 60 515515](tel:+37460515515)
 
 Ресторан
 
 - <span id="contact-323"></span>**Molly Nera Fish Bar** — Кафе, Суши
 
-  [Google Maps](https://maps.app.goo.gl/zXrAvficxSVYJ39h9) · https://www.instagram.com/molly_nera_fish_bar · [+374 33 716677](tel:+37433716677)
+  [Google Maps](https://maps.app.goo.gl/zXrAvficxSVYJ39h9) · ул. Вардананц, 84/1-1 · https://www.instagram.com/molly_nera_fish_bar · [+374 33 716677](tel:+37433716677)
 
 ### Mon Paris<span id="contact-191"></span>
 [Яндекс Карты](https://yandex.com/maps/org/193039836935) · ул. Мясникяна, 12
@@ -212,7 +212,7 @@ next: false
 Кафе
 
 ### Nectaro Tea House<span id="contact-183"></span>
-[Яндекс Карты](https://yandex.com/maps/org/90073970177) · [Instagram](https://instagram.com/nectaro_tea) · [Facebook](https://www.facebook.com/nectarotea) · [+374 77 775585](tel:+37477775585)
+[Яндекс Карты](https://yandex.com/maps/org/90073970177) · с. Гугарк · [Instagram](https://instagram.com/nectaro_tea) · [Facebook](https://www.facebook.com/nectarotea) · [+374 77 775585](tel:+37477775585)
 
 Кафе
 
@@ -314,12 +314,12 @@ next: false
 Есть постоянная экспозиция и регулярно проходят временные
 
 ### Теннисная академия<span id="contact-288"></span>
-[Яндекс Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
+[Яндекс Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · парк Азатамартикнери, 1/1 (рядом со школой № 11) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
 
 Детский досуг, Досуг, Фитнес
 
 ### Zeppelin<span id="contact-290"></span>
-[Яндекс Карты](https://yandex.com/maps/-/CTvVu21e) · пр. Тиграна Меца, 20/1 · [Instagram](https://www.instagram.com/zeppubarmenia) · [+374 98 279193](tel:+37498279193)
+[Яндекс Карты](https://yandex.com/maps/-/CTvVu21e) · пр. Тиграна Меца, 20/1 · [Instagram](https://www.instagram.com/zeeppelinpub/) · [+374 98 279193](tel:+37498279193)
 
 Бар · 💯 Рекомендуем
 
@@ -340,7 +340,7 @@ next: false
 
 - <span id="contact-236"></span>**Vanadzor American Corner — библиотека, разговорный клуб** — Досуг
 
-  [Яндекс Карты](https://yandex.com/maps/org/180274425000) · https://www.instagram.com/vanadzorac · [+374 322 41672](tel:+37432241672)
+  [Яндекс Карты](https://yandex.com/maps/org/180274425000) · ул. Вардананц, 25 · https://www.instagram.com/vanadzorac · [+374 322 41672](tel:+37432241672) · [+374 99 021672](tel:+37499021672)
 
 ### Ботанический сад, Артек<span id="contact-283"></span>
 [Яндекс Карты](https://yandex.com/maps/org/vanadzori_busabanakan_aygi/15134161904) · Ванадзорский ботанический сад
@@ -362,7 +362,7 @@ next: false
 На втором этаже работает Русский центр, проводят бесплатные курсы армянского. [+374 91 340282](tel:+37491340282), [+374 93 340282](tel:+37493340282) Гаяне, https://www.facebook.com/russkiycentr.vanadzor
 
 ### КиноЛори<span id="contact-230"></span>
-[Яндекс Карты](https://yandex.com/maps/org/27023709227) · ул. Карена Демирчяна, 25/1 · [Telegram](https://t.me/kinoloriam) · [Facebook](https://www.facebook.com/profile.php?id=61559299882639) · [Instagram](https://www.instagram.com/kino_lori_/) · [+374 94 725878](tel:+37494725878) · [+374 44 141494](tel:+37444141494)
+[Яндекс Карты](https://yandex.com/maps/org/27023709227) · ул. Карена Демирчяна, 25/1 · [Telegram](https://t.me/kinoloriam) · [+374 94 725878](tel:+37494725878) · [+374 44 141494](tel:+37444141494)
 
 Досуг
 
@@ -384,12 +384,12 @@ next: false
 ## Фитнес
 
 ### Elite Gym<span id="contact-275"></span>
-[Яндекс Карты](https://yandex.com/maps/org/elite_gym/87392807925) · ул. Алабяна, 1/2 · [Instagram](https://www.instagram.com/elitegym.am) · [+374 96 445558](tel:+37496445558)
+[Яндекс Карты](https://yandex.com/maps/org/elite_gym/87392807925) · ул. Алабяна, 1/2 · [Instagram](https://www.instagram.com/elitegym.am) · [+374 96 445558](tel:+37496445558) · [+374 43 888111](tel:+37443888111)
 
 Фитнес
 
 ### FightLife — кросс-фит, бокс<span id="contact-239"></span>
-[Яндекс Карты](https://yandex.com/maps/org/fightlife_mma_boxing_crossfit_muay_thai_bjj/30841921168/) · ул. Вардананц, 34/23 · [Instagram](https://instagram.com/fightlife_flc)
+[Яндекс Карты](https://yandex.com/maps/org/fightlife_mma_boxing_crossfit_muay_thai_bjj/30841921168/) · ул. Вардананц, 34/23 · [Instagram](https://instagram.com/fightlife_flc) · [+374 94 899007](tel:+37494899007)
 
 Фитнес
 
@@ -445,7 +445,7 @@ next: false
 Фитнес
 
 ### Теннисная академия<span id="contact-288-2"></span>
-[Яндекс Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
+[Яндекс Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · парк Азатамартикнери, 1/1 (рядом со школой № 11) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
 
 Детский досуг, Досуг, Фитнес
 
@@ -485,7 +485,7 @@ next: false
 >
 
 ### Alpha Educational Center<span id="contact-276"></span>
-[Яндекс Карты](https://yandex.com/maps/org/alpha_educational_center/28309597771) · ул. Вардананц, 11A · [Instagram](https://www.instagram.com/alpha.educentre)
+[Яндекс Карты](https://yandex.com/maps/org/alpha_educational_center/28309597771) · ул. Вардананц, 11/3 · [Instagram](https://www.instagram.com/alpha.educentre)
 
 Детский досуг, Обучение
 

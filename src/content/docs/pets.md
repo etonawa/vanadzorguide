@@ -48,4 +48,4 @@ next: false
 - [Гайд по бродячим собакам от кинолога](https://canis-shamanis.com/streetdogs)
 - [Инструкции по переезду в Армению с питомцем](https://haywiki.org/animals/flight-to-armenia.html)
 - [Чат по переезду и жизни с питомцем в Армении](https://t.me/am_pets)
-- [Такси, которое возит с питомцами](https://www.instagram.com/lunapettaxi)
+- [Такси, которое возит с питомцами](https://www.instagram.com/lunapettaxi) · [+374 98 221818](tel:+37498221818)

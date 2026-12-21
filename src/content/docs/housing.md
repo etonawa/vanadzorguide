@@ -1,7 +1,8 @@
 ---
-title: Жильё
+title: Поиск жилья в Ванадзоре
 sidebar:
   order: 130
+  label: Поиск жилья
 prev: false
 next: false
 ---
@@ -96,7 +97,7 @@ next: false
 [Яндекс Карты](https://yandex.com/maps/org/93666326176) · ул. Саят-Новы, 14 · [Viber](https://viber.click/37455309999) · [WhatsApp](https://wa.me/37455309999) · [Facebook](https://www.facebook.com/people/Hotel-apart-Sayat-Nova/100064167819619/) · [+374 55 309999](tel:+37455309999)
 
 #### Baron
-[Яндекс Карты](https://yandex.com/maps/org/89538257006) · ул. Алабяна, 1-1 · [Instagram](http://www.instagram.com/baron_hotel_vanadzor) · [+374 94 098840](tel:+37494098840)
+[Яндекс Карты](https://yandex.com/maps/org/89538257006) · ул. Алабяна, 1-1 · [+374 94 098840](tel:+37494098840)
 
 #### Nairi
 [Яндекс Карты](https://yandex.com/maps/org/233904340306) · ул. Наири, 10/2 · [+374 77 360360](tel:+37477360360)
@@ -137,9 +138,9 @@ next: false
 ### Прочее
 
 #### Glamping Park
-[Яндекс Карты](https://yandex.com/maps/org/glamping_park/60923708256) · [Instagram](https://instagram.com/glampingpark.am) · [WhatsApp](https://wa.me/37455515254) · [Facebook](https://www.facebook.com/100534222407048) · [+374 55 515254](tel:+37455515254)
+[Яндекс Карты](https://yandex.com/maps/org/glamping_park/60923708256) · с. Шаумян, Дилижанское шоссе, 1-й тупик, 11 · [Instagram](https://instagram.com/glampingpark.am) · [WhatsApp](https://wa.me/37455515254) · [Facebook](https://www.facebook.com/100534222407048) · [+374 55 515254](tel:+37455515254)
 
-#### Гостевой дом Dacha
+#### Гостевой дом Dacha («Дом искусства»)
 [Яндекс Карты](https://yandex.com/maps/org/217224390785) · с. Шаумян, 5-я улица, 12 · [Instagram](https://instagram.com/artwork_house_1) · [+374 98 333329](tel:+37498333329)
 
 #### Коттедж рядом с д. Дебет

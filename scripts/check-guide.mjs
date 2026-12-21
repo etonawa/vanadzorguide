@@ -81,9 +81,10 @@ const index = JSON.parse(
 );
 assert.equal(index.languages.ru.page_count, pages.size);
 assert.deepEqual(accommodations, expected);
+assert(!inline.has('contact-316'), 'Retired furniture restoration listing');
 assert(
   accommodations.length > 0 &&
-    inline.size >= 291 &&
+    inline.size >= 290 &&
     services.size >= 70 &&
     routes >= 23 &&
     images.length >= 2,

@@ -1,7 +1,8 @@
 ---
-title: Чаты и новости
+title: Ванадзорские чаты и новости
 sidebar:
   order: 120
+  label: Чаты и новости
 prev: false
 next: false
 ---
@@ -18,9 +19,11 @@ next: false
 - Бег, велопоездки и другой спорт: https://t.me/+P_WEOMCwyQkyZDAy
 - Футбол: https://t.me/+7sxufkxZRlRjN2Iy
 - Киноклуб: https://t.me/kinoklubvvanadzore
+- Хакспейс: https://t.me/retrovanadzor
 - Комнатные растения: https://t.me/vanadzor_jungles
 - Садоводство: https://t.me/Vanadzorgarden
 - Помощь бездомным животным: https://t.me/pethelpvanadzor
+- Астрономия: https://t.me/astrovanadzor
 
 Тематические чаты также объединены в сообщество, которое вы увидите при вступлении в главный чат.
 

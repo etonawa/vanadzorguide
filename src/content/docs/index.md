@@ -107,10 +107,10 @@ next: false
 
 <nav class="guide-tiles" aria-label="Переезжающим">
   <a href="/city/"><span aria-hidden="true">🏔️</span><span class="tile-title">Что такое Ванадзор</span></a>
-  <a href="/community/"><span aria-hidden="true">💬</span><span class="tile-title">Ванадзорские чаты и новости</span></a>
+  <a href="/community/"><span aria-hidden="true">💬</span><span class="tile-title">Чаты и новости</span></a>
   <a href="/housing/"><span aria-hidden="true">🏠</span><span class="tile-title">Поиск жилья</span></a>
-  <a href="/documents/"><span aria-hidden="true">📄</span><span class="tile-title">Регистрация, банки, обмен валюты, ИП, ВНЖ</span></a>
-  <a href="/social-card/"><span aria-hidden="true">🪪</span><span class="tile-title">Получение соцкарты</span></a>
+  <a href="/documents/"><span aria-hidden="true">📄</span><span class="tile-title">Регистрация, банки, валюта, ИП, ВНЖ</span></a>
+  <a href="/ssn/"><span aria-hidden="true">🪪</span><span class="tile-title">Получение соцкарты</span></a>
   <a href="/moving/"><span aria-hidden="true">🧳</span><span class="tile-title">Если вы уезжаете из России впервые</span></a>
 </nav>
 

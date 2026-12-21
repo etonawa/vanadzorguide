@@ -13,7 +13,7 @@ next: false
 Однако есть отзывы, что в школе №4 могут принимать по блату, если мест не хватает.
 
 ### Школа №4 — 1-9 классы на русском<span id="contact-243"></span>
-[Яндекс Карты](https://yandex.com/maps/org/111180248304) · пр. Тиграна Меца, 23 · [Facebook](https://www.facebook.com/393579467805509) · [+374 322 25450](tel:+37432225450) · [+374 322 25460](tel:+37432225460)
+[Яндекс Карты](https://yandex.com/maps/org/111180248304) · пр. Тиграна Меца, 23 · [+374 322 25450](tel:+37432225450) · [+374 322 25460](tel:+37432225460)
 
 Школа
 
@@ -69,14 +69,14 @@ next: false
 Детский досуг
 
 ### Гаянна Центр — многофункциональный досугово-образовательный центр<span id="contact-249"></span>
-[Яндекс Карты](https://yandex.com/maps/org/125246497527) · пр. Тиграна Меца, 17 · [Instagram](http://instagram.com/gayanna_armenia_wedding_show) · [Facebook](https://www.facebook.com/GayannaNGO) · [Facebook 2](https://www.facebook.com/GayannaArmenia) · [Instagram 2](https://www.instagram.com/gayanna_event_show) · [+374 55 898799](tel:+37455898799)
+[Яндекс Карты](https://yandex.com/maps/org/125246497527) · пр. Тиграна Меца, 17 · [Facebook](https://www.facebook.com/GayannaNGO) · [Facebook 2](https://www.facebook.com/GayannaArmenia) · [Instagram](https://www.instagram.com/gayanna_event_show) · [+374 55 898799](tel:+37455898799) · [+374 93 898799](tel:+37493898799)
 
 Детский досуг
 
 Танцы, уроки кулинарии, мультипликации, обучение детей и взрослых
 
 ### Alpha Educational Center<span id="contact-276"></span>
-[Яндекс Карты](https://yandex.com/maps/org/alpha_educational_center/28309597771) · ул. Вардананц, 11A · [Instagram](https://www.instagram.com/alpha.educentre)
+[Яндекс Карты](https://yandex.com/maps/org/alpha_educational_center/28309597771) · ул. Вардананц, 11/3 · [Instagram](https://www.instagram.com/alpha.educentre)
 
 Детский досуг, Обучение
 
@@ -120,6 +120,6 @@ next: false
 Детский досуг
 
 ### Теннисная академия<span id="contact-288"></span>
-[Яндекс Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
+[Яндекс Карты](https://yandex.com/maps/org/vanadzori_tenisi_akademia/204053106343) · парк Азатамартикнери, 1/1 (рядом со школой № 11) · [Instagram](https://www.instagram.com/vanadzor_tennis_academy) · [+374 99 522009](tel:+37499522009) · [+374 44 222547](tel:+37444222547)
 
 Детский досуг, Досуг, Фитнес

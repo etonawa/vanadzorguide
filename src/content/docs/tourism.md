@@ -29,7 +29,7 @@ next: false
 Кафе · 💯 Рекомендуем · Для туристов
 
 ### Viewpoint Cafe / Boo Cafe<span id="contact-172"></span>
-[Яндекс Карты](https://yandex.com/maps/org/90335937892) · ул. Мясникяна, 90/2-3 · [Сайт](https://www.boopark.am/) · [Instagram](https://www.instagram.com/the_boo_cafe/) · [Facebook](https://www.facebook.com/108632518689383) · [Instagram 2](https://instagram.com/the_viewpoint_cafe) · [+374 33 808069](tel:+37433808069)
+[Яндекс Карты](https://yandex.com/maps/org/90335937892) · ул. Мясникяна, 90/2-3 · [Сайт](https://www.boopark.am/) · [Facebook](https://www.facebook.com/108632518689383) · [Instagram](https://instagram.com/the_viewpoint_cafe) · [+374 33 808069](tel:+37433808069)
 
 Кафе · 💯 Рекомендуем · Для туристов
 
@@ -75,7 +75,7 @@ next: false
 От Ботсада можно подняться до заброшенного лагеря Артек [https://maps.app.goo.gl/kRaG4jmta2FFzxhi8](https://maps.app.goo.gl/kRaG4jmta2FFzxhi8)
 
 ### Zeppelin<span id="contact-290"></span>
-[Яндекс Карты](https://yandex.com/maps/-/CTvVu21e) · пр. Тиграна Меца, 20/1 · [Instagram](https://www.instagram.com/zeppubarmenia) · [+374 98 279193](tel:+37498279193)
+[Яндекс Карты](https://yandex.com/maps/-/CTvVu21e) · пр. Тиграна Меца, 20/1 · [Instagram](https://www.instagram.com/zeeppelinpub/) · [+374 98 279193](tel:+37498279193)
 
 Бар · 💯 Рекомендуем
 

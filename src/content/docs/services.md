@@ -84,10 +84,6 @@ next: false
 
   [+374 93 205902](tel:+37493205902)
 
-- <span id="contact-316"></span>**Реставрация мебели, Альбина** — Ремонт прочее, Услуги
-
-  [instagram.com/master_wood__](https://www.instagram.com/master_wood__)
-
 - <span id="contact-272-2"></span>**Татуировки, Ирина** — Услуги, Уход за собой
 
   [instagram.com/ra_tattoo._](https://instagram.com/ra_tattoo._)
@@ -297,7 +293,7 @@ next: false
 ## Уход за собой
 
 ### Dr. Sara — массаж, косметология<span id="contact-112"></span>
-[Яндекс Карты](https://yandex.com/maps/org/dr_sara/87870673206) · ул. Мовсеса Хоренаци, 8 · [Instagram](https://www.instagram.com/dr.sara_aesthetic) · [Instagram 2](https://www.instagram.com/dr.sara_.vanadzor) · [Facebook](https://www.facebook.com/www.sara.cosmetology.center) · [+374 93 036906](tel:+37493036906) · [+374 96 036900](tel:+37496036900)
+[Яндекс Карты](https://yandex.com/maps/org/dr_sara/87870673206) · ул. Мовсеса Хоренаци, 8 · [Instagram](https://www.instagram.com/dr.sara_aesthetic) · [Instagram 2](https://www.instagram.com/dr.sara_.vanadzor) · [Facebook](https://www.facebook.com/www.sara.cosmetology.center) · [+374 93 036906](tel:+37493036906) ([WhatsApp](https://wa.me/37493036906) · Viber) · [+374 96 036900](tel:+37496036900)
 
 Уход за собой
 
@@ -312,7 +308,7 @@ next: false
   Доставка в Ванадзор 1500 драм
 
 ### Vanill Aesthetics Studio<span id="contact-80"></span>
-[Яндекс Карты](https://yandex.com/maps/org/167951776981) · Ереванское шоссе, 103А · [Instagram](https://www.instagram.com/vanill_aesthetics_studio/) · [+374 98 419030](tel:+37498419030)
+пр. Тиграна Меца, 50 · [Instagram](https://www.instagram.com/vanill_aesthetics_studio/) · [+374 98 419030](tel:+37498419030)
 
 Уход за собой
 
@@ -323,7 +319,7 @@ next: false
 
 - <span id="contact-126"></span>**Барбер, Роман Серобян** — Уход за собой
 
-  Мясникян, 3а/3 · https://www.instagram.com/roman.serobyan · [+374 55 339525](tel:+37455339525) · [+374 98 339525](tel:+37498339525)
+  Мясникян, 3а/3 · https://www.instagram.com/roman.serobyan · [+374 55 339525](tel:+37455339525) ([WhatsApp](https://wa.me/37455339525) · Viber) · [+374 98 339525](tel:+37498339525)
 
 - <span id="contact-109"></span>**Маникюр** — Уход за собой
 
@@ -331,7 +327,7 @@ next: false
 
 - <span id="contact-108"></span>**Маникюр, Алла** — Уход за собой
 
-  https://www.instagram.com/nailsvanadzor
+  ул. Вардананц, 86 2/2 (парк Арцах) · https://www.instagram.com/nailsvanadzor
 
   По отзывам:
 
@@ -376,11 +372,11 @@ next: false
 
 - <span id="contact-122"></span>**Салон красоты Grace House** — Уход за собой
 
-  Мясникян 3А/1 · https://www.instagram.com/grace_house___/
+  Мясникян 3А/1 · https://www.instagram.com/grace_house___/ · [+374 43 205806](tel:+37443205806)
 
 - <span id="contact-121"></span>**Салон красоты И. Саакян** — Уход за собой
 
-  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==) · https://www.instagram.com/i.sahakyan_beauty_space
+  [Яндекс Карты](https://yandex.com/maps/10258/vanadzor/house/YE0Ycg5hQUEOQFpqfXRwcHhmZw==) · ул. Вардананц, 25А · https://www.instagram.com/i.sahakyan_beauty_space · [+374 96 110170](tel:+37496110170)
 
 - <span id="contact-272"></span>**Татуировки, Ирина** — Услуги, Уход за собой
 
@@ -496,7 +492,7 @@ next: false
 Магазины
 
 ### Флейта — музыкальные инструменты<span id="contact-95"></span>
-[Яндекс Карты](https://yandex.com/maps/org/124052382951) · ул. Мясникяна, 18Д · [Facebook](https://www.facebook.com/fleytaerjshtakanxanut) · [+374 93 926928](tel:+37493926928)
+ул. Вардананц, 70/3 · [Facebook](https://www.facebook.com/fleytaerjshtakanxanut) · [+374 93 926928](tel:+37493926928) · [+374 95 053550](tel:+37495053550) · [+374 93 832677](tel:+37493832677)
 
 Магазины
 

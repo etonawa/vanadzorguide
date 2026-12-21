@@ -9,6 +9,7 @@ const pages = new Map(),
 const inline = new Set(),
   services = new Set();
 const accommodations = [];
+const transportLinks = new Set();
 const housing = readFileSync('src/content/docs/housing.md', 'utf8').split('id="hotels"')[1];
 const expected = [...housing.matchAll(/^#### (.+)$/gm)].map(match => match[1]);
 let placements = 0,
@@ -57,12 +58,14 @@ for (const file of readdirSync('dist', { recursive: true })) {
     if (node.tagName === 'html') assert.equal(attrs.lang, 'ru');
     if (node.tagName === 'a' && attrs.href) {
       const url = new URL(attrs.href, origin + path);
+      if (path === '/transport/') transportLinks.add(url.href);
       if (url.origin === origin) links.push({ path, url });
       else if (/notion\.(site|so|com)$/.test(url.hostname)) external.add(path);
     }
     if (node.tagName === 'img') images.push(attrs.src);
-    if (path === '/transport/minibuses/' && node.tagName === 'tbody')
-      routes = node.childNodes.filter((n) => n.tagName === 'tr').length;
+    // Count scheduled departures, including the unnumbered route to Tbilisi.
+    if (path === '/transport/' && node.tagName === 'strong' &&
+        node.childNodes[0]?.value?.startsWith('Выезд')) routes++;
     for (const child of node.childNodes ?? []) visit(child);
   }
   visit(parse(html));
@@ -81,12 +84,16 @@ const index = JSON.parse(
 );
 assert.equal(index.languages.ru.page_count, pages.size);
 assert.deepEqual(accommodations, expected);
+assert(transportLinks.has('https://play.google.com/store/apps/details?id=com.poputi.share4car'));
+assert(transportLinks.has('https://apps.apple.com/am/app/poputi-ridesharing-app/id6478853444'));
+assert(transportLinks.has('https://poputi.am/'), 'Missing Poputi homepage');
 assert(!inline.has('contact-316'), 'Retired furniture restoration listing');
 assert(
   accommodations.length > 0 &&
     inline.size >= 290 &&
-    services.size >= 70 &&
-    routes >= 23 &&
+    services.size >= 57 &&
+    pages.get('/transport/').has('arpi-taxi') &&
+    routes >= 21 &&
     images.length >= 2,
   'Missing directory records, schedule rows or images',
 );

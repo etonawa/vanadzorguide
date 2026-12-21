@@ -181,8 +181,17 @@ mobile-starlight-toc summary {
 }
 
 .starlight-aside--tip {
-  --guide-callout-icon: '💡';
-  background-color: rgb(255 211 38 / 16%);
+  --guide-callout-icon: '💬';
+  background-color: rgb(59 130 246 / 12%);
+}
+
+.starlight-aside--tip .starlight-aside__content {
+  font-style: italic;
+}
+
+.starlight-aside--tip .starlight-aside__content > p:last-child:has(time) {
+  font-style: normal;
+  font-size: 0.875rem;
 }
 
 .starlight-aside--caution {

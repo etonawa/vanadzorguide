@@ -99,9 +99,9 @@ next: false
 
   https://t.me/evakitchenvndz
 
-- <span id="contact-324"></span>**Виктория, суши на заказ** — Доставка, Услуги
+- <span id="contact-324"></span>**Rovik, суши на заказ** — Доставка, Услуги
 
-  https://rovik.am · [Telegram](https://t.me/viktoriya_pentomil)
+  https://rovik.am · [Telegram](https://t.me/rovikrolls)
 
   >
   >

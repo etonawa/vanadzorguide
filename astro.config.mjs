@@ -3,6 +3,26 @@ import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 
+// Use the first standalone anchor as the heading ID. Keep additional aliases
+// and leave numbered directory anchors on their original elements.
+function headingAnchors() {
+  return ({ children }) => {
+    children.forEach((node, i) => {
+      if (node.type !== 'heading') return;
+      const anchor = children[i - 1];
+      if (anchor?.type !== 'html') return;
+      const divs = anchor.value.trim().split(/\r?\n/);
+      const pattern = /^<div id="([a-z-]+)"><\/div>$/;
+      if (!divs.every(div => pattern.test(div))) return;
+      const [, id] = pattern.exec(divs.shift());
+      anchor.value = divs.join('\n');
+      node.data ??= {};
+      node.data.hProperties ??= {};
+      node.data.hProperties.id = id;
+    });
+  };
+}
+
 // Guide pages use relative links. Only external web links need a new tab.
 function externalLinks() {
   return function walk(node) {
@@ -23,7 +43,7 @@ function externalLinks() {
 }
 
 export default defineConfig({
-  markdown: { processor: unified({ rehypePlugins: [externalLinks] }) },
+  markdown: { processor: unified({ remarkPlugins: [headingAnchors], rehypePlugins: [externalLinks] }) },
   integrations: [
     sitemap({ filter: (url) => !/\/adrules\/?$/.test(new URL(url).pathname) }),
     starlight({

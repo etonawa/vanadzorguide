@@ -20,6 +20,14 @@ function orderedSidebar(entries, docs) {
   );
 }
 
+function simplifyToc(items) {
+  return items.map((item) => {
+    const children = simplifyToc(item.children);
+    // Skip a single subheading but keep any branches below it accessible.
+    return { ...item, children: children.length === 1 ? children[0].children : children };
+  });
+}
+
 export const onRequest = defineRouteMiddleware(async ({ locals }) => {
   const route = locals.starlightRoute;
   route.sidebar = orderedSidebar(route.sidebar, await getCollection('docs'));
@@ -40,18 +48,14 @@ export const onRequest = defineRouteMiddleware(async ({ locals }) => {
 
   if (!route.toc) return;
 
-  // Count article headings only, excluding Starlight's automatic overview link.
-  const { minHeadingLevel, maxHeadingLevel } = route.toc;
-  const sections = route.headings.filter(
-    ({ depth }) => depth >= minHeadingLevel && depth <= maxHeadingLevel,
-  );
-  if (sections.length < 2) {
-    route.toc = undefined;
-    return;
-  }
-
-  // Keep any leading subheadings nested under the generated overview.
-  route.toc.items = route.toc.items.flatMap((item) =>
+  // Treat headings before the first section as top-level links.
+  const sections = route.toc.items.flatMap((item) =>
     item.slug === '_top' ? item.children : [item],
   );
+  const items = simplifyToc(sections);
+  if (!items.length || (items.length === 1 && !items[0].children.length)) {
+    route.toc = undefined;
+  } else {
+    route.toc.items = items;
+  }
 });

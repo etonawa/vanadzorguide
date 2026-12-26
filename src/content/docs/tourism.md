@@ -15,7 +15,7 @@ next: false
 ## Места для туристов
 
 ### Bar B.Q.<span id="contact-289"></span>
-[**пр. Тиграна Меца, 36**](https://yandex.com/maps/org/bar_b_q_vanadzor/171378021289) · [Instagram](https://www.instagram.com/barbq.evn) · [+374 41 333022](tel:+37441333022)
+[**пр. Тиграна Меца, 36**](https://yandex.com/maps/org/bar_b_q_vanadzor/171378021289) · [Instagram](https://www.instagram.com/barbq.evn) · [+374 41 333022](tel:+37441333022)
 
 Кафе, Фастфуд · 💯 Рекомендуем, 🥖 Хорошая шаурма
 
@@ -24,12 +24,12 @@ next: false
   [**ул. Мясникяна, 19**](https://yandex.com/maps/org/94429436567) · https://instagram.com/poodle__coffee
 
 ### Shamam's Macarons<span id="contact-173"></span>
-[**ул. Мясникяна, 19**](https://yandex.com/maps/org/180319484829) · [Facebook](https://www.facebook.com/shamamsmacaroons) · [Instagram](https://www.instagram.com/shamams_macarons) · [+374 93 788083](tel:+37493788083)
+[**ул. Мясникяна, 19**](https://yandex.com/maps/org/180319484829) · [Facebook](https://www.facebook.com/shamamsmacaroons) · [Instagram](https://www.instagram.com/shamams_macarons) · [+374 93 788083](tel:+37493788083)
 
 Кафе · 💯 Рекомендуем · Для туристов
 
 ### Viewpoint Cafe / Boo Cafe<span id="contact-172"></span>
-[**ул. Мясникяна, 90/2-3**](https://yandex.com/maps/org/90335937892) · [Сайт](https://www.boopark.am/) · [Facebook](https://www.facebook.com/108632518689383) · [Instagram](https://instagram.com/the_viewpoint_cafe) · [+374 33 808069](tel:+37433808069)
+[**ул. Мясникяна, 90/2-3**](https://yandex.com/maps/org/90335937892) · [Сайт](https://www.boopark.am/) · [Facebook](https://www.facebook.com/108632518689383) · [Instagram](https://instagram.com/the_viewpoint_cafe) · [+374 33 808069](tel:+37433808069)
 
 Кафе · 💯 Рекомендуем · Для туристов
 
@@ -40,7 +40,7 @@ next: false
 Рядом велопарк [Boo Mountain Bike Park](/services/#boo-mountain-bike-park)
 
 ### Forest 1961 Boutique Hotel & Restaurant<span id="contact-263"></span>
-[**ул. Бусабанакан, 3**](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
+[**ул. Бусабанакан, 3**](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
 
 Ресторан · 💯 Рекомендуем
 
@@ -61,7 +61,7 @@ next: false
   >
 
 ### Salori<span id="contact-192"></span>
-[**ул. Закаряна, 29**](https://yandex.com/maps/org/122700398354) · [Instagram](https://instagram.com/salori_restaurant) · [+374 98 311155](tel:+37498311155)
+[**ул. Закаряна, 29**](https://yandex.com/maps/org/122700398354) · [Instagram](https://instagram.com/salori_restaurant) · [+374 98 311155](tel:+37498311155)
 
 Ресторан · 💯 Рекомендуем · Для туристов
 
@@ -75,19 +75,19 @@ next: false
 От Ботсада можно подняться до заброшенного лагеря Артек [https://maps.app.goo.gl/kRaG4jmta2FFzxhi8](https://maps.app.goo.gl/kRaG4jmta2FFzxhi8)
 
 ### Zeppelin<span id="contact-290"></span>
-[**пр. Тиграна Меца, 20/1**](https://yandex.com/maps/-/CTvVu21e) · [Instagram](https://www.instagram.com/zeeppelinpub/) · [+374 98 279193](tel:+37498279193)
+[**пр. Тиграна Меца, 20/1**](https://yandex.com/maps/-/CTvVu21e) · [Instagram](https://www.instagram.com/zeeppelinpub/) · [+374 98 279193](tel:+37498279193)
 
 Бар · 💯 Рекомендуем
 
 ### Дом-музей Степана Зоряна<span id="contact-225"></span>
-[**ул. Степана Зоряна, 24**](https://yandex.com/maps/org/169398258787) · [Сайт](https://stepan-zoryan.mus.am/am/) · [Facebook](https://www.facebook.com/StepanZoryanHouseMuseum) · [+374 322 43093](tel:+37432243093)
+[**ул. Степана Зоряна, 24**](https://yandex.com/maps/org/169398258787) · [Сайт](https://stepan-zoryan.mus.am/am/) · [Facebook](https://www.facebook.com/StepanZoryanHouseMuseum) · [+374 322 43093](tel:+37432243093)
 
 Музей · Для туристов
 
 На заднем дворе бывают мероприятия с костром и танцами
 
 ### Краеведческий музей Лори-Памбака<span id="contact-224"></span>
-[**ул. Карена Демирчяна, 23/1**](https://yandex.com/maps/org/103916646397) · [Сайт](https://lori-pambak.mus.am/am/) · [Facebook](https://www.facebook.com/loripambakgeologicalmuseum) · [+374 93 021027](tel:+37493021027) · [+374 55 140031](tel:+37455140031)
+[**ул. Карена Демирчяна, 23/1**](https://yandex.com/maps/org/103916646397) · [Сайт](https://lori-pambak.mus.am/am/) · [Facebook](https://www.facebook.com/loripambakgeologicalmuseum) · [+374 93 021027](tel:+37493021027) · [+374 55 140031](tel:+37455140031)
 
 Музей · Для туристов
 
@@ -96,7 +96,7 @@ next: false
 1000 драм
 
 ### Музей изобразительных искусств<span id="contact-226"></span>
-[**пр. Тиграна Меца, 52**](https://yandex.com/maps/org/216178227470) · [Сайт](https://fine-arts-vanadzor.mus.am/am/) · [Facebook](https://www.facebook.com/vanadzorfineartsmuseum) · [+374 322 43938](tel:+37432243938)
+[**пр. Тиграна Меца, 52**](https://yandex.com/maps/org/216178227470) · [Сайт](https://fine-arts-vanadzor.mus.am/am/) · [Facebook](https://www.facebook.com/vanadzorfineartsmuseum) · [+374 322 43938](tel:+37432243938)
 
 Музей · Для туристов
 
@@ -109,11 +109,11 @@ next: false
 
 - <span id="contact-235"></span>**Русская Православная Церковь** — Достопримечательность / Туризм · Для туристов
 
-  [**парк Железнодорожников**](https://yandex.com/maps/org/10214136611) · https://t.me/RusChurchArmenia · [+374 96 183333](tel:+37496183333)
+  [**парк Железнодорожников**](https://yandex.com/maps/org/10214136611) · https://t.me/RusChurchArmenia · [+374 96 183333](tel:+37496183333)
 
   В Telegram расписание богослужений
 
-  +374 96 183333 — отец Галактион
+  +374 96 183333 — отец Галактион
 
 ### Храм Пресвятой Богородицы (Старая Церковь)<span id="contact-282"></span>
 [**40.814887, 44.495746**](https://yandex.com/maps/org/surb_astvatsamor_tachar/223522795426)
@@ -165,4 +165,4 @@ next: false
     - ресторан Perle
 - Ахпат
 - Фиолетово
-    - Гостевой дом и столовая в Фиолетово, +374 91 797275 Михаил и Наталья
+    - Гостевой дом и столовая в Фиолетово, +374 91 797275 Михаил и Наталья

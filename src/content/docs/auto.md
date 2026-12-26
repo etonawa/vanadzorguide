@@ -17,10 +17,10 @@ next: false
 :::
 
 ### Garage 808
-[**ул. Исакова, 1**](https://yandex.com/maps/org/107614108127) · [Facebook](https://www.facebook.com/%D4%B3%D4%B1%D5%90%D4%B1%D4%BA-808-111297210487044/) · [WhatsApp](https://wa.me/37441471747) · [Instagram](https://www.instagram.com/Garage_808_service) · [+374 41 471747](tel:+37441471747)
+[**ул. Исакова, 1**](https://yandex.com/maps/org/107614108127) · [Facebook](https://www.facebook.com/%D4%B3%D4%B1%D5%90%D4%B1%D4%BA-808-111297210487044/) · [WhatsApp](https://wa.me/37441471747) · [Instagram](https://www.instagram.com/Garage_808_service) · [+374 41 471747](tel:+37441471747)
 
 ### Развал-схождение
-[**ул. Манушяна, 1-3**](https://yandex.com/maps/org/112729471346) · [+374 94 949779](tel:+37494949779)
+[**ул. Манушяна, 1-3**](https://yandex.com/maps/org/112729471346) · [+374 94 949779](tel:+37494949779)
 
 
 <div id="fuel-stations"></div>

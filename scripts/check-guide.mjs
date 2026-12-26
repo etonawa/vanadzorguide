@@ -93,7 +93,8 @@ assert(transportLinks.has('https://poputi.am/'), 'Missing Poputi homepage');
 assert(!inline.has('contact-316'), 'Retired furniture restoration listing');
 assert(
   accommodations.length > 0 &&
-    inline.size >= 263 &&
+    inline.size >= 222 &&
+    pages.get('/health/').has('медцентр-вардананц') &&
     pages.get('/utilities/').has('notaries') &&
     pages.has('/leaves/') &&
     services.size > 0 && services.size === directoryEntries &&

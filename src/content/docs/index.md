@@ -26,6 +26,7 @@ next: false
       <small>Качество воздуха</small>
       <span class="air-quality">Умеренное · 78 AQI</span>
     </div>
+    <small class="air-quality-note">У людей, чувствительных к загрязнению воздуха, может немного ухудшиться самочувствие.</small>
   </div>
   <div class="weather-sources">
     <a href="https://yandex.ru/pogoda/ru/vanadzor" target="_blank" rel="noopener">Яндекс Погода</a>
@@ -125,10 +126,10 @@ next: false
   <a href="/children/"><span aria-hidden="true">🧸</span><span class="tile-title">Дети</span></a>
   <a href="/pets/"><span aria-hidden="true">🐾</span><span class="tile-title">Питомцы и уличные животные</span></a>
   <a href="/leisure/"><span aria-hidden="true">🎭</span><span class="tile-title">Развлечения, учёба, хобби и туризм</span><span class="tile-badge" lang="ru">В разработке</span></a>
-  <a href="/services/"><span aria-hidden="true">🛠️</span><span class="tile-title">Мастера и услуги</span></a>
+  <a href="/services/"><span aria-hidden="true">🛠️</span><span class="tile-title">Мастера и услуги</span><span class="tile-badge" lang="ru">В разработке</span></a>
   <a role="link" aria-disabled="true"><span aria-hidden="true">💼</span><span class="tile-title">Услуги релокантов</span><span class="tile-badge" lang="ru">В разработке</span></a>
-  <a href="/shopping/"><span aria-hidden="true">🛍️</span><span class="tile-title">Покупки и доставка из-за границы</span></a>
-  <a href="/help/"><span aria-hidden="true">🤝</span><span class="tile-title">Помощь и благотворительность</span></a>
+  <a href="/shopping/"><span aria-hidden="true">🛍️</span><span class="tile-title">Покупки и доставка из-за границы</span><span class="tile-badge" lang="ru">В разработке</span></a>
+  <a href="/help/"><span aria-hidden="true">🤝</span><span class="tile-title">Помощь и благотворительность</span><span class="tile-badge" lang="ru">В разработке</span></a>
 </nav>
 
 ---

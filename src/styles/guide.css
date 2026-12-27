@@ -534,6 +534,12 @@ mobile-starlight-toc summary {
   text-align: right;
 }
 
+.air-quality-note {
+  grid-column: 1 / -1;
+  text-align: right;
+  text-wrap: pretty;
+}
+
 .sl-markdown-content .weather-sources {
   grid-column: 1 / -1;
   display: flex;

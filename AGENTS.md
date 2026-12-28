@@ -18,7 +18,7 @@ These instructions apply throughout this repository. Write guide content in Russ
 - In contact lists, separate multiple links or numbers with ` · `. Use non-breaking spaces (U+00A0) within displayed phone numbers. Keep dialing targets free of spaces. Examples include `[+374 93 577999](tel:+37493577999)` for mobile and `[+374 322 23658](tel:+37432223658)` for Vanadzor landlines.
 - Remove tracking parameters while preserving functional URL parameters. Omit email addresses and YouTube links from business listings.
 - Use normal Markdown links. The build opens external websites in new tabs and keeps internal navigation in the same tab. It also shortens displayed URLs. Preserve the full destination.
-- Sidebar navigation is automatic. Use `sidebar.order` to match the homepage order and `sidebar.hidden: true` to keep a page out of navigation while retaining search visibility.
+- Sidebar navigation is automatic. Only top-level pages appear in the sidebar. Nested pages highlight their top-level section and stay in the Previous and Next sequence. Use `sidebar.order` for reading order and reserve `sidebar.hidden: true` for pages that should also be excluded from that sequence. Search visibility is independent.
 
 ## Reviews
 

@@ -138,7 +138,8 @@ mobile-starlight-toc summary {
   text-decoration-color: currentColor;
 }
 
-.sl-markdown-content .guide-tiles {
+.sl-markdown-content .guide-tiles,
+footer .pagination-links:has(a) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
@@ -146,6 +147,7 @@ mobile-starlight-toc summary {
 }
 
 .sl-markdown-content .guide-tiles a,
+footer .pagination-links a,
 .weather-preview,
 .outage-preview,
 .starlight-aside {
@@ -157,6 +159,7 @@ mobile-starlight-toc summary {
 }
 
 .sl-markdown-content .guide-tiles a,
+footer .pagination-links a,
 .starlight-aside__title {
   display: flex;
   align-items: center;
@@ -172,6 +175,43 @@ mobile-starlight-toc summary {
   position: relative;
   flex-direction: column;
   align-items: flex-start;
+}
+
+footer .pagination-links:has(a) {
+  margin-block-end: 1.5rem;
+}
+
+/* Keep the arrow and direction on one row above the full-width title. */
+footer .pagination-links a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1.5rem auto;
+  align-content: start;
+  row-gap: 1rem;
+  box-shadow: none;
+}
+
+footer .pagination-links a[rel="next"] {
+  grid-column: -2 / -1;
+  grid-template-columns: 1fr auto;
+}
+
+footer .pagination-links [rel="next"] svg {
+  grid-area: 1 / 2;
+}
+
+footer .pagination-links a > span {
+  display: contents;
+}
+
+footer .pagination-links br {
+  display: none;
+}
+
+footer .pagination-links .link-title {
+  grid-area: 2 / 1 / 3 / -1;
+  font-size: var(--sl-text-base);
+  line-height: inherit;
 }
 
 .starlight-aside {
@@ -271,7 +311,8 @@ mobile-starlight-toc summary {
   content: var(--guide-callout-icon);
 }
 
-.sl-markdown-content .guide-tiles a[href]:is(:hover, :focus-visible) {
+.sl-markdown-content .guide-tiles a[href]:is(:hover, :focus-visible),
+footer .pagination-links a:is(:hover, :focus-visible) {
   background: color-mix(in srgb, currentColor 8%, transparent);
   border-color: color-mix(in srgb, currentColor 16%, transparent);
 }
@@ -612,7 +653,8 @@ mobile-starlight-toc summary {
   padding-bottom: 0.5rem;
 }
 
-.sl-markdown-content .guide-tiles .tile-title {
+.sl-markdown-content .guide-tiles .tile-title,
+footer .pagination-links .link-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -621,7 +663,8 @@ mobile-starlight-toc summary {
 }
 
 @media (max-width: 34rem) {
-  .sl-markdown-content .guide-tiles {
+  .sl-markdown-content .guide-tiles,
+  footer .pagination-links:has(a) {
     grid-template-columns: 1fr;
   }
 }

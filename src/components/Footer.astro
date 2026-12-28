@@ -4,7 +4,10 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
 
 <footer data-pagefind-ignore>
   <Pagination />
-  <p>Заметили ошибку? Предложить исправление</p>
+  <button type="button" id="suggest-edit">
+    Заметили ошибку? <span>Предложить исправление</span>
+  </button>
+  <div id="edit-toast" role="status"></div>
   <nav aria-label="О гиде">
     <a href="/about/">О проекте</a>
     <a href="/changes/">История изменений</a>
@@ -16,6 +19,18 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
   </p>
 </footer>
+
+<script>
+  const toast = document.getElementById('edit-toast')!;
+  let dismissTimer: number;
+  document.getElementById('suggest-edit')!.addEventListener('click', () => {
+    window.clearTimeout(dismissTimer);
+    toast.textContent = '🔨 В разработке';
+    dismissTimer = window.setTimeout(() => {
+      toast.textContent = '';
+    }, 3000);
+  });
+</script>
 
 <style>
   footer {
@@ -39,13 +54,45 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
     color: var(--sl-color-gray-4);
   }
 
-  a {
+  button {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  #edit-toast {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    margin-inline: auto;
+    width: fit-content;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  #edit-toast:not(:empty) {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--sl-color-text);
+    color: var(--sl-color-bg);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+  }
+
+  a,
+  button span {
     color: var(--sl-color-text);
+    text-decoration-line: underline;
     text-underline-offset: 0.15em;
     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   }
 
-  a:hover {
+  a:hover,
+  button:hover span {
     text-decoration-color: currentColor;
   }
 </style>

@@ -37,7 +37,7 @@ next: false
 
 Организуют концерты, сеты электронной музыки и другие ивенты.
 
-Рядом велопарк [Boo Mountain Bike Park](/services/#boo-mountain-bike-park)
+Рядом велопарк [Boo Mountain Bike Park](/directory/rentals/#boo-mountain-bike-park)
 
 ### Forest 1961 Boutique Hotel & Restaurant<span id="contact-263"></span>
 [**ул. Бусабанакан, 3**](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)

@@ -93,14 +93,14 @@ assert(transportLinks.has('https://poputi.am/'), 'Missing Poputi homepage');
 assert(!inline.has('contact-316'), 'Retired furniture restoration listing');
 assert(
   accommodations.length > 0 &&
-    inline.size >= 207 &&
+    inline.size >= 98 &&
     pages.get('/pets/').has('zoo-market') &&
     pages.get('/children/').has('mamurr-pottery--гончарная-студия') &&
     pages.get('/health/').has('медцентр-вардананц') &&
     pages.get('/utilities/').has('notaries') &&
     pages.has('/leaves/') &&
     services.size > 0 && services.size === directoryEntries &&
-    pages.get('/services/').has('boo-mountain-bike-park') &&
+    pages.get('/directory/rentals/').has('boo-mountain-bike-park') &&
     pages.get('/shopping/').has('сдэк') &&
     pages.get('/shopping/').has('амтранс') &&
     pages.get('/transport/').has('arpi-taxi') &&

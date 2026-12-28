@@ -45,7 +45,7 @@ function externalLinks() {
 export default defineConfig({
   markdown: { processor: unified({ remarkPlugins: [headingAnchors], rehypePlugins: [externalLinks] }) },
   integrations: [
-    sitemap({ filter: (url) => !/\/adrules\/?$/.test(new URL(url).pathname) }),
+    sitemap({ filter: (url) => !/\/adterms\/?$/.test(new URL(url).pathname) }),
     starlight({
       title: 'Гид по Ванадзору',
       defaultLocale: 'root',

@@ -58,7 +58,7 @@ next: false
 
 Организуют концерты, сеты электронной музыки и другие ивенты.
 
-Рядом велопарк [Boo Mountain Bike Park](/services/#boo-mountain-bike-park)
+Рядом велопарк [Boo Mountain Bike Park](/directory/rentals/#boo-mountain-bike-park)
 
 ### Bar B.Q.<span id="contact-289"></span>
 [**пр. Тиграна Меца, 36**](https://yandex.com/maps/org/bar_b_q_vanadzor/171378021289) · [Instagram](https://www.instagram.com/barbq.evn) · [+374 41 333022](tel:+37441333022)

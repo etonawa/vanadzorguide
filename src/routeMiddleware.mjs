@@ -8,13 +8,15 @@ function flatten(entries) {
   );
 }
 
+function pageId(link) {
+  return decodeURI(link.href).replace(/^\/|\/$/g, '');
+}
+
 function orderedSidebar(entries, docs) {
   const settings = new Map(
     docs.map(({ id, data }) => [id.replace(/(^|\/)index$/, ''), data.sidebar]),
   );
-  const meta = (link) =>
-    settings.get(decodeURI(link.href).replace(/^\/|\/$/g, ''));
-  const order = (link) => meta(link)?.order ?? Infinity;
+  const order = (link) => settings.get(pageId(link))?.order ?? Infinity;
   return flatten(entries).sort(
     (a, b) => order(a) - order(b) || a.label.localeCompare(b.label, 'ru'),
   );
@@ -30,9 +32,8 @@ function simplifyToc(items) {
 
 export const onRequest = defineRouteMiddleware(async ({ locals }) => {
   const route = locals.starlightRoute;
-  route.sidebar = orderedSidebar(route.sidebar, await getCollection('docs'));
-  // Starlight computes pagination before middleware, using filesystem order.
-  const links = route.sidebar;
+  // Keep nested pages in the full reading order for Previous and Next.
+  const links = orderedSidebar(route.sidebar, await getCollection('docs'));
   const current = links.findIndex((link) => link.isCurrent);
   if (current !== -1) {
     for (const [key, offset] of [
@@ -45,6 +46,12 @@ export const onRequest = defineRouteMiddleware(async ({ locals }) => {
       }
     }
   }
+
+  // Show only top-level sections and highlight the current page's section.
+  const section = route.entry.id.split('/')[0];
+  route.sidebar = links
+    .filter((link) => !pageId(link).includes('/'))
+    .map((link) => pageId(link) === section ? { ...link, isCurrent: true } : link);
 
   if (!route.toc) return;
 

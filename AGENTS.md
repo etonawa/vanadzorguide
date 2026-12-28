@@ -13,6 +13,8 @@ These instructions apply throughout this repository. Write guide content in Russ
 
 ## Formatting and navigation
 
+- Use short, lowercase English names for page files and folders. Prefer one word per URL segment, with recognizable abbreviations like `/ssn/` or compact compounds like `/adterms/` when useful. Use nesting for context, as in `/leisure/dining/`. Avoid hyphens, underscores, camelCase and unnecessary suffixes. This convention applies to page paths only. Keep generated heading anchors such as `#boo-mountain-bike-park` unchanged.
+
 - Prefer Markdown, including `**жирный текст**`. Avoid unnecessary HTML, empty spans, and numbered contact IDs. Use heading anchors where possible. Check incoming links before renaming or removing an anchor.
 - Use bold addresses as map link labels, for example `[**ул. Мясникяна, 19**](https://yandex.com/maps/org/94429436567)`. Keep the correct map destination. Never guess a missing address.
 - In contact lists, separate multiple links or numbers with ` · `. Use non-breaking spaces (U+00A0) within displayed phone numbers. Keep dialing targets free of spaces. Examples include `[+374 93 577999](tel:+37493577999)` for mobile and `[+374 322 23658](tel:+37432223658)` for Vanadzor landlines.

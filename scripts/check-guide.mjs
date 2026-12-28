@@ -6,8 +6,12 @@ const pages = new Map(),
   links = [],
   images = [],
   external = new Set();
-const inline = new Set(),
-  services = new Set();
+const services = new Set();
+const listingCounts = new Map(
+  ['dining', 'entertainment', 'fitness', 'education', 'tourism'].map(
+    (slug) => [`/leisure/${slug}/`, 0],
+  ),
+);
 const accommodations = [];
 const directory = readFileSync('src/content/docs/carriers.md', 'utf8');
 const directoryEntries = directory.match(/^### /gm)?.length ?? 0;
@@ -38,24 +42,17 @@ for (const file of readdirSync('dist', { recursive: true })) {
       accommodations.push(node.childNodes[0].value);
       placements++;
     }
+    if (listingCounts.has(path) && node.tagName === 'h4') {
+      assert(attrs.id && !ids.has(attrs.id), path + ' missing or duplicate listing anchor');
+      listingCounts.set(path, listingCounts.get(path) + 1);
+      placements++;
+    }
     if (attrs.id) {
       if (path === '/carriers/' && node.tagName === 'h3') {
         assert(!ids.has(attrs.id), attrs.id);
         services.add(attrs.id);
       }
-      if (/^contact-\d+(-\d+)?$/.test(attrs.id)) {
-        assert(!ids.has(attrs.id), attrs.id);
-        const key = attrs.id.split('-').slice(0, 2).join('-');
-        assert.equal(node.tagName, 'span', path);
-        assert(
-          node.parentNode.tagName === 'h3' ||
-            node.parentNode.tagName === 'li' ||
-            node.parentNode.parentNode.tagName === 'li',
-          path + ' ' + attrs.id,
-        );
-        inline.add(key);
-        placements++;
-      }
+      assert(!/^contact-\d+(-\d+)?$/.test(attrs.id), path + ' obsolete contact anchor');
       ids.add(attrs.id);
     }
     if (node.tagName === 'html') assert.equal(attrs.lang, 'ru');
@@ -90,10 +87,12 @@ assert.deepEqual(accommodations, expected);
 assert(transportLinks.has('https://play.google.com/store/apps/details?id=com.poputi.share4car'));
 assert(transportLinks.has('https://apps.apple.com/am/app/poputi-ridesharing-app/id6478853444'));
 assert(transportLinks.has('https://poputi.am/'), 'Missing Poputi homepage');
-assert(!inline.has('contact-316'), 'Retired furniture restoration listing');
+for (const [path, count] of listingCounts) {
+  const source = readFileSync('src/content/docs' + path.slice(0, -1) + '.md', 'utf8');
+  assert(count > 0 && count === source.match(/^#### /gm)?.length, path + ' missing listings');
+}
 assert(
   accommodations.length > 0 &&
-    inline.size >= 98 &&
     pages.get('/pets/').has('zoo-market') &&
     pages.get('/children/').has('mamurr-pottery--гончарная-студия') &&
     pages.get('/health/').has('медцентр-вардананц') &&
@@ -113,7 +112,7 @@ console.log({
   localLinks: links.length,
   placements,
   accommodations: accommodations.length,
-  inline: inline.size,
+  listings: Object.fromEntries(listingCounts),
   services: services.size,
   routes,
   images: images.length,

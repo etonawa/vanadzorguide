@@ -61,7 +61,7 @@ next: false
 [**ул. Гарегина Нжде, 9/1-1**](https://yandex.com/maps/org/118727290054) · [Сайт](https://www.downtownvanadzor.am/) · [+374 77 020299](tel:+37477020299) · [+374 94 020299](tel:+37494020299)
 
 #### Forest 1961 Boutique Hotel & Restaurant
-[**ул. Бусабанакан, 3**](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · [Сайт](https://forest1961.am/home) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
+[**ул. Бусабанакан, 3**](https://yandex.com/maps/org/forest_1961_hotel_restaurant/56554920031) · [Сайт](https://forest1961.am/) · [Facebook](https://www.facebook.com/100951076009393) · [+374 41 200029](tel:+37441200029)
 
 #### Lori Guest House
 [**ул. Батуми, 10**](https://yandex.com/maps/org/166414953771) · [Facebook](https://www.facebook.com/LoriGuestHouse2021/) · [Instagram](https://www.instagram.com/lori_guest_house_pandok) · [WhatsApp](https://wa.me/37493202055) · [+374 93 202055](tel:+37493202055) · [+374 98 423504](tel:+37498423504)

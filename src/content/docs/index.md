@@ -126,8 +126,8 @@ next: false
   <a href="/children/"><span aria-hidden="true">🧸</span><span class="tile-title">Дети</span></a>
   <a href="/pets/"><span aria-hidden="true">🐾</span><span class="tile-title">Питомцы и уличные животные</span></a>
   <a href="/leisure/"><span aria-hidden="true">🎭</span><span class="tile-title">Развлечения, учёба, хобби и туризм</span><span class="tile-badge" lang="ru">В разработке</span></a>
-  <a href="/directory/"><span aria-hidden="true">🛠️</span><span class="tile-title">Услуги, мастера и магазины</span><span class="tile-badge" lang="ru">В разработке</span></a>
-  <a href="/directory/repairs/"><span aria-hidden="true">🔧</span><span class="tile-title">Ремонт дома и бытовой техники</span><span class="tile-badge" lang="ru">В разработке</span></a>
+  <a href="/directory/"><span aria-hidden="true">🛠️</span><span class="tile-title">Услуги, мастера и магазины</span></a>
+  <a href="/directory/repairs/"><span aria-hidden="true">🔧</span><span class="tile-title">Ремонт дома и бытовой техники</span></a>
   <a href="/shopping/"><span aria-hidden="true">🛍️</span><span class="tile-title">Покупки и доставка из-за границы</span><span class="tile-badge" lang="ru">В разработке</span></a>
   <a href="/help/"><span aria-hidden="true">🤝</span><span class="tile-title">Помощь и благотворительность</span><span class="tile-badge" lang="ru">В разработке</span></a>
 </nav>

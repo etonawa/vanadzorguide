@@ -1,5 +1,6 @@
 ---
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import { Icon } from '@astrojs/starlight/components';
 ---
 
 <footer data-pagefind-ignore>
@@ -20,7 +21,27 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
   </p>
 </footer>
 
+<button type="button" id="back-to-top" aria-label="Наверх" data-pagefind-ignore hidden>
+  <Icon name="up-arrow" size="1.5rem" />
+</button>
+
 <script>
+  const backToTop = document.getElementById('back-to-top')!;
+  function updateBackToTop() {
+    backToTop.hidden = window.scrollY < window.innerHeight * 2;
+  }
+  updateBackToTop();
+  window.addEventListener('scroll', updateBackToTop);
+  window.addEventListener('resize', updateBackToTop);
+  backToTop.addEventListener('click', () => {
+    const title = document.querySelector('h1');
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+
   const toast = document.getElementById('edit-toast')!;
   let dismissTimer: number;
   document.getElementById('suggest-edit')!.addEventListener('click', () => {
@@ -33,6 +54,28 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
 </script>
 
 <style>
+  #back-to-top {
+    display: none;
+  }
+
+  @media screen and (width < 50rem) {
+    #back-to-top:not([hidden]) {
+      display: grid;
+      place-items: center;
+      position: fixed;
+      right: calc(1rem + env(safe-area-inset-right));
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      color: var(--sl-color-white);
+      background: var(--sl-color-bg);
+      border: 1px solid var(--guide-tile-border);
+      border-radius: 0.75rem;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+    }
+  }
+
   footer {
     display: grid;
     gap: 0.5rem;

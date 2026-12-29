@@ -2,6 +2,8 @@
 title: Магазины и доставка из-за границы
 sidebar:
   order: 330
+tableOfContents:
+  maxHeadingLevel: 2
 prev: false
 next: false
 ---

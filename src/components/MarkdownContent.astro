@@ -1,6 +1,6 @@
 ---
 import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Icon } from '@astrojs/starlight/components';
 import { getEntry } from 'astro:content';
 import { parseFragment, serialize } from 'parse5';
 
@@ -34,6 +34,15 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
   )}
 </MarkdownContent>
 
+<template id="review-chevron">
+  <Icon name="down-caret" size="1.5rem" />
+</template>
+
+<template id="review-arrows">
+  <button type="button" aria-label="Предыдущий отзыв"><Icon name="left-arrow" size="1.5rem" /></button>
+  <button type="button" aria-label="Следующий отзыв"><Icon name="right-arrow" size="1.5rem" /></button>
+</template>
+
 <script>
   // Group only adjacent reviews, leaving single callouts and their sources intact.
   const selector = '.starlight-aside--tip';
@@ -53,36 +62,41 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
     }
 
     const cards = Array.from(track.children) as HTMLElement[];
-    const controls = document.createElement('div');
-    controls.className = 'review-controls';
-    const count = document.createElement('span');
-    count.setAttribute('aria-live', 'polite');
     let current = 0;
-    function arrow(direction: number, label: string) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', label);
-      button.textContent = direction < 0 ? '←' : '→';
-      button.addEventListener('click', () => {
-        const target = cards[current + direction];
-        if (target) track.scrollTo({ left: target.offsetLeft });
-      });
-      return button;
-    }
-    const prev = arrow(-1, 'Предыдущий отзыв');
-    const next = arrow(1, 'Следующий отзыв');
-    controls.append(prev, count, next);
-    group.append(controls);
+    const arrows = document.querySelector<HTMLTemplateElement>('#review-arrows')!;
+    cards.forEach((card, index) => {
+      const title = card.querySelector('.starlight-aside__title')!;
+      title.append(` ${index + 1} из ${cards.length}`);
+      const controls = document.createElement('div');
+      controls.className = 'review-controls';
+      title.before(controls);
+      controls.append(title, arrows.content.cloneNode(true));
+      const [prev, next] = controls.querySelectorAll('button');
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+      prev.addEventListener('click', () => track.scrollTo({ left: cards[index - 1].offsetLeft }));
+      next.addEventListener('click', () => track.scrollTo({ left: cards[index + 1].offsetLeft }));
+      card.inert = index !== 0;
+    });
 
     // An expanded review should not leave empty space under its neighbours.
     function fitHeight() {
       track.style.height = cards[current].offsetHeight + 'px';
     }
     function select(index: number) {
+      if (index !== current) {
+        const outgoing = cards[current];
+        outgoing.querySelector<HTMLButtonElement>('.review-toggle[aria-expanded="true"]')?.click();
+        cards[index].inert = false;
+        if (outgoing.contains(document.activeElement)) {
+          const buttons = cards[index].querySelectorAll<HTMLButtonElement>('.review-controls button');
+          const direction = index > current ? 1 : 0;
+          const target = buttons[direction].disabled ? buttons[1 - direction] : buttons[direction];
+          target.focus({ preventScroll: true });
+        }
+        outgoing.inert = true;
+      }
       current = index;
-      count.textContent = `${index + 1} / ${cards.length}`;
-      prev.disabled = index === 0;
-      next.disabled = index === cards.length - 1;
       fitHeight();
     }
     select(0);
@@ -94,7 +108,21 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
     });
   }
 
+  // Fade only the table edges with more content, including after rotating the phone.
+  for (const scroller of document.querySelectorAll<HTMLElement>('.sl-markdown-content table')) {
+    const updateEdges = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = scroller;
+      scroller.classList.toggle('scroll-left', scrollLeft > 1);
+      scroller.classList.toggle('scroll-right', scrollWidth - clientWidth - scrollLeft > 1);
+    };
+    scroller.addEventListener('scroll', updateEdges);
+    new ResizeObserver(updateEdges).observe(scroller);
+    document.fonts.ready.then(updateEdges);
+  }
+
   const tips = document.querySelectorAll('.starlight-aside--tip .starlight-aside__content');
+  const chevron = document.querySelector<HTMLTemplateElement>('#review-chevron')!;
+  const animateReviews = matchMedia('screen and (prefers-reduced-motion: no-preference)');
   tips.forEach((content, index) => {
     const source = content.querySelector(':scope > p:last-child:has(time)');
     const body = document.createElement('div');
@@ -106,6 +134,7 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'review-toggle';
+    toggle.append(chevron.content.cloneNode(true));
     toggle.setAttribute('aria-controls', body.id);
     toggle.hidden = true;
     content.prepend(body);
@@ -118,8 +147,21 @@ const change = Astro.url.pathname === '/' ? await latestChange() : undefined;
       toggle.hidden = !expanded && body.scrollHeight <= body.clientHeight + 1;
     }
     setExpanded(false);
-    toggle.addEventListener('click', () => setExpanded(body.classList.contains('is-collapsed')));
+    let transition: Animation | undefined;
+    toggle.addEventListener('click', () => {
+      // Start from the visible height even if a second tap reverses the animation.
+      const from = body.getBoundingClientRect().height;
+      transition?.cancel();
+      setExpanded(body.classList.contains('is-collapsed'));
+      if (!animateReviews.matches) return;
+      const to = body.getBoundingClientRect().height;
+      transition = body.animate(
+        [{ maxHeight: from + 'px' }, { maxHeight: to + 'px' }],
+        { duration: 240, easing: 'ease-in-out' }
+      );
+    });
     new ResizeObserver(() => {
+      if (transition?.playState === 'running') return;
       if (body.classList.contains('is-collapsed')) setExpanded(false);
     }).observe(body);
   });

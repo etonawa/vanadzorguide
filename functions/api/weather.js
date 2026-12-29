@@ -1,3 +1,5 @@
+import { cachedReading } from '../../src/cachedReading.js';
+
 const minute = 60_000;
 const maxAge = 180 * minute;
 const cacheKey = 'vanadzor-v2';
@@ -26,31 +28,7 @@ async function fetchWeather(key, now) {
   return { data };
 }
 
-export async function onRequestGet({ env }) {
-  const unavailable = () => Response.json({ unavailable: true }, {
-    status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' },
-  });
-  const { WEATHER_CACHE: cache, OPENWEATHER_API_KEY: key } = env;
-  if (!key || !cache) return unavailable();
-  const now = Date.now();
-  let saved;
-  try {
-    saved = await cache.get(cacheKey, 'json');
-  } catch {
-    return unavailable();
-  }
-  let data = saved?.data;
-  if (!saved || now >= saved.retryAt) {
-    // Keep only a safe diagnostic in KV. Fetch errors can contain the URL and key.
-    const result = await fetchWeather(key, now).catch(() => ({ failure: 'Request failed' }));
-    data = result.data ?? data;
-    const retryAt = now + (result.failure ? 5 : 15) * minute;
-    try {
-      await cache.put(cacheKey, JSON.stringify({ ...result, data, retryAt }), { expirationTtl: 10800 });
-    } catch {
-      // Concurrent refreshes can hit KV's per-key write limit.
-    }
-  }
-  if (!usable(data, now)) return unavailable();
-  return Response.json(data, { headers: { 'Cache-Control': 'public, max-age=60' } });
+export function onRequestGet({ env }) {
+  const key = env.OPENWEATHER_API_KEY;
+  return cachedReading(key && env.WEATHER_CACHE, cacheKey, now => fetchWeather(key, now), usable);
 }

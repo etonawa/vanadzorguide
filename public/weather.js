@@ -20,8 +20,7 @@ const degrees = value => {
   return (rounded > 0 ? '+' : '') + rounded + '°C';
 };
 
-let last;
-function render() {
+function renderWeather(last) {
   const age = Date.now() - last?.observedAt;
   const show = age < 3 * 3600_000;
   panel.querySelector('.weather-fallback').hidden = show;
@@ -40,26 +39,63 @@ function render() {
   time.textContent = (age >= 3600_000 ? 'Последние данные на ' : 'На ') + clock.format(last.observedAt);
 }
 
-let timer;
-async function refresh() {
-  clearTimeout(timer);
-  if (document.hidden) return;
-  let delay = 5 * 60_000;
-  try {
-    const response = await fetch('/api/weather', { signal: AbortSignal.timeout(9000) });
-    if (response.ok) {
-      const data = await response.json();
-      if (Number.isFinite(data.observedAt)) {
-        last = data;
-        delay = 15 * 60_000;
-      }
-    }
-  } catch {
-    // Keep a recent reading if the connection drops.
+// US AQI bands: https://www.airnow.gov/aqi/aqi-basics/
+const bands = [
+  [50, '#16a34a', 'Хорошее', 'Загрязнение воздуха практически не влияет на здоровье.'],
+  [100, '#eab308', 'Умеренное', 'У людей, чувствительных к загрязнению воздуха, может немного ухудшиться самочувствие.'],
+  [150, '#f97316', 'Вредно для чувствительных групп', 'Дети, пожилые люди и люди с болезнями сердца или лёгких могут почувствовать себя хуже.'],
+  [200, '#dc2626', 'Вредное', 'Загрязнение воздуха может повлиять на всех, особенно на чувствительных людей.'],
+  [300, '#9333ea', 'Очень вредное', 'Риск серьёзных последствий для здоровья повышен для всех.'],
+  [Infinity, '#881337', 'Опасное', 'Воздух представляет серьёзную опасность для здоровья всех жителей.'],
+];
+
+function renderAir(last) {
+  const value = panel.querySelector('.air-quality');
+  const note = panel.querySelector('.air-quality-note');
+  const stamp = panel.querySelector('[data-air-time]');
+  const age = Date.now() - last?.observedAt;
+  const show = age < 3 * 3600_000 && Number.isInteger(last.aqi) && last.aqi >= 0;
+  value.hidden = !show;
+  note.hidden = !show;
+  if (!show) {
+    stamp.removeAttribute('datetime');
+    stamp.textContent = '· нет данных';
+    return;
   }
-  render();
-  clearTimeout(timer);
-  timer = setTimeout(refresh, delay);
+  const [, color, label, explanation] = bands.find(([max]) => last.aqi <= max);
+  stamp.dateTime = new Date(last.observedAt).toISOString();
+  stamp.textContent = (age >= 3600_000 ? '· последние данные на ' : '· ') + clock.format(last.observedAt);
+  value.style.setProperty('--aqi-color', color);
+  value.textContent = label + ' · ' + last.aqi + ' AQI';
+  note.textContent = explanation;
 }
-document.addEventListener('visibilitychange', refresh);
-refresh();
+
+// Each source has its own refresh cycle and last successful observation.
+function watchReading(url, render) {
+  let timer, last;
+  async function refresh() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    let delay = 5 * 60_000;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(9000) });
+      if (response.ok) {
+        const data = await response.json();
+        if (Number.isFinite(data.observedAt)) {
+          last = data;
+          delay = 15 * 60_000;
+        }
+      }
+    } catch {
+      // Keep a recent reading if the connection drops.
+    }
+    render(last);
+    clearTimeout(timer);
+    timer = setTimeout(refresh, delay);
+  }
+  document.addEventListener('visibilitychange', refresh);
+  refresh();
+}
+
+watchReading('/api/weather', renderWeather);
+watchReading('/api/airquality', renderAir);

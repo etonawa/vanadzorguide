@@ -24,10 +24,10 @@ next: false
       <small>Влажность <strong data-humidity></strong></small>
     </div>
     <div class="weather-air">
-      <small>Качество воздуха · пример</small>
-      <span class="air-quality">Умеренное · 78 AQI</span>
+      <small>Качество воздуха <time data-air-time></time></small>
+      <span class="air-quality" hidden></span>
     </div>
-    <small class="air-quality-note">У людей, чувствительных к загрязнению воздуха, может немного ухудшиться самочувствие.</small>
+    <small class="air-quality-note" hidden></small>
   </div>
   <div class="weather-sources">
     <a href="https://airquality.am/ru/air-quality/vanadzor" target="_blank" rel="noopener">AirQuality.am</a>

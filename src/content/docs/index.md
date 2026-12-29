@@ -24,7 +24,7 @@ next: false
       <small>Влажность <strong data-humidity></strong></small>
     </div>
     <div class="weather-air">
-      <small>Качество воздуха <time data-air-time></time></small>
+      <small>Качество воздуха<span data-air-status></span></small>
       <span class="air-quality" hidden></span>
     </div>
     <small class="air-quality-note" hidden></small>

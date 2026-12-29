@@ -21,13 +21,11 @@ const degrees = value => {
 };
 
 function renderWeather(last) {
-  const age = Date.now() - last?.observedAt;
-  const show = age < 3 * 3600_000;
+  const show = Boolean(last);
   panel.querySelector('.weather-fallback').hidden = show;
   for (const el of panel.querySelectorAll('.weather-current, .weather-details')) {
     el.hidden = !show;
   }
-  time.textContent = '';
   if (!show) return;
   const [day, night, label] = icons[last.icon.slice(0, 2)] ?? ['🌡️', '🌡️', 'Температура'];
   const icon = current.querySelector('span');
@@ -36,7 +34,6 @@ function renderWeather(last) {
   current.querySelector('strong').textContent = degrees(last.temperature);
   panel.querySelector('[data-feels-like]').textContent = degrees(last.feelsLike);
   panel.querySelector('[data-humidity]').textContent = Math.round(last.humidity) + '%';
-  time.textContent = (age >= 3600_000 ? 'Последние данные на ' : 'На ') + clock.format(last.observedAt);
 }
 
 // US AQI bands: https://www.airnow.gov/aqi/aqi-basics/
@@ -52,50 +49,53 @@ const bands = [
 function renderAir(last) {
   const value = panel.querySelector('.air-quality');
   const note = panel.querySelector('.air-quality-note');
-  const stamp = panel.querySelector('[data-air-time]');
-  const age = Date.now() - last?.observedAt;
-  const show = age < 3 * 3600_000 && Number.isInteger(last.aqi) && last.aqi >= 0;
-  value.hidden = !show;
-  note.hidden = !show;
-  if (!show) {
-    stamp.removeAttribute('datetime');
-    stamp.textContent = '· нет данных';
-    return;
-  }
+  panel.querySelector('[data-air-status]').textContent = last ? '' : ' · нет данных';
+  value.hidden = !last;
+  note.hidden = !last;
+  if (!last) return;
   const [, color, label, explanation] = bands.find(([max]) => last.aqi <= max);
-  stamp.dateTime = new Date(last.observedAt).toISOString();
-  stamp.textContent = (age >= 3600_000 ? '· последние данные на ' : '· ') + clock.format(last.observedAt);
   value.style.setProperty('--aqi-color', color);
   value.textContent = label + ' · ' + last.aqi + ' AQI';
   note.textContent = explanation;
 }
 
-// Each source has its own refresh cycle and last successful observation.
-function watchReading(url, render) {
-  let timer, last;
-  async function refresh() {
-    clearTimeout(timer);
-    if (document.hidden) return;
-    let delay = 5 * 60_000;
-    try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(9000) });
-      if (response.ok) {
-        const data = await response.json();
-        if (Number.isFinite(data.observedAt)) {
-          last = data;
-          delay = 15 * 60_000;
-        }
-      }
-    } catch {
-      // Keep a recent reading if the connection drops.
-    }
-    render(last);
-    clearTimeout(timer);
-    timer = setTimeout(refresh, delay);
-  }
-  document.addEventListener('visibilitychange', refresh);
-  refresh();
+function recent(reading) {
+  return Number.isFinite(reading?.observedAt) && Date.now() - reading.observedAt < 3 * 3600_000;
 }
 
-watchReading('/api/weather', renderWeather);
-watchReading('/api/airquality', renderAir);
+async function read(url, valid) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(9000) });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (recent(data) && valid(data)) return data;
+  } catch {
+    // A failed request shouldn't discard the other source's reading.
+  }
+}
+
+let weather, air, timer, refreshing = false;
+async function refresh() {
+  clearTimeout(timer);
+  if (document.hidden || refreshing) return;
+  refreshing = true;
+  const [nextWeather, nextAir] = await Promise.all([
+    read('/api/weather', data => typeof data.icon === 'string' &&
+      [data.temperature, data.feelsLike, data.humidity].every(Number.isFinite)),
+    read('/api/airquality', data => Number.isInteger(data.aqi) && data.aqi >= 0),
+  ]);
+  refreshing = false;
+  weather = nextWeather ?? (recent(weather) ? weather : undefined);
+  air = nextAir ?? (recent(air) ? air : undefined);
+  renderWeather(weather);
+  renderAir(air);
+
+  // Use the older displayed observation so neither looks fresher than it is.
+  const oldest = Math.min(weather?.observedAt ?? Infinity, air?.observedAt ?? Infinity);
+  const prefix = Date.now() - oldest >= 3600_000 ? 'Последние данные на ' : 'На ';
+  time.textContent = Number.isFinite(oldest) ? prefix + clock.format(oldest) : '';
+  timer = setTimeout(refresh, (nextWeather && nextAir ? 15 : 5) * 60_000);
+}
+
+document.addEventListener('visibilitychange', refresh);
+refresh();

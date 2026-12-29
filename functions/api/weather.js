@@ -1,6 +1,6 @@
 const minute = 60_000;
 const maxAge = 180 * minute;
-const cacheKey = 'vanadzor-v1';
+const cacheKey = 'vanadzor-v2';
 
 function usable(data, now) {
   return data && Number.isFinite(data.observedAt) && data.observedAt <= now + minute &&
@@ -16,14 +16,14 @@ async function fetchWeather(key, now) {
     lat: '40.8112', lon: '44.4852', units: 'metric', appid: key,
   });
   const response = await fetch(url, { signal: AbortSignal.timeout(5000), redirect: 'error' });
-  if (!response.ok) throw new Error('Weather provider unavailable');
+  if (!response.ok) return { failure: 'HTTP ' + response.status };
   const { main, weather, dt } = await response.json();
   const data = {
     temperature: main.temp, feelsLike: main.feels_like, humidity: main.humidity,
     icon: weather[0].icon, observedAt: dt * 1000,
   };
-  if (!usable(data, now)) throw new Error('Invalid observation');
-  return data;
+  if (!usable(data, now)) return { failure: 'Invalid or outdated observation', observedAt: data.observedAt };
+  return { data };
 }
 
 export async function onRequestGet({ env }) {
@@ -41,15 +41,12 @@ export async function onRequestGet({ env }) {
   }
   let data = saved?.data;
   if (!saved || now >= saved.retryAt) {
-    let retryAt = now + 15 * minute;
+    // Keep only a safe diagnostic in KV. Fetch errors can contain the URL and key.
+    const result = await fetchWeather(key, now).catch(() => ({ failure: 'Request failed' }));
+    data = result.data ?? data;
+    const retryAt = now + (result.failure ? 5 : 15) * minute;
     try {
-      data = await fetchWeather(key, now);
-    } catch {
-      // Keep the last observation and back off even if the cache was empty.
-      retryAt = now + 5 * minute;
-    }
-    try {
-      await cache.put(cacheKey, JSON.stringify({ data, retryAt }), { expirationTtl: 10800 });
+      await cache.put(cacheKey, JSON.stringify({ ...result, data, retryAt }), { expirationTtl: 10800 });
     } catch {
       // Concurrent refreshes can hit KV's per-key write limit.
     }

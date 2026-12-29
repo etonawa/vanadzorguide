@@ -28,6 +28,7 @@ test('Vanadzor weather is cached, retried and retired without exposing provider 
   t.mock.timers.tick(60000);
   provider.mock.mockImplementation(async () => Response.json({ message: 'test' }, { status: 401 }));
   assert.deepEqual(await (await get()).json(), first);
+  assert.equal(saved.failure, 'HTTP 401');
   await get();
   assert.equal(provider.mock.callCount(), 2);
   t.mock.timers.tick(3 * 3600000);

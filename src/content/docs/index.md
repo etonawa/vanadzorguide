@@ -120,7 +120,7 @@ next: false
 <nav class="guide-tiles" aria-label="Основные разделы">
   <a href="/transport/"><span aria-hidden="true">🚌</span><span class="tile-title">Междугородний транспорт</span></a>
   <a href="/carriers/"><span aria-hidden="true">🚕</span><span class="tile-title">Такси и грузоперевозки</span></a>
-  <a href="/auto/"><span aria-hidden="true">🚙</span><span class="tile-title">Обслуживание авто</span></a>
+  <a href="/auto/"><span aria-hidden="true">🚙</span><span class="tile-title">Автошколы и обслуживание авто</span></a>
   <a href="/utilities/"><span aria-hidden="true">💡</span><span class="tile-title">ЖКХ, интернет, службы</span></a>
   <a href="/leisure/"><span aria-hidden="true">🎭</span><span class="tile-title">Развлечения и хобби</span><span class="tile-badge" lang="ru">В разработке</span></a>
   <a href="/health/"><span aria-hidden="true">🩺</span><span class="tile-title">Медицина</span></a>

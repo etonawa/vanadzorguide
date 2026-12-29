@@ -8,7 +8,7 @@ const pages = new Map(),
   external = new Set();
 const services = new Set();
 const listingCounts = new Map(
-  ['dining', 'entertainment', 'fitness', 'education', 'tourism'].map(
+  ['dining', 'entertainment', 'fitness', 'tourism'].map(
     (slug) => [`/leisure/${slug}/`, 0],
   ),
 );
@@ -98,6 +98,7 @@ assert(
     pages.get('/health/').has('медцентр-вардананц') &&
     pages.get('/utilities/').has('notaries') &&
     pages.has('/leaves/') &&
+    pages.get('/auto/').has('автошколы') &&
     services.size > 0 && services.size === directoryEntries &&
     pages.get('/directory/rentals/').has('boo-mountain-bike-park') &&
     pages.get('/shopping/').has('сдэк') &&

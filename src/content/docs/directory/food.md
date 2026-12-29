@@ -1,5 +1,5 @@
 ---
-title: Еда на заказ
+title: Доставка еды
 sidebar:
   order: 321
 prev: false

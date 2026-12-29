@@ -42,7 +42,13 @@ for (const file of readdirSync('dist', { recursive: true })) {
       accommodations.push(node.childNodes[0].value);
       placements++;
     }
-    if (listingCounts.has(path) && node.tagName === 'h4') {
+    if (path === '/leisure/tourism/' && node.tagName === 'li' &&
+        node.parentNode.parentNode?.tagName !== 'li' &&
+        node.childNodes.some(child => child.tagName === 'a' &&
+          child.attrs.some(attr => attr.name === 'href' && attr.value.startsWith('https://yandex.com/maps/')))) {
+      listingCounts.set(path, listingCounts.get(path) + 1);
+      placements++;
+    } else if (listingCounts.has(path) && node.tagName === 'h4') {
       assert(attrs.id && !ids.has(attrs.id), path + ' missing or duplicate listing anchor');
       listingCounts.set(path, listingCounts.get(path) + 1);
       placements++;
@@ -89,7 +95,8 @@ assert(transportLinks.has('https://apps.apple.com/am/app/poputi-ridesharing-app/
 assert(transportLinks.has('https://poputi.am/'), 'Missing Poputi homepage');
 for (const [path, count] of listingCounts) {
   const source = readFileSync('src/content/docs' + path.slice(0, -1) + '.md', 'utf8');
-  assert(count > 0 && count === source.match(/^#### /gm)?.length, path + ' missing listings');
+  const pattern = path === '/leisure/tourism/' ? /^- /gm : /^#### /gm;
+  assert(count > 0 && count === source.match(pattern)?.length, path + ' missing listings');
 }
 assert(
   accommodations.length > 0 &&

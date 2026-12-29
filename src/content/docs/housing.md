@@ -12,7 +12,7 @@ next: false
 - https://www.list.am/ru
 - https://www.facebook.com/groups/579410209987058
 - https://www.facebook.com/groups/398746697709618
-- [~~https://t.me/vanadzor_reloc/544~~](https://t.me/vanadzor_reloc/544)
+- https://t.me/vanadzor_reloc/544
 - https://banali.am/ru — достаточно заброшенный
 - https://t.me/room_vanadzor — чат поиска совместного жилья
 - А также сарафанное радио. Будет полезно прогуляться по центру и по дворам, и поспрашивать людей, не сдаёт ли кто-то жильё. Изредка люди даже подходят и предлагают сами.

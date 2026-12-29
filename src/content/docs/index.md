@@ -30,7 +30,6 @@ next: false
     <small class="air-quality-note">У людей, чувствительных к загрязнению воздуха, может немного ухудшиться самочувствие.</small>
   </div>
   <div class="weather-sources">
-    <a class="weather-credit" href="https://openweathermap.org/" target="_blank" rel="noopener" hidden>Weather data provided by <img src="/openweather.svg" width="70" height="27" alt="OpenWeather"></a>
     <a href="https://airquality.am/ru/air-quality/vanadzor" target="_blank" rel="noopener">AirQuality.am</a>
   </div>
 </section>

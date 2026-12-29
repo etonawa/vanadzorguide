@@ -1,6 +1,7 @@
 ---
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import { Icon } from '@astrojs/starlight/components';
+import OpenWeather from '../assets/openweather.svg';
 ---
 
 <footer data-pagefind-ignore>
@@ -15,6 +16,11 @@ import { Icon } from '@astrojs/starlight/components';
     <span>GitHub</span>
     <a href="https://t.me/etonawa" target="_blank" rel="noopener">Telegram</a>
   </nav>
+  {Astro.url.pathname === '/' && (
+    <a class="weather-credit" lang="en" href="https://openweathermap.org/" target="_blank" rel="noopener">
+      Weather data provided by <OpenWeather width="56" height="22" role="img" aria-label="OpenWeather" />
+    </a>
+  )}
   <p>
     Материалы доступны по лицензии&nbsp;
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
@@ -106,6 +112,20 @@ import { Icon } from '@astrojs/starlight/components';
     font: inherit;
     text-align: start;
     cursor: pointer;
+  }
+
+  .weather-credit {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-size: 0.75rem;
+  }
+
+  .weather-credit :global(svg) {
+    flex: none;
+    color: var(--sl-color-white);
   }
 
   #edit-toast {

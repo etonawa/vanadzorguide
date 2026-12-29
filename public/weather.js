@@ -25,7 +25,7 @@ function render() {
   const age = Date.now() - last?.observedAt;
   const show = age < 3 * 3600_000;
   panel.querySelector('.weather-fallback').hidden = show;
-  for (const el of panel.querySelectorAll('.weather-current, .weather-details, .weather-credit')) {
+  for (const el of panel.querySelectorAll('.weather-current, .weather-details')) {
     el.hidden = !show;
   }
   time.textContent = '';

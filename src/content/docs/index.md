@@ -15,26 +15,27 @@ next: false
 ![Панорама Ванадзора](../../assets/vanadzor.jpg)
 
 <section class="weather-preview" aria-label="Погода и качество воздуха в Ванадзоре" data-pagefind-ignore>
-  <div class="weather-heading">Погода в Ванадзоре <small>Пример данных</small></div>
-  <span class="tile-badge" lang="ru">В разработке</span>
+  <div class="weather-heading">Погода в Ванадзоре <small data-weather-time></small></div>
   <div class="weather-readings">
-    <div class="weather-current"><span role="img" aria-label="Переменная облачность">🌤️</span> +18°C</div>
-    <div class="weather-details">
-      <small>Ощущается как <strong>+16°C</strong></small>
-      <small>Влажность <strong>54%</strong></small>
+    <a class="weather-fallback" href="https://yandex.ru/pogoda/ru/vanadzor" target="_blank" rel="noopener">Прогноз на Яндекс Погоде</a>
+    <div class="weather-current" hidden><span role="img"></span><strong></strong></div>
+    <div class="weather-details" hidden>
+      <small>Ощущается как <strong data-feels-like></strong></small>
+      <small>Влажность <strong data-humidity></strong></small>
     </div>
     <div class="weather-air">
-      <small>Качество воздуха</small>
+      <small>Качество воздуха · пример</small>
       <span class="air-quality">Умеренное · 78 AQI</span>
     </div>
     <small class="air-quality-note">У людей, чувствительных к загрязнению воздуха, может немного ухудшиться самочувствие.</small>
   </div>
   <div class="weather-sources">
-    <a href="https://yandex.ru/pogoda/ru/vanadzor" target="_blank" rel="noopener">Яндекс Погода</a>
+    <a class="weather-credit" href="https://openweathermap.org/" target="_blank" rel="noopener" hidden>Weather data provided by <img src="/openweather.svg" width="70" height="27" alt="OpenWeather"></a>
     <a href="https://airquality.am/ru/air-quality/vanadzor" target="_blank" rel="noopener">AirQuality.am</a>
   </div>
 </section>
 </div>
+<script type="module" src="/weather.js"></script>
 
 <section class="outage-preview" aria-label="Отключения в Ванадзоре — пример" data-pagefind-ignore>
   <div class="outage-heading">

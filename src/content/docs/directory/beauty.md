@@ -4,6 +4,21 @@ sidebar:
   order: 327
 ---
 
+#### Aramazd — салон красоты
+[**пр. Тиграна Меца, 46**](https://yandex.com/maps/org/108339345980) · [Instagram](https://www.instagram.com/vip_beauty_salon_aramazd) · [+374 77 352999](tel:+37477352999) · [+374 98 949977](tel:+37498949977)
+
+:::tip
+Муж сюда ходит, доволен) до этого только в Ереване стригся 😅
+
+[Отзыв в Telegram](https://t.me/chatvanadzor/71552) · <time datetime="2026-11-22">22 ноября 2026 года</time>
+:::
+
+:::tip
+Лилит, она из Москвы, любит и креативные окрашивания и стрижки
+
+[Отзыв в Telegram](https://t.me/chatvanadzor/57060) · <time datetime="2026-07-26">26 июля 2026 года</time>
+:::
+
 #### Барбер, Давид Погосян
 [**пр. Тиграна Меца, 48**](https://yandex.com/maps/org/173131769773) · [Instagram](https://www.instagram.com/barber_dav_ak) · [+374 93 210217](tel:+37493210217)
 
@@ -45,6 +60,12 @@ sidebar:
 
 #### Массаж, врач-кинезиолог, Асмик Билинкярова
 [Instagram](https://www.instagram.com/hasmik_bilinkyarova) · [+374 77 309818](tel:+37477309818)
+
+:::tip
+Я хожу к Асмик (возле нового Ереван Сити) . Она училась массажу в Голландии и имеет образование врача. Очень советую.
+
+[Отзыв в Telegram](https://t.me/chatvanadzor/59284) · <time datetime="2026-08-15">15 августа 2026 года</time>
+:::
 
 #### Массаж, Наира
 [+374 77 769852](tel:+37477769852)

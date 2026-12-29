@@ -153,6 +153,15 @@ prev: false
 
 Круглосуточная доставка.
 
+#### Клор Мангал — куры гриль
+[**ул. Алабяна, 6**](https://yandex.com/maps/org/32269436338) · [+374 93 007091](tel:+37493007091)
+
+:::tip
+Куры гриль нам нравятся в клор мангале
+
+[Отзыв в Telegram](https://t.me/vanadzor_reloc/503/57235) · <time datetime="2026-09-10">10 сентября 2026 года</time>
+:::
+
 #### KFC
 [**пр. Тиграна Меца, 73**](https://yandex.com/maps/org/1242925108) · [Сайт](https://www.kfcarmenia.com/ru) · [Сайт 2](http://www.kfc-armenia.com/) · [Instagram](https://www.instagram.com/kfc_armenia) · [+374 60 500505](tel:+37460500505) · [+374 11 505505](tel:+37411505505)
 

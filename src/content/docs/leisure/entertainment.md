@@ -67,6 +67,12 @@ sidebar:
 
 ## Другое
 
+#### 8 Billiard Club — бильярд
+[**ул. Мовсеса Хоренаци, 5/1**](https://yandex.com/maps/org/181461130508) · [+374 44 287838](tel:+37444287838)
+
+#### Next Level — компьютерный клуб
+[**ул. Карена Демирчяна, 16**](https://yandex.com/maps/org/112347389961) · [Instagram](https://www.instagram.com/nextlevelgameclub) · [+374 98 338446](tel:+37498338446)
+
 #### Ботанический сад, Артек
 [**Ванадзорский ботанический сад**](https://yandex.com/maps/org/vanadzori_busabanakan_aygi/15134161904)
 

@@ -44,6 +44,16 @@ function externalLinks() {
 
 export default defineConfig({
   site: 'https://vanadzorguide.pages.dev',
+  vite: {
+    server: {
+      proxy: {
+        '^/api/(weather|airquality)$': {
+          target: 'https://staging.vanadzorguide.pages.dev',
+          changeOrigin: true,
+        },
+      },
+    },
+  },
   markdown: { processor: unified({ remarkPlugins: [headingAnchors], rehypePlugins: [externalLinks] }) },
   integrations: [
     sitemap({ filter: (url) => !/\/adterms\/?$/.test(new URL(url).pathname) }),

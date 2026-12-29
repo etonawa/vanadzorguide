@@ -86,7 +86,9 @@ npm run preview
 
 На главной странице `public/weather.js` одновременно запрашивает погоду и качество воздуха. Обработчики Cloudflare Pages Functions находятся в `functions/api/`. Для них нужны привязка KV `WEATHER_CACHE` и секрет `OPENWEATHER_API_KEY` для OpenWeather. Ключ хранится в Cloudflare.
 
-При обычном запуске Astro команды `npm run dev` и `npm run preview` не запускают Pages Functions. Проверить обработчики без обращения к реальным сервисам можно отдельной командой.
+При запуске `npm run dev` локальный сервер пересылает запросы к `/api/weather` и `/api/airquality` на стенд `staging.vanadzorguide.pages.dev`. Так можно менять оформление и видеть реальные данные без локальных ключей. Изменения самих обработчиков в `functions/api/` на стенд автоматически не попадают.
+
+Команда `npm run preview` показывает статическую сборку без этого прокси. Проверить обработчики без обращения к реальным сервисам можно отдельной командой.
 
 ```sh
 node --test scripts/weather.test.mjs scripts/airquality.test.mjs

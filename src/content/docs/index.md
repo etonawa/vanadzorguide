@@ -14,27 +14,27 @@ next: false
 
 ![Панорама Ванадзора](../../assets/vanadzor.jpg)
 
-<section class="weather-preview" aria-label="Погода и качество воздуха в Ванадзоре" data-pagefind-ignore>
-  <div class="weather-heading">Погода в Ванадзоре <small data-weather-time></small></div>
-  <div class="weather-readings">
-    <a class="weather-fallback" href="https://yandex.ru/pogoda/ru/vanadzor" target="_blank" rel="noopener">Прогноз на Яндекс Погоде</a>
-    <div class="weather-current" hidden><span role="img"></span><strong></strong></div>
-    <div class="weather-details" hidden>
-      <small>Ощущается как <strong data-feels-like></strong></small>
-      <small>Влажность <strong data-humidity></strong></small>
+<section class="weather-pair" aria-label="Погода и качество воздуха в Ванадзоре" data-pagefind-ignore>
+  <div class="weather-preview">
+    <div class="weather-heading">Погода</div>
+    <small data-weather-status hidden>Нет данных</small>
+    <div class="weather-readings" hidden>
+      <div class="weather-current"><span role="img"></span><strong></strong></div>
+      <div class="weather-details">
+        <small>Ощущается как <strong data-feels-like></strong></small>
+        <small>Влажность <strong data-humidity></strong></small>
+      </div>
     </div>
-    <small data-air-status hidden>Качество воздуха · нет данных</small>
-    <div class="air-quality" hidden>
-      <strong data-aqi></strong>
-      <abbr title="Индекс качества воздуха">AQI</abbr>
-    </div>
-    <div class="weather-air" hidden>
-      <small><strong data-air-label></strong></small>
-      <small class="air-quality-note"></small>
-    </div>
+    <time data-weather-time hidden></time>
   </div>
-  <div class="weather-sources">
-    <a href="https://airquality.am/ru/air-quality/vanadzor" target="_blank" rel="noopener">AirQuality.am</a>
+  <div class="weather-preview">
+    <div class="weather-heading">Качество воздуха <a class="weather-source" href="https://airquality.am/ru/air-quality/vanadzor" target="_blank" rel="noopener">AirQuality.am</a></div>
+    <div class="weather-air">
+      <small data-air-status hidden>Нет данных</small>
+      <strong class="air-quality" hidden></strong>
+      <small data-air-label hidden></small>
+    </div>
+    <time data-air-time hidden></time>
   </div>
 </section>
 </div>

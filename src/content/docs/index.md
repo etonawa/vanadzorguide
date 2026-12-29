@@ -23,11 +23,15 @@ next: false
       <small>Ощущается как <strong data-feels-like></strong></small>
       <small>Влажность <strong data-humidity></strong></small>
     </div>
-    <div class="weather-air">
-      <small>Качество воздуха<span data-air-status></span></small>
-      <span class="air-quality" hidden></span>
+    <small data-air-status hidden>Качество воздуха · нет данных</small>
+    <div class="air-quality" hidden>
+      <strong data-aqi></strong>
+      <abbr title="Индекс качества воздуха">AQI</abbr>
     </div>
-    <small class="air-quality-note" hidden></small>
+    <div class="weather-air" hidden>
+      <small><strong data-air-label></strong></small>
+      <small class="air-quality-note"></small>
+    </div>
   </div>
   <div class="weather-sources">
     <a href="https://airquality.am/ru/air-quality/vanadzor" target="_blank" rel="noopener">AirQuality.am</a>

@@ -39,8 +39,8 @@ function renderWeather(last) {
 // US AQI bands: https://www.airnow.gov/aqi/aqi-basics/
 const bands = [
   [50, '#16a34a', 'Хорошее', 'Загрязнение воздуха практически не влияет на здоровье.'],
-  [100, '#eab308', 'Умеренное', 'У людей, чувствительных к загрязнению воздуха, может немного ухудшиться самочувствие.'],
-  [150, '#f97316', 'Вредно для чувствительных групп', 'Дети, пожилые люди и люди с болезнями сердца или лёгких могут почувствовать себя хуже.'],
+  [100, '#eab308', 'Умеренное', 'У чувствительных людей может немного ухудшиться самочувствие.'],
+  [150, '#f97316', 'Вредно для чувствительных групп', 'В группе риска дети, пожилые люди и люди с болезнями сердца или лёгких.'],
   [200, '#dc2626', 'Вредное', 'Загрязнение воздуха может повлиять на всех, особенно на чувствительных людей.'],
   [300, '#9333ea', 'Очень вредное', 'Риск серьёзных последствий для здоровья повышен для всех.'],
   [Infinity, '#881337', 'Опасное', 'Воздух представляет серьёзную опасность для здоровья всех жителей.'],
@@ -48,15 +48,16 @@ const bands = [
 
 function renderAir(last) {
   const value = panel.querySelector('.air-quality');
-  const note = panel.querySelector('.air-quality-note');
-  panel.querySelector('[data-air-status]').textContent = last ? '' : ' · нет данных';
+  const details = panel.querySelector('.weather-air');
+  panel.querySelector('[data-air-status]').hidden = Boolean(last);
   value.hidden = !last;
-  note.hidden = !last;
+  details.hidden = !last;
   if (!last) return;
   const [, color, label, explanation] = bands.find(([max]) => last.aqi <= max);
   value.style.setProperty('--aqi-color', color);
-  value.textContent = label + ' · ' + last.aqi + ' AQI';
-  note.textContent = explanation;
+  value.querySelector('[data-aqi]').textContent = last.aqi;
+  details.querySelector('[data-air-label]').textContent = label;
+  details.querySelector('.air-quality-note').textContent = explanation;
 }
 
 function recent(reading) {

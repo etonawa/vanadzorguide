@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "import:guide": "node scripts/import-notion.mjs",
     "check:guide": "npm run build && node scripts/check-guide.mjs",
     "preview": "astro preview"
   },
@@ -20,10 +19,6 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
-    "csv-parse": "^7.0.3",
-    "fflate": "^0.8.4",
-    "parse5": "^8.1.1",
-    "prettier": "^3.10.3",
-    "sharp": "^0.35.6"
+    "parse5": "^8.1.1"
   }
 }

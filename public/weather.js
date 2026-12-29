@@ -81,9 +81,17 @@ async function read(url, valid) {
 }
 
 let weather, air, timer, refreshing = false;
+let nextCheckAt = 0;
+
 async function refresh() {
   clearTimeout(timer);
   if (document.hidden || refreshing) return;
+  // Switching tabs should resume the existing interval, including shorter retries.
+  const remaining = nextCheckAt - Date.now();
+  if (remaining > 0) {
+    timer = setTimeout(refresh, remaining);
+    return;
+  }
   refreshing = true;
   const [nextWeather, nextAir] = await Promise.all([
     read('/api/weather', data => typeof data.icon === 'string' &&
@@ -96,7 +104,9 @@ async function refresh() {
 
   renderWeather(weather);
   renderAir(air);
-  timer = setTimeout(refresh, (nextWeather && nextAir ? 15 : 5) * 60_000);
+  const delay = (nextWeather && nextAir ? 15 : 5) * 60_000;
+  nextCheckAt = Date.now() + delay;
+  if (!document.hidden) timer = setTimeout(refresh, delay);
 }
 
 document.addEventListener('visibilitychange', refresh);

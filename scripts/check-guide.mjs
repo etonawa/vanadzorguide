@@ -21,12 +21,27 @@ const expected = [...housing.matchAll(/^#### (.+)$/gm)].map(match => match[1]);
 let placements = 0,
   routes = 0;
 const origin = 'https://guide.invalid';
+const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+const descriptions = new Set();
+const preview = !!process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main';
 for (const file of readdirSync('dist', { recursive: true })) {
   if (!file.endsWith('index.html')) continue;
   const path = '/' + file.replaceAll('\\', '/').slice(0, -10);
   const ids = new Set();
   pages.set(path, ids);
   const html = readFileSync('dist/' + file, 'utf8');
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert(canonical && new URL(canonical).pathname === path, 'Canonical URL: ' + path);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(description && !descriptions.has(description), 'Missing or duplicate description: ' + path);
+  descriptions.add(description);
+  assert(html.includes(`property="og:description" content="${description}"`), path);
+  assert(html.includes(`property="og:url" content="${canonical}"`), path);
+  assert(html.includes(`property="og:image" content="${new URL('/vanadzor.jpg', canonical)}"`), path);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1] ?? 'null');
+  assert.equal(schema?.['@type'], path === '/' ? 'WebSite' : 'BreadcrumbList', path);
+  assert.equal(sitemap.includes(`<loc>${canonical}</loc>`), path !== '/adterms/', path);
+  assert.equal(html.includes('name="robots" content="noindex"'), preview || path === '/adterms/', path);
   assert(
     !/Bridge_Key|\(beta\)|Sync Documentation|3e42f9074e57807ab48bfb1d24203e3f|3b22f9074e5780eaa66ce180e9fe17e1|Untitled%20/i.test(
       html,

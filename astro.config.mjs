@@ -43,11 +43,24 @@ function externalLinks() {
 }
 
 export default defineConfig({
+  site: 'https://vanadzorguide.pages.dev',
   markdown: { processor: unified({ remarkPlugins: [headingAnchors], rehypePlugins: [externalLinks] }) },
   integrations: [
     sitemap({ filter: (url) => !/\/adterms\/?$/.test(new URL(url).pathname) }),
     starlight({
       title: 'Гид по Ванадзору',
+      titleDelimiter: '—',
+      head: [
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'Ванадзор' } },
+        { tag: 'meta', attrs: { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#ffffff' } },
+        { tag: 'meta', attrs: { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#191919' } },
+        ...(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main'
+          ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }]
+          : []),
+      ],
       defaultLocale: 'root',
       routeMiddleware: './src/routeMiddleware.mjs',
       components: {

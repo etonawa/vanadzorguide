@@ -21,9 +21,9 @@ next: false
 
 ## Авторы и благодарности
 
-Спасибо [Анне](https://t.me/AnnaKarkat) за [таблицу с полезной информацией](https://docs.google.com/spreadsheets/d/1Q2KXRP4kCGEf3hStERUjka-vGT4M6m5N03qIqIL_s3M) и [Василию](https://t.me/mva_root) за [ответы на частые вопросы о Ванадзоре](https://teletype.in/@vanadzor_live/FAQ_Kirivikan). Мы использовали их материалы при составлении гида.
+Спасибо [Анне](https://t.me/AnnaKarkat) за [таблицу с полезной информацией](https://docs.google.com/spreadsheets/d/1Q2KXRP4kCGEf3hStERUjka-vGT4M6m5N03qIqIL_s3M) и [Василию](https://t.me/mva_root) за [первую версию FAQ о Ванадзоре](https://teletype.in/@vanadzor_live/FAQ_Kirivikan). Мы использовали их материалы при составлении этого гайда.
 
-Панораму Ванадзора на главной странице снял [Донат](https://t.me/donatb8). [Другие фотографии Доната](https://t.me/donat_ph).
+Панораму Ванадзора на главной странице снял [Донат](https://t.me/donatb8). [Канал с фото и видео](https://t.me/donat_ph).
 
 ## Лицензия
 

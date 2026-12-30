@@ -2,7 +2,7 @@
 title: Такси и грузоперевозки
 description: Контакты водителей для поездок по Армении и в Грузию, перевозки вещей и трансфера с питомцами. Сборное такси и грузчики в Ванадзоре.
 sidebar:
-  order: 190
+  order: 180
 tableOfContents:
   maxHeadingLevel: 2
 prev: false

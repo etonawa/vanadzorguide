@@ -2,7 +2,7 @@
 title: Автошколы и обслуживание авто
 description: Где научиться водить, отремонтировать машину, заправиться или зарядить электромобиль в Ванадзоре. Адреса, контакты и отзывы.
 sidebar:
-  order: 200
+  order: 220
 tableOfContents:
   maxHeadingLevel: 2
 prev: false

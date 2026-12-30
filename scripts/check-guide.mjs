@@ -142,8 +142,8 @@ console.log({
 });
 if (external.size) console.warn('External Notion references:', [...external]);
 
-// One-time staging smoke test. Never print credential values or API responses.
-if (process.env.CF_PAGES_BRANCH === 'staging' && process.env.CF_PAGES) {
+// Opt in after credential rotation. Regular guide builds run offline.
+if (process.env.CF_PAGES_BRANCH === 'staging' && process.env.CHECK_FEEDBACK_APP === 'true') {
   const { checkInstallation } = await import('../src/feedbackGithub.js');
   try {
     if (!process.env.GITHUB_APP_PRIVATE_KEY) throw new Error('Missing secret');

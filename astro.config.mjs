@@ -23,6 +23,21 @@ function headingAnchors() {
   };
 }
 
+// Match the homepage's 45rem reading column and keep the full image for HiDPI.
+function panoramaImage() {
+  return function walk(node) {
+    if (node.tagName === 'img' && node.properties.src === '../../assets/vanadzor.jpg') {
+      Object.assign(node.properties, {
+        loading: 'eager',
+        fetchpriority: 'high',
+        widths: [400, 720, 960, 1200, 1440],
+        sizes: 'min(45rem, 100vw - 2rem)',
+      });
+    }
+    node.children?.forEach(walk);
+  };
+}
+
 // Guide pages use relative links. Only external web links need a new tab.
 function externalLinks() {
   return function walk(node) {
@@ -54,7 +69,7 @@ export default defineConfig({
       },
     },
   },
-  markdown: { processor: unified({ remarkPlugins: [headingAnchors], rehypePlugins: [externalLinks] }) },
+  markdown: { processor: unified({ remarkPlugins: [headingAnchors], rehypePlugins: [externalLinks, panoramaImage] }) },
   integrations: [
     sitemap({ filter: (url) => !/\/adterms\/?$/.test(new URL(url).pathname) }),
     starlight({

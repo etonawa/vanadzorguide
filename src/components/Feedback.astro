@@ -30,7 +30,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
     <div data-preview hidden>
       <strong>Ваше предложение</strong>
       <p data-message></p>
-      <a data-url></a>
+      <a data-url href={Astro.url.pathname}>{Astro.url.pathname}</a>
     </div>
     <p class="notice">Отправка пока недоступна. Предложения будут публичными на GitHub. Не указывайте личные данные.</p>
     <div data-challenge hidden></div>
@@ -39,7 +39,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
       <button type="button" data-back>Отмена</button>
       <button type="submit" class="primary">Предпросмотр</button>
     </div>
-    <a data-issue hidden target="_blank" rel="noopener">Открыть на GitHub</a>
+    <span data-issue hidden></span>
     {editUrl && <a class="edit" href={editUrl} target="_blank" rel="noopener">
       <Icon name="pencil" /> Редактировать страницу на GitHub
     </a>}
@@ -60,7 +60,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
   const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   const status = form.querySelector<HTMLElement>('[role=status]')!;
   const challenge = form.querySelector<HTMLElement>('[data-challenge]')!;
-  const issue = form.querySelector<HTMLAnchorElement>('[data-issue]')!;
+  const issue = form.querySelector<HTMLSpanElement>('[data-issue]')!;
   const notice = form.querySelector<HTMLElement>('.notice')!;
   const sitekey = location.hostname === form.dataset.host ? form.dataset.sitekey : undefined;
   if (sitekey) notice.textContent = 'Предложение и выделенный текст появятся в открытом доступе на GitHub. Не указывайте личные данные.';
@@ -128,6 +128,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
     submit.hidden = false;
     notice.hidden = false;
     issue.hidden = true;
+    issue.replaceChildren();
     preview.hidden = !show;
     form.querySelector<HTMLElement>('[data-editor]')!.hidden = show;
     form.querySelector<HTMLElement>('[data-remove]')!.hidden = show;
@@ -229,7 +230,12 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
           return;
         }
         if (!/^https:\/\/github\.com\/etonawa\/vanadzorguide\/issues\/\d+$/.test(result.url)) throw new Error();
-        issue.href = result.url;
+        const link = document.createElement('a');
+        link.href = result.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Открыть на GitHub';
+        issue.replaceChildren(link);
         issue.hidden = false;
         clearChallenge();
         input.value = '';
@@ -310,7 +316,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
   .actions .primary { background: var(--sl-color-white); color: var(--sl-color-bg); }
   button:hover { opacity: 0.8; }
   button:disabled { opacity: 0.55; cursor: wait; }
-  [data-url], [data-issue] { color: inherit; text-underline-offset: 0.15em; }
+  [data-url], [data-issue] :global(a) { color: inherit; text-underline-offset: 0.15em; }
   [role=status]:empty { display: none; }
   .edit { justify-self: center; color: inherit; font-size: 0.8125rem; }
 </style>

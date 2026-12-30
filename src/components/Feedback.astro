@@ -12,9 +12,6 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
   <span class="keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
   <span class="touch">Сообщить</span>
 </button>
-<button type="button" id="suggest-selection" class:list={{ dev: import.meta.env.DEV }} hidden aria-haspopup="dialog">
-  <Icon name="pencil" /> Предложить исправление
-</button>
 <dialog id="feedback" aria-labelledby="feedback-heading" data-pagefind-ignore>
   <form data-sitekey={sitekey} data-host={host}>
     <header>
@@ -52,7 +49,6 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
 <script>
   import { loadTurnstile } from '../feedbackTurnstile';
   const trigger = document.querySelector<HTMLButtonElement>('#suggest-edit')!;
-  const floating = document.querySelector<HTMLButtonElement>('#suggest-selection')!;
   const dialog = document.querySelector<HTMLDialogElement>('#feedback')!;
   const form = dialog.querySelector('form')!;
   const input = form.querySelector('textarea')!;
@@ -143,7 +139,6 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
 
   function openFeedback(range?: Range) {
     if (dialog.open) return;
-    floating.hidden = true;
     const page = new URL(location.pathname, location.origin);
     let heading: HTMLElement | undefined;
     if (range && article) {
@@ -165,16 +160,11 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
   }
 
   // Save the selection before a tap or click moves focus out of the article.
-  for (const button of [trigger, floating]) {
-    let saved: Range | undefined;
-    button.addEventListener('pointerdown', () => { saved = selectedRange()?.cloneRange(); });
-    button.addEventListener('click', event => {
-      openFeedback(event.detail && saved ? saved : selectedRange());
-      saved = undefined;
-    });
-  }
-  document.addEventListener('selectionchange', () => {
-    floating.hidden = dialog.open || !selectedRange();
+  let saved: Range | undefined;
+  trigger.addEventListener('pointerdown', () => { saved = selectedRange()?.cloneRange(); });
+  trigger.addEventListener('click', event => {
+    openFeedback(event.detail && saved ? saved : selectedRange());
+    saved = undefined;
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.isComposing ||
@@ -270,38 +260,22 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
 <style>
   button, textarea { color: inherit; font: inherit; }
   button { cursor: pointer; border: none; background: none; padding: 0; }
-  #suggest-edit, #suggest-selection, .edit, .actions, .caption, header {
+  #suggest-edit, .edit, .actions, .caption, header {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
   #suggest-edit { justify-self: start; min-height: 2.75rem; color: var(--sl-color-text); }
-  kbd, textarea, blockquote, .actions button, #suggest-selection {
+  kbd, textarea, blockquote, .actions button {
     border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     border-radius: 0.75rem;
     background: color-mix(in srgb, currentColor 3%, transparent);
   }
   kbd { padding: 0.125rem 0.375rem; border-radius: 0.375rem; font: inherit; font-size: 0.85em; }
-  .touch, #suggest-selection, [hidden] { display: none; }
+  .touch, [hidden] { display: none; }
   @media (pointer: coarse), (max-width: 40rem) {
     .keys { display: none; }
     .touch { display: inline; text-decoration: underline; }
-    #suggest-selection:not([hidden]) {
-      display: flex;
-      position: fixed;
-      z-index: 4;
-      left: 0.75rem;
-      bottom: calc(1rem + env(safe-area-inset-bottom));
-      max-width: calc(100% - 5rem);
-      min-height: 44px;
-      padding: 0.5rem 0.875rem;
-      background: var(--sl-color-bg);
-      color: var(--sl-color-white);
-      box-shadow: 0 3px 16px #0002;
-    }
-    #suggest-selection.dev:not([hidden]) {
-      bottom: calc(4.5rem + env(safe-area-inset-bottom));
-    }
   }
   :global(html:has(#feedback[open])) { overflow: hidden; }
   dialog {

@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { generateKeyPairSync, verify } from 'node:crypto';
+import { onRequestPost } from '../functions/api/feedback.js';
+import { checkInstallation } from '../src/feedbackGithub.js';
+
+const origin = 'https://staging.vanadzorguide.pages.dev';
+const repo = 'etonawa/vanadzorguide';
+const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const env = {
+  FEEDBACK_ENABLED: 'true', TURNSTILE_SECRET_KEY: 'fixture',
+  GITHUB_APP_ID: '12', GITHUB_APP_INSTALLATION_ID: '34',
+  GITHUB_APP_PRIVATE_KEY: privateKey.export({ type: 'pkcs1', format: 'pem' }),
+  ASSETS: { fetch: async url => new Response('<link rel="canonical" href="' + url + '">', {
+    headers: { 'Content-Type': 'text/html' },
+  }) },
+};
+const input = { path: '/health/', anchor: 'clinic', turnstile: 'test', message: 'Проверить адрес' };
+function post(data = input, settings = env) {
+  const body = JSON.stringify(data);
+  const request = new Request(origin + '/api/feedback', {
+    method: 'POST', body, headers: { Origin: origin, 'Content-Type': 'application/json',
+      'Content-Length': String(Buffer.byteLength(body)) },
+  });
+  return onRequestPost({ request, env: settings });
+}
+
+test('disabled, malformed and unverified requests never contact GitHub', async t => {
+  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: false }));
+  assert.equal((await post(input, { ...env, FEEDBACK_ENABLED: undefined })).status, 503);
+  assert.equal((await post(input, { ...env, TURNSTILE_SECRET_KEY: undefined })).status, 503);
+  for (const change of [{ path: '//example.org/' }, { message: ' ' }, { selection: 42 }]) {
+    assert.equal((await post({ ...input, ...change })).status, 400);
+  }
+  assert.equal(mock.mock.callCount(), 0);
+  assert.equal((await post()).status, 403);
+  assert.equal(mock.mock.callCount(), 1);
+  assert.match(mock.mock.calls[0].arguments[0], /^https:\/\/challenges.cloudflare.com\//);
+});
+
+test('check reads repository metadata only, submissions create scoped Issues without labels', async t => {
+  let writes = 0;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.endsWith('/siteverify')) {
+      return Response.json({ success: true, hostname: new URL(origin).hostname, action: 'feedback' });
+    }
+    const auth = options.headers.Authorization;
+    if (url === 'https://api.github.com/app/installations/34/access_tokens') {
+      const [header, payload, signature] = auth.slice(7).split('.');
+      assert(verify('RSA-SHA256', Buffer.from(header + '.' + payload), publicKey, Buffer.from(signature, 'base64url')));
+      assert.deepEqual(JSON.parse(options.body), { repositories: ['vanadzorguide'], permissions: { issues: 'write' } });
+      return Response.json({ token: 'mock', repositories: [{ full_name: repo }], permissions: { issues: 'write' } });
+    }
+    assert.equal(auth, 'Bearer mock');
+    if (url === 'https://api.github.com/repos/' + repo) {
+      assert.equal(options.method, 'GET');
+      return Response.json({ full_name: repo, has_issues: true });
+    }
+    assert.equal(url, 'https://api.github.com/repos/' + repo + '/issues');
+    assert.equal(options.method, 'POST');
+    const issue = JSON.parse(options.body);
+    assert.deepEqual(Object.keys(issue), ['title', 'body']);
+    assert.match(issue.body, /health\/#clinic/);
+    assert.doesNotMatch(issue.body, /@someone|<script>/);
+    writes++;
+    return Response.json({ number: 42 });
+  });
+  await checkInstallation(env);
+  await checkInstallation({ ...env, GITHUB_APP_PRIVATE_KEY: privateKey.export({ type: 'pkcs8', format: 'pem' }) });
+  assert.equal(writes, 0);
+  const response = await post({ ...input, selection: '@someone <script>' });
+  assert.deepEqual(await response.json(), { url: 'https://github.com/' + repo + '/issues/42' });
+  assert.equal(writes, 1);
+});

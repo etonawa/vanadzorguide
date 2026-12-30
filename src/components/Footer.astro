@@ -1,4 +1,5 @@
 ---
+import Feedback from './Feedback.astro';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import { Icon } from '@astrojs/starlight/components';
 import OpenWeather from '../assets/openweather.svg';
@@ -6,14 +7,11 @@ import OpenWeather from '../assets/openweather.svg';
 
 <footer data-pagefind-ignore>
   <Pagination />
-  <button type="button" id="suggest-edit">
-    Заметили ошибку? <span>Предложить исправление</span>
-  </button>
-  <div id="edit-toast" role="status"></div>
+  <Feedback />
   <nav aria-label="О гиде">
     <a href="/about/">О проекте</a>
     <a href="/changes/">История изменений</a>
-    <span>GitHub</span>
+    <a href="https://github.com/etonawa/vanadzorguide" target="_blank" rel="noopener">GitHub</a>
     <a href="https://t.me/etonawa" target="_blank" rel="noopener">Telegram</a>
   </nav>
   {Astro.url.pathname === '/' && (
@@ -46,16 +44,6 @@ import OpenWeather from '../assets/openweather.svg';
       title.focus({ preventScroll: true });
     }
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  });
-
-  const toast = document.getElementById('edit-toast')!;
-  let dismissTimer: number;
-  document.getElementById('suggest-edit')!.addEventListener('click', () => {
-    window.clearTimeout(dismissTimer);
-    toast.textContent = '🔨 В разработке';
-    dismissTimer = window.setTimeout(() => {
-      toast.textContent = '';
-    }, 3000);
   });
 </script>
 
@@ -128,34 +116,14 @@ import OpenWeather from '../assets/openweather.svg';
     color: var(--sl-color-white);
   }
 
-  #edit-toast {
-    position: fixed;
-    inset-inline: 0;
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-    margin-inline: auto;
-    width: fit-content;
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  #edit-toast:not(:empty) {
-    padding: 0.75rem 1rem;
-    border-radius: 0.75rem;
-    background: var(--sl-color-text);
-    color: var(--sl-color-bg);
-    box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
-  }
-
-  a,
-  button span {
+  a {
     color: var(--sl-color-text);
     text-decoration-line: underline;
     text-underline-offset: 0.15em;
     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   }
 
-  a:hover,
-  button:hover span {
+  a:hover {
     text-decoration-color: currentColor;
   }
 </style>

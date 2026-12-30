@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/weather", "/api/airquality"],
+  "include": ["/api/weather", "/api/airquality", "/api/feedback"],
   "exclude": []
 }

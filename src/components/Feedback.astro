@@ -1,0 +1,231 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+const { editUrl, entry } = Astro.locals.starlightRoute;
+---
+
+<button type="button" id="suggest-edit" aria-haspopup="dialog" aria-keyshortcuts="Control+Enter Meta+Enter">
+  Заметили ошибку?
+  <span class="keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+  <span class="touch">Сообщить</span>
+</button>
+<button type="button" id="suggest-selection" class:list={{ dev: import.meta.env.DEV }} hidden aria-haspopup="dialog">
+  <Icon name="pencil" /> Предложить исправление
+</button>
+<dialog id="feedback" aria-labelledby="feedback-heading" data-pagefind-ignore>
+  <form>
+    <header>
+      <h2 id="feedback-heading">Предложить исправление</h2>
+      <button type="button" data-close aria-label="Закрыть">×</button>
+    </header>
+    <p class="context"><span data-page>{entry.data.title}</span><span data-section></span></p>
+    <div data-selection hidden>
+      <div class="caption">Выделенный текст <button type="button" data-remove>Убрать</button></div>
+      <blockquote></blockquote>
+    </div>
+    <div data-editor>
+      <label for="feedback-text">Ваше предложение</label>
+      <textarea id="feedback-text" autofocus required rows="4" placeholder="Что стоит исправить или добавить? Если есть источник, приложите ссылку."></textarea>
+    </div>
+    <div data-preview hidden>
+      <strong>Ваше предложение</strong>
+      <p data-message></p>
+      <a data-url></a>
+    </div>
+    <p class="notice">Отправка пока недоступна. Предложения будут публичными на GitHub. Не указывайте личные данные.</p>
+    <div class="actions">
+      <button type="button" data-back>Отмена</button>
+      <button type="submit" class="primary">Предпросмотр</button>
+    </div>
+    <span role="status"></span>
+    {editUrl && <a class="edit" href={editUrl} target="_blank" rel="noopener">
+      <Icon name="pencil" /> Редактировать страницу на GitHub
+    </a>}
+  </form>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#suggest-edit')!;
+  const floating = document.querySelector<HTMLButtonElement>('#suggest-selection')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#feedback')!;
+  const form = dialog.querySelector('form')!;
+  const input = form.querySelector('textarea')!;
+  const quote = form.querySelector('blockquote')!;
+  const section = form.querySelector<HTMLElement>('[data-section]')!;
+  const url = form.querySelector<HTMLAnchorElement>('[data-url]')!;
+  const preview = form.querySelector<HTMLElement>('[data-preview]')!;
+  const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const article = document.querySelector('main .sl-markdown-content');
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector('kbd')!.textContent = '⌘';
+
+  function selectedRange() {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed || !article) return;
+    const range = selection.getRangeAt(0);
+    if (!article.contains(range.commonAncestorContainer)) return;
+    if (!selection.toString().trim()) return;
+    return range;
+  }
+
+  function showPreview(show: boolean) {
+    preview.hidden = !show;
+    form.querySelector<HTMLElement>('[data-editor]')!.hidden = show;
+    form.querySelector<HTMLElement>('[data-remove]')!.hidden = show;
+    back.textContent = show ? 'Изменить' : 'Отмена';
+    submit.textContent = show ? 'Скопировать' : 'Предпросмотр';
+    status.textContent = '';
+    dialog.scrollTop = 0;
+  }
+
+  function openFeedback(range?: Range) {
+    if (dialog.open) return;
+    floating.hidden = true;
+    const page = new URL(location.pathname, location.origin);
+    let heading: HTMLElement | undefined;
+    if (range && article) {
+      for (const el of article.querySelectorAll<HTMLElement>('h2[id],h3[id],h4[id],h5[id],h6[id]')) {
+        if (range.comparePoint(el, 0) >= 0 && !el.contains(range.startContainer)) break;
+        heading = el;
+        if (el.contains(range.startContainer)) break;
+      }
+    }
+    if (heading) page.hash = heading.id;
+    section.textContent = heading ? ' › ' + heading.textContent.trim() : '';
+    url.href = page.href;
+    url.textContent = page.pathname + (heading ? '#' + heading.id : '');
+    quote.textContent = range?.toString().trim() ?? '';
+    form.querySelector<HTMLElement>('[data-selection]')!.hidden = !quote.textContent;
+    showPreview(false);
+    dialog.showModal();
+    input.focus();
+  }
+
+  // Save the selection before a tap or click moves focus out of the article.
+  for (const button of [trigger, floating]) {
+    let saved: Range | undefined;
+    button.addEventListener('pointerdown', () => { saved = selectedRange()?.cloneRange(); });
+    button.addEventListener('click', event => {
+      openFeedback(event.detail && saved ? saved : selectedRange());
+      saved = undefined;
+    });
+  }
+  document.addEventListener('selectionchange', () => {
+    floating.hidden = dialog.open || !selectedRange();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.isComposing ||
+        event.repeat || event.defaultPrevented || event.altKey || event.shiftKey ||
+        document.querySelector('dialog[open]') ||
+        (event.target instanceof HTMLElement && (event.target.isContentEditable ||
+          event.target.closest('input,textarea,select,[role="textbox"]')))) return;
+    event.preventDefault();
+    openFeedback(selectedRange());
+  });
+  form.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  form.querySelector('[data-remove]')!.addEventListener('click', () => {
+    quote.textContent = '';
+    form.querySelector<HTMLElement>('[data-selection]')!.hidden = true;
+    input.focus();
+  });
+  back.addEventListener('click', () => {
+    if (preview.hidden) return dialog.close();
+    showPreview(false);
+    input.focus();
+  });
+  input.addEventListener('input', () => input.setCustomValidity(''));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) {
+      input.setCustomValidity('Введите предложение.');
+      input.reportValidity();
+      return;
+    }
+    if (preview.hidden) {
+      preview.querySelector('[data-message]')!.textContent = message;
+      showPreview(true);
+      return;
+    }
+    const text = [form.querySelector('.context')!.textContent, url.href,
+      quote.textContent && 'Выделенный текст\n' + quote.textContent, 'Предложение\n' + message];
+    try {
+      await navigator.clipboard.writeText(text.filter(Boolean).join('\n\n'));
+      status.textContent = 'Скопировано. Ничего не отправлено.';
+    } catch {
+      status.textContent = 'Не удалось скопировать. Выделите текст и скопируйте его вручную.';
+    }
+  });
+</script>
+
+<style>
+  button, textarea { color: inherit; font: inherit; }
+  button { cursor: pointer; border: none; background: none; padding: 0; }
+  #suggest-edit, #suggest-selection, .edit, .actions, .caption, header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  #suggest-edit { justify-self: start; min-height: 2.75rem; color: var(--sl-color-text); }
+  kbd, textarea, blockquote, .actions button, #suggest-selection {
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+  }
+  kbd { padding: 0.125rem 0.375rem; border-radius: 0.375rem; font: inherit; font-size: 0.85em; }
+  .touch, #suggest-selection, [hidden] { display: none; }
+  @media (pointer: coarse), (max-width: 40rem) {
+    .keys { display: none; }
+    .touch { display: inline; text-decoration: underline; }
+    #suggest-selection:not([hidden]) {
+      display: flex;
+      position: fixed;
+      z-index: 4;
+      left: 0.75rem;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      max-width: calc(100% - 5rem);
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      background: var(--sl-color-bg);
+      color: var(--sl-color-white);
+      box-shadow: 0 3px 16px #0002;
+    }
+    #suggest-selection.dev:not([hidden]) {
+      bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+  }
+  :global(html:has(#feedback[open])) { overflow: hidden; }
+  dialog {
+    margin: auto;
+    width: min(31rem, 94vw);
+    max-height: 90dvh;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    color: var(--sl-color-text);
+    background: var(--sl-color-bg);
+    border: 1px solid var(--guide-tile-border);
+    border-radius: 1rem;
+    box-shadow: 0 18px 64px #0003;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 36%); backdrop-filter: blur(3px); }
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
+  header, .caption { justify-content: space-between; }
+  h2 { font-size: 1.2rem; line-height: 1.25; }
+  h2, label, strong, .caption { color: var(--sl-color-white); font-weight: 600; }
+  [data-close] { margin: -0.5rem; width: 2.5rem; height: 2.5rem; flex: none; font-size: 1.5rem; }
+  [data-remove], .edit { text-decoration: underline; text-underline-offset: 0.18em; font-weight: 400; }
+  .context, .notice, [role=status] { color: var(--sl-color-gray-3); font-size: 0.8125rem; }
+  dialog :focus-visible { outline: 2px solid var(--sl-color-text); outline-offset: 2px; }
+  .context { margin-top: -0.625rem; }
+  blockquote, textarea { padding: 0.75rem; width: 100%; margin-top: 0.375rem; }
+  blockquote, [data-message] { white-space: pre-wrap; max-height: 18dvh; overflow: auto; }
+  textarea { display: block; resize: vertical; font-size: 1rem; }
+  .actions { justify-content: flex-end; }
+  .actions button { min-height: 2.75rem; padding: 0.5rem 0.875rem; font-weight: 500; }
+  .actions .primary { background: var(--sl-color-white); color: var(--sl-color-bg); }
+  button:hover { opacity: 0.8; }
+  [role=status]:empty { display: none; }
+  .edit { justify-self: center; color: inherit; font-size: 0.8125rem; }
+</style>

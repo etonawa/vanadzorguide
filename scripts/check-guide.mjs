@@ -141,3 +141,18 @@ console.log({
   images: images.length,
 });
 if (external.size) console.warn('External Notion references:', [...external]);
+
+// One-time staging smoke test. Never print credential values or API responses.
+if (process.env.CF_PAGES_BRANCH === 'staging' && process.env.CF_PAGES) {
+  const { checkInstallation } = await import('../src/feedbackGithub.js');
+  try {
+    if (!process.env.GITHUB_APP_PRIVATE_KEY) throw new Error('Missing secret');
+    await checkInstallation(process.env);
+    console.log('Feedback installation verified: scoped Issues access and repository metadata.');
+  } catch (error) {
+    const reason = /^(Missing secret|Missing App IDs|GitHub HTTP \d+|Unexpected installation access|Issues unavailable)$/.test(error.message)
+      ? error.message : 'Authentication or network failure';
+    console.error('Feedback check:', reason);
+    process.exitCode = 1;
+  }
+}

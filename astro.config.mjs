@@ -60,6 +60,7 @@ export default defineConfig({
     starlight({
       title: 'Гид по Ванадзору',
       titleDelimiter: '—',
+      editLink: { baseUrl: 'https://github.com/etonawa/vanadzorguide/edit/main/' },
       favicon: '/favicon.svg?v=2',
       head: [
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png?v=2' } },

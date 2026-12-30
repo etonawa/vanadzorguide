@@ -1,7 +1,9 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 const { editUrl, entry } = Astro.locals.starlightRoute;
-const sitekey = process.env.FEEDBACK_ENABLED === 'true' && process.env.CF_PAGES_BRANCH === 'staging'
+const host = process.env.CF_PAGES_BRANCH === 'main' ? 'vanadzorguide.pages.dev'
+  : process.env.CF_PAGES_BRANCH === 'staging' ? 'staging.vanadzorguide.pages.dev' : undefined;
+const sitekey = process.env.FEEDBACK_ENABLED === 'true' && host
   ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY : undefined;
 ---
 
@@ -14,7 +16,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && process.env.CF_PAGES_
   <Icon name="pencil" /> Предложить исправление
 </button>
 <dialog id="feedback" aria-labelledby="feedback-heading" data-pagefind-ignore>
-  <form data-sitekey={sitekey}>
+  <form data-sitekey={sitekey} data-host={host}>
     <header>
       <h2 id="feedback-heading">Предложить исправление</h2>
       <button type="button" data-close aria-label="Закрыть">×</button>
@@ -64,7 +66,7 @@ const sitekey = process.env.FEEDBACK_ENABLED === 'true' && process.env.CF_PAGES_
   const challenge = form.querySelector<HTMLElement>('[data-challenge]')!;
   const issue = form.querySelector<HTMLAnchorElement>('[data-issue]')!;
   const notice = form.querySelector<HTMLElement>('.notice')!;
-  const sitekey = location.hostname === 'staging.vanadzorguide.pages.dev' ? form.dataset.sitekey : undefined;
+  const sitekey = location.hostname === form.dataset.host ? form.dataset.sitekey : undefined;
   if (sitekey) notice.textContent = 'Предложение и выделенный текст появятся в открытом доступе на GitHub. Не указывайте личные данные.';
   let widget: { reset(): void; remove(): void } | undefined;
   let token = '';

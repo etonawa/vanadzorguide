@@ -25,10 +25,10 @@ const env = {
   }) },
 };
 const input = { path: '/health/', anchor: 'clinic', turnstile: 'test', message: 'Проверить адрес' };
-function post(data = input, settings = env) {
+function post(data = input, settings = env, target = origin) {
   const body = JSON.stringify(data);
-  const request = new Request(origin + '/api/feedback', {
-    method: 'POST', body, headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1',
+  const request = new Request(target + '/api/feedback', {
+    method: 'POST', body, headers: { Origin: target, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1',
       'Content-Length': String(Buffer.byteLength(body)) },
   });
   return onRequestPost({ request, env: settings });
@@ -93,9 +93,19 @@ test('rejects replay, mismatched host, action and inactive deployments', async t
     Object.assign(verdict, change);
     assert.equal((await post()).status, 403);
   }
-  for (const hostname of ['vanadzorguide.pages.dev', 'preview.vanadzorguide.pages.dev']) {
+  for (const hostname of ['localhost', 'preview.vanadzorguide.pages.dev']) {
     const request = new Request('https://' + hostname + '/api/feedback', { method: 'POST' });
     assert.equal((await onRequestPost({ request, env })).status, 503);
   }
   assert.equal(mock.mock.callCount(), 3);
+});
+
+test('production requires explicit activation and its own Turnstile hostname', async t => {
+  const production = 'https://vanadzorguide.pages.dev';
+  const verify = t.mock.method(globalThis, 'fetch', async () => Response.json({
+    success: true, hostname: new URL(origin).hostname, action: 'feedback',
+  }));
+  assert.equal((await post(input, { ...env, FEEDBACK_ENABLED: undefined }, production)).status, 503);
+  assert.equal((await post(input, env, production)).status, 403);
+  assert.equal(verify.mock.callCount(), 1);
 });

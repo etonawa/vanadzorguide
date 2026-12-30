@@ -49,7 +49,8 @@ async function fingerprint(secret, parts) {
 export async function onRequestPost({ request, env }) {
   const { origin, hostname } = new URL(request.url);
   const cache = env.WEATHER_CACHE;
-  if (hostname !== 'staging.vanadzorguide.pages.dev' || env.FEEDBACK_ENABLED !== 'true' ||
+  if (!['vanadzorguide.pages.dev', 'staging.vanadzorguide.pages.dev'].includes(hostname) ||
+      env.FEEDBACK_ENABLED !== 'true' ||
       !env.TURNSTILE_SECRET_KEY || !cache) {
     return reply(503, { error: 'disabled' });
   }

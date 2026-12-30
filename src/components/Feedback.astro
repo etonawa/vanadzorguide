@@ -1,6 +1,8 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 const { editUrl, entry } = Astro.locals.starlightRoute;
+const sitekey = process.env.FEEDBACK_ENABLED === 'true' && process.env.CF_PAGES_BRANCH === 'staging'
+  ? import.meta.env.PUBLIC_TURNSTILE_SITE_KEY : undefined;
 ---
 
 <button type="button" id="suggest-edit" aria-haspopup="dialog" aria-keyshortcuts="Control+Enter Meta+Enter">
@@ -12,7 +14,7 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
   <Icon name="pencil" /> Предложить исправление
 </button>
 <dialog id="feedback" aria-labelledby="feedback-heading" data-pagefind-ignore>
-  <form>
+  <form data-sitekey={sitekey}>
     <header>
       <h2 id="feedback-heading">Предложить исправление</h2>
       <button type="button" data-close aria-label="Закрыть">×</button>
@@ -24,7 +26,7 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
     </div>
     <div data-editor>
       <label for="feedback-text">Ваше предложение</label>
-      <textarea id="feedback-text" autofocus required rows="4" placeholder="Что стоит исправить или добавить? Если есть источник, приложите ссылку."></textarea>
+      <textarea id="feedback-text" autofocus required maxlength="4000" rows="4" placeholder="Что стоит исправить или добавить? Если есть источник, приложите ссылку."></textarea>
     </div>
     <div data-preview hidden>
       <strong>Ваше предложение</strong>
@@ -32,11 +34,13 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
       <a data-url></a>
     </div>
     <p class="notice">Отправка пока недоступна. Предложения будут публичными на GitHub. Не указывайте личные данные.</p>
+    <div data-challenge hidden></div>
+    <span role="status"></span>
     <div class="actions">
       <button type="button" data-back>Отмена</button>
       <button type="submit" class="primary">Предпросмотр</button>
     </div>
-    <span role="status"></span>
+    <a data-issue hidden target="_blank" rel="noopener">Открыть на GitHub</a>
     {editUrl && <a class="edit" href={editUrl} target="_blank" rel="noopener">
       <Icon name="pencil" /> Редактировать страницу на GitHub
     </a>}
@@ -44,6 +48,7 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
 </dialog>
 
 <script>
+  import { loadTurnstile } from '../feedbackTurnstile';
   const trigger = document.querySelector<HTMLButtonElement>('#suggest-edit')!;
   const floating = document.querySelector<HTMLButtonElement>('#suggest-selection')!;
   const dialog = document.querySelector<HTMLDialogElement>('#feedback')!;
@@ -56,6 +61,57 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
   const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
   const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const challenge = form.querySelector<HTMLElement>('[data-challenge]')!;
+  const issue = form.querySelector<HTMLAnchorElement>('[data-issue]')!;
+  const notice = form.querySelector<HTMLElement>('.notice')!;
+  const sitekey = location.hostname === 'staging.vanadzorguide.pages.dev' ? form.dataset.sitekey : undefined;
+  if (sitekey) notice.textContent = 'Предложение и выделенный текст появятся в открытом доступе на GitHub. Не указывайте личные данные.';
+  let widget: { reset(): void; remove(): void } | undefined;
+  let token = '';
+  let sending = false;
+  let generation = 0;
+
+  function clearChallenge() {
+    generation++;
+    widget?.remove();
+    widget = undefined;
+    token = '';
+    challenge.hidden = true;
+  }
+
+  async function verify(key: string) {
+    const current = ++generation;
+    submit.disabled = true;
+    challenge.hidden = false;
+    try {
+      const api = await loadTurnstile();
+      if (current !== generation) return;
+      const id = api.render(challenge, {
+        sitekey: key, action: 'feedback', language: 'ru',
+        size: challenge.clientWidth < 300 ? 'compact' : 'flexible',
+        callback(value) {
+          if (current !== generation) return;
+          token = value;
+          submit.disabled = sending;
+        },
+        'expired-callback'() {
+          token = '';
+          submit.disabled = true;
+        },
+        'error-callback'() {
+          token = '';
+          submit.disabled = true;
+          status.textContent = 'Не удалось пройти проверку. Вернитесь к редактированию и попробуйте снова.';
+        },
+      });
+      widget = { reset: () => api.reset(id), remove: () => api.remove(id) };
+    } catch {
+      if (current === generation) status.textContent = 'Проверка недоступна. Нажмите «Изменить» и попробуйте снова.';
+    }
+  }
+
+  dialog.addEventListener('close', clearChallenge);
+  dialog.addEventListener('cancel', event => { if (sending) event.preventDefault(); });
   const article = document.querySelector('main .sl-markdown-content');
   if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector('kbd')!.textContent = '⌘';
 
@@ -69,11 +125,16 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
   }
 
   function showPreview(show: boolean) {
+    clearChallenge();
+    submit.disabled = false;
+    submit.hidden = false;
+    notice.hidden = false;
+    issue.hidden = true;
     preview.hidden = !show;
     form.querySelector<HTMLElement>('[data-editor]')!.hidden = show;
     form.querySelector<HTMLElement>('[data-remove]')!.hidden = show;
     back.textContent = show ? 'Изменить' : 'Отмена';
-    submit.textContent = show ? 'Скопировать' : 'Предпросмотр';
+    submit.textContent = show ? (sitekey ? 'Отправить' : 'Скопировать') : 'Предпросмотр';
     status.textContent = '';
     dialog.scrollTop = 0;
   }
@@ -122,20 +183,21 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
     event.preventDefault();
     openFeedback(selectedRange());
   });
-  form.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  form.querySelector('[data-close]')!.addEventListener('click', () => { if (!sending) dialog.close(); });
   form.querySelector('[data-remove]')!.addEventListener('click', () => {
     quote.textContent = '';
     form.querySelector<HTMLElement>('[data-selection]')!.hidden = true;
     input.focus();
   });
   back.addEventListener('click', () => {
-    if (preview.hidden) return dialog.close();
+    if (preview.hidden || !issue.hidden) return dialog.close();
     showPreview(false);
     input.focus();
   });
   input.addEventListener('input', () => input.setCustomValidity(''));
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (sending || !issue.hidden) return;
     const message = input.value.trim();
     if (!message) {
       input.setCustomValidity('Введите предложение.');
@@ -143,8 +205,53 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
       return;
     }
     if (preview.hidden) {
+      if ((quote.textContent?.length ?? 0) > 2000) {
+        status.textContent = 'Выделено больше 2000 символов. Уберите цитату или выделите фрагмент покороче.';
+        return;
+      }
       preview.querySelector('[data-message]')!.textContent = message;
       showPreview(true);
+      if (sitekey) await verify(sitekey);
+      return;
+    }
+    if (sitekey) {
+      if (!token) return;
+      sending = back.disabled = submit.disabled = true;
+      submit.textContent = 'Отправляем…';
+      status.textContent = '';
+      try {
+        const response = await fetch('/api/feedback', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            path: location.pathname, anchor: decodeURIComponent(url.hash.slice(1)),
+            section: section.textContent?.replace(/^ › /, ''), selection: quote.textContent,
+            message, turnstile: token,
+          }),
+          signal: AbortSignal.timeout(30000),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          status.textContent = response.status === 429 ? 'Подождите минуту перед следующей отправкой.'
+            : response.status === 403 ? 'Пройдите проверку ещё раз.'
+            : 'Не удалось отправить предложение. Попробуйте позже.';
+          return;
+        }
+        if (!/^https:\/\/github\.com\/etonawa\/vanadzorguide\/issues\/\d+$/.test(result.url)) throw new Error();
+        issue.href = result.url;
+        issue.hidden = false;
+        clearChallenge();
+        input.value = '';
+        status.textContent = result.duplicate ? 'Это предложение уже опубликовано.' : 'Спасибо! Мы проверим ваше предложение.';
+        notice.hidden = submit.hidden = true;
+        back.textContent = 'Закрыть';
+      } catch {
+        status.textContent = 'Не удалось подтвердить отправку. Проверьте соединение и попробуйте позже.';
+      } finally {
+        sending = back.disabled = false;
+        token = '';
+        submit.textContent = 'Отправить';
+        widget?.reset();
+      }
       return;
     }
     const text = [form.querySelector('.context')!.textContent, url.href,
@@ -226,6 +333,8 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
   .actions button { min-height: 2.75rem; padding: 0.5rem 0.875rem; font-weight: 500; }
   .actions .primary { background: var(--sl-color-white); color: var(--sl-color-bg); }
   button:hover { opacity: 0.8; }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  [data-url], [data-issue] { color: inherit; text-underline-offset: 0.15em; }
   [role=status]:empty { display: none; }
   .edit { justify-self: center; color: inherit; font-size: 0.8125rem; }
 </style>

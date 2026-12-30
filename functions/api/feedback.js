@@ -37,12 +37,22 @@ async function buildIssue(env, origin, data) {
   };
 }
 
+// Short-lived, keyed fingerprints keep addresses and reader text out of KV.
+async function fingerprint(secret, parts) {
+  const bytes = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', bytes.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const digest = await crypto.subtle.sign('HMAC', key, bytes.encode(JSON.stringify(parts)));
+  return 'feedback:' + btoa(String.fromCharCode(...new Uint8Array(digest)));
+}
+
 export async function onRequestPost({ request, env }) {
-  // Explicit opt-in only after the public form and abuse controls are ready.
-  if (env.FEEDBACK_ENABLED !== 'true' || !env.TURNSTILE_SECRET_KEY) {
+  const { origin, hostname } = new URL(request.url);
+  const cache = env.WEATHER_CACHE;
+  if (hostname !== 'staging.vanadzorguide.pages.dev' || env.FEEDBACK_ENABLED !== 'true' ||
+      !env.TURNSTILE_SECRET_KEY || !cache) {
     return reply(503, { error: 'disabled' });
   }
-  const { origin, hostname } = new URL(request.url);
   if (request.headers.get('Origin') !== origin) return reply(403, { error: 'origin' });
   if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') {
     return reply(415, { error: 'content_type' });
@@ -52,18 +62,30 @@ export async function onRequestPost({ request, env }) {
   const data = await request.json().catch(() => null);
   if (!valid(data)) return reply(400, { error: 'invalid' });
   try {
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (!ip) return reply(403, { error: 'client' });
     const result = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: data.turnstile }),
       signal: AbortSignal.timeout(8000),
     });
     const verdict = await result.json();
-    if (!result.ok || !verdict.success || verdict.hostname !== hostname || verdict.action !== 'feedback') {
+    if (!result.ok || verdict.success !== true || verdict.hostname !== hostname || verdict.action !== 'feedback') {
       return reply(403, { error: 'verification' });
     }
     const issue = await buildIssue(env, origin, data);
     if (!issue) return reply(400, { error: 'page' });
-    return reply(201, { url: await createFeedbackIssue(env, issue) });
+    // KV is eventually consistent. These checks reduce repeats, not a transactional lock.
+    const limit = await fingerprint(env.TURNSTILE_SECRET_KEY, [hostname, 'limit', ip]);
+    const duplicate = await fingerprint(env.TURNSTILE_SECRET_KEY, [hostname, 'issue', issue.body]);
+    const [last, previous] = await Promise.all([cache.get(limit), cache.get(duplicate)]);
+    if (previous) return reply(200, { url: previous, duplicate: true });
+    if (last) return reply(429, { error: 'rate' });
+    await cache.put(limit, '1', { expirationTtl: 60 });
+    const url = await createFeedbackIssue(env, issue);
+    // A successful publication must not turn into a retry if storage is unavailable.
+    await cache.put(duplicate, url, { expirationTtl: 3600 }).catch(() => {});
+    return reply(201, { url });
   } catch {
     return reply(502, { error: 'unavailable' });
   }

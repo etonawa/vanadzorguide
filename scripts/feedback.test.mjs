@@ -7,7 +7,16 @@ import { checkInstallation } from '../src/feedbackGithub.js';
 const origin = 'https://staging.vanadzorguide.pages.dev';
 const repo = 'etonawa/vanadzorguide';
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const saved = new Map();
 const env = {
+  WEATHER_CACHE: {
+    async get(key) { return saved.get(key); },
+    async put(key, value, options) {
+      assert.match(key, /^feedback:/);
+      assert.equal(options.expirationTtl, value === '1' ? 60 : 3600);
+      saved.set(key, value);
+    },
+  },
   FEEDBACK_ENABLED: 'true', TURNSTILE_SECRET_KEY: 'fixture',
   GITHUB_APP_ID: '12', GITHUB_APP_INSTALLATION_ID: '34',
   GITHUB_APP_PRIVATE_KEY: privateKey.export({ type: 'pkcs1', format: 'pem' }),
@@ -19,7 +28,7 @@ const input = { path: '/health/', anchor: 'clinic', turnstile: 'test', message: 
 function post(data = input, settings = env) {
   const body = JSON.stringify(data);
   const request = new Request(origin + '/api/feedback', {
-    method: 'POST', body, headers: { Origin: origin, 'Content-Type': 'application/json',
+    method: 'POST', body, headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1',
       'Content-Length': String(Buffer.byteLength(body)) },
   });
   return onRequestPost({ request, env: settings });
@@ -70,5 +79,23 @@ test('check reads repository metadata only, submissions create scoped Issues wit
   assert.equal(writes, 0);
   const response = await post({ ...input, selection: '@someone <script>' });
   assert.deepEqual(await response.json(), { url: 'https://github.com/' + repo + '/issues/42' });
+  const duplicate = await post({ ...input, selection: '@someone <script>', turnstile: 'fresh' });
+  assert.equal((await duplicate.json()).duplicate, true);
+  assert.equal((await post({ ...input, message: 'Другое предложение' })).status, 429);
   assert.equal(writes, 1);
+});
+
+test('rejects replay, mismatched host, action and inactive deployments', async t => {
+  const verdict = { success: true, hostname: new URL(origin).hostname, action: 'feedback' };
+  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json(verdict));
+  for (const change of [{ action: 'other' }, { hostname: 'localhost', action: 'feedback' },
+    { hostname: new URL(origin).hostname, success: false, 'error-codes': ['timeout-or-duplicate'] }]) {
+    Object.assign(verdict, change);
+    assert.equal((await post()).status, 403);
+  }
+  for (const hostname of ['vanadzorguide.pages.dev', 'preview.vanadzorguide.pages.dev']) {
+    const request = new Request('https://' + hostname + '/api/feedback', { method: 'POST' });
+    assert.equal((await onRequestPost({ request, env })).status, 503);
+  }
+  assert.equal(mock.mock.callCount(), 3);
 });

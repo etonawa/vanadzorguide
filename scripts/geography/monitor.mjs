@@ -4,6 +4,26 @@ import { createMatcher,digest } from './match.mjs'
 
 const json=JSON.stringify
 const key=r=>r.utility+'/'+r.id
+const hour=3600000
+const defaultHours={electricity:1,water:4,gas:4}
+function normalizeSchedule(input,knownDate,now){
+  const r={...input}
+  if(!r.date){
+    r.date=knownDate||new Date(now+4*hour).toISOString().slice(0,10)
+    r.dateInferred=true
+  }
+  const start=schedule(r.date,r.start)
+  const end=schedule(r.end_date||r.date,r.end)
+  if(start!==null&&end!==null&&end<=start){
+    r.end=null
+    r.end_date=null
+  }
+  return r
+}
+function revision(r){
+  const stamp=r.revisedAt??r.published
+  return typeof stamp==='string'&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(stamp)?Date.parse(stamp):NaN
+}
 function schedule(date,time){
   if(!date||!time) return null
   const value=Date.parse(date+'T'+time+':00+04:00')
@@ -36,7 +56,8 @@ export function openMonitor(dir){
   db.exec(readFileSync(new URL('./monitor.sql',import.meta.url),'utf8'))
   const state=db.prepare('SELECT * FROM matcher_state').get()
   let version=state?.version,previous=state&&JSON.parse(state.config)
-  const hashes=new Map(db.prepare('SELECT utility,source_id AS id,hash FROM outages').all().map(r=>[key(r),r.hash]))
+  const hashes=new Map(db.prepare("SELECT utility,source_id AS id,hash,payload->>'$.date' date,payload->>'$.revisedAt' revisedAt,payload->>'$.published' published FROM outages").all()
+    .map(r=>[key(r),{hash:r.hash,date:r.date,revision:revision(r)}]))
   let match,loaded,expires=0,published=false,statisticsDay,statisticsDirty=true
   const upsert=db.prepare(`
     INSERT INTO outages(utility,source_id,hash,payload,fragments,start,end,status,unresolved,version,first_seen_at,updated_at)
@@ -54,11 +75,15 @@ export function openMonitor(dir){
   }
   function ingest(input,bundle,now=Date.now()){
     const pending=new Map()
-    for(const r of input){
+    for(const item of input){
+      const saved=hashes.get(key(item))
+      const queued=pending.get(key(item))
+      const r=normalizeSchedule(item,queued?.r.date||saved?.date,now)
       if(typeof r.id!=='string'||!r.id||!['electricity','gas','water'].includes(r.utility)||typeof r.area!=='string'||typeof r.raw!=='string')
         throw Error('Invalid outage '+r.id)
+      if(revision(r)<revision(queued?.r??{})||revision(r)<saved?.revision) continue
       const hash=digest(r)
-      if(hash!==hashes.get(key(r))) pending.set(key(r),{r,hash})
+      if(hash!==saved?.hash) pending.set(key(r),{r,hash})
       else pending.delete(key(r))
     }
     let next
@@ -102,7 +127,7 @@ export function openMonitor(dir){
         if(next) db.prepare('INSERT OR REPLACE INTO matcher_state VALUES(1,?,?)').run(bundle.version,json(next))
         db.exec('COMMIT')
       }catch(e){db.exec('ROLLBACK');throw e}
-      for(const {r,hash} of updates) hashes.set(key(r),hash)
+      for(const {r,hash} of updates) hashes.set(key(r),{hash,date:r.date,revision:revision(r)})
       if(next){previous=next;version=bundle.version}
       published=false
       statisticsDirty ||= updates.length>0
@@ -136,9 +161,10 @@ function writeChanged(file,value){
 function publish(db,dir,bundle,now,refresh){
   const streets=new Map(bundle.directory.map(s=>[s.id,s]))
   const rows=db.prepare("SELECT id,utility,start,end FROM outages WHERE status='Архив' AND start IS NOT NULL AND (end>? OR (end IS NULL AND start>?)) ORDER BY start,id")
-    .all(now,now-86400000)
-  // Without a published end time, show the notice for one day as unconfirmed.
-  const outages=rows.map(r=>({...r,streets:[],zones:[],expires:r.end??r.start+86400000}))
+    .all(now,now-Math.max(...Object.values(defaultHours))*hour)
+  // Keep estimates out of the operator's end field.
+  const outages=rows.map(r=>({...r,streets:[],zones:[],expires:r.end??r.start+defaultHours[r.utility]*hour}))
+    .filter(r=>r.expires>now)
   const byId=new Map(outages.map(r=>[r.id,r]))
   const ids=json([...byId.keys()])
   if(outages.length) for(const {outage,street} of db.prepare('SELECT * FROM outage_streets WHERE outage IN (SELECT value FROM json_each(?))').all(ids)){
@@ -148,7 +174,10 @@ function publish(db,dir,bundle,now,refresh){
   }
   if(outages.length) for(const {outage,district} of db.prepare('SELECT * FROM outage_districts WHERE outage IN (SELECT value FROM json_each(?))').all(ids))
     byId.get(outage).zones.push(district)
-  for(const r of outages) r.zones=[...new Set(r.zones)]
+  for(const r of outages){
+    r.zones=[...new Set(r.zones)]
+    if(r.utility==='electricity'&&!r.streets.length&&!r.zones.length) r.city='Ванадзор'
+  }
   const directory=digest([bundle.directory,bundle.districts])
   if(refresh){
     writeChanged(dir+'streets-'+directory+'.json',bundle.directory)

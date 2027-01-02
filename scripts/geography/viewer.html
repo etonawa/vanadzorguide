@@ -60,6 +60,7 @@ input[type=checkbox]{width:auto;accent-color:#087468}fieldset{border:1px solid #
 <option value="districts">Сообщения по районам</option>
 <option value="skipped">Пропущенные сообщения</option>
 <option value="allNotices">Все сообщения об отключениях</option>
+<option value="investigation">Требуют проверки</option>
 <option value="partial">Частичные совпадения</option>
 </select>
 <select id="zone" aria-label="Зона"><option value="">Все зоны карты</option></select>
@@ -72,7 +73,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const byId=new Map(rows.map(r=>[r.id,r]))
 const detected=new Map(rows.map(r=>[r.id,[]]))
 for(const s of streets) for(const m of s.mentions) detected.get(m.id).push(s)
-const matched=r=>detected.get(r.id).length>0||r.zones.length>0||r.aliases.length>0
+const matched=r=>!!r.city||detected.get(r.id).length>0||r.zones.length>0||r.aliases.length>0
 const partial=r=>r.status==='Архив'&&matched(r)&&r.unresolved?.length>0
 const streetLabel=s=>[s.ru[0],s.name,s.village,s.inferred&&!s.manual&&('предположительно '+s.zones.join(', ')),!s.objects.length&&'нет на карте'].filter(Boolean).join(' · ')
 const districtRecord=s=>/^Տարոն-[234]$/u.test(s.original)||s.original==='Տարոն-4 Բելառուսների'||s.original.endsWith(' թաղամաս')
@@ -161,6 +162,7 @@ function refresh(preferred){
    districts:r=>r.zones.length&&(!z||r.zones.includes(z)),
    skipped:r=>r.status==='Пропущено',
    allNotices:()=>true,
+   investigation:r=>r.investigation||r.status==='На проверке'||r.status==='Проверить село'||(r.status==='Архив'&&(!matched(r)||partial(r))),
    partial
  }[filter]
  $('zone').disabled=!!matchesNotice&&filter!=='districts'
@@ -174,7 +176,7 @@ function refresh(preferred){
  for(const s of items){
  const b=document.createElement('button')
  b.innerHTML=s.id?esc(s.id)+' · '+utilities[s.utility]+'<small>'+esc(s.villages.join(' · ')||s.status)+'</small>':(s.reviewed?'✓ ':'○ ')+esc(s.ru[0]||s.name)+'<small>'+esc(s.village||s.zones.join(' / ')||'Вне зон')+'</small><small>'+esc(s.name)+' · '+s.mentions.length+' упом. '+(s.reviewed?' · Проверено':' · Не проверено')+(s.edited?' · Изменено':'')+'</small>'
- if(s.id) b.innerHTML+='<small>Улиц · '+streetNames(s).length+(partial(s)?' · Проверить '+s.unresolved.length:'')+'</small>'
+ if(s.id) b.innerHTML+='<small>Улиц · '+streetNames(s).length+(partial(s)?' · Проверить '+s.unresolved.length:'')+'</small>'+(s.investigation?'<small>Проверить · '+esc(s.investigation)+'</small>':'')
  b.onclick=()=>{document.querySelector('.active')?.classList.remove('active');b.classList.add('active');show(s)}
  $('list').append(b)
  if(preferred===s) b.click()
@@ -183,5 +185,6 @@ function refresh(preferred){
  if(preferred?.key) document.querySelector('#list .active')?.scrollIntoView({block:'nearest'})
 }
 for(const id of ['query','zone','filter']) $(id).oninput=refresh
+if(globalThis.location?.hash==='#investigation') $('filter').value='investigation'
 startEditor()
 </script></html>

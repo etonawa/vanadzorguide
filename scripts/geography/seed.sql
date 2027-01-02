@@ -212,14 +212,7 @@ INSERT INTO notice_reviews VALUES
   ('g1116', 'village', NULL),
   ('v15211', 'village', NULL),
   ('v15220', 'village', NULL),
-  ('h181419-village', 'village', NULL),
-  ('h181455-village', 'village', NULL),
-  ('h181639-village', 'village', NULL),
   ('v15104', 'village', NULL),
-  ('h181544-village', 'village', NULL),
-  ('h181754-village', 'village', NULL),
-  ('h182710-village', 'village', NULL),
-  ('h184056-village', 'village', NULL),
   ('h179845-1', 'exclude', 'Спитак');
 
 INSERT INTO ignored_fragments VALUES

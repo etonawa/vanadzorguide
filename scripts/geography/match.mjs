@@ -29,7 +29,9 @@ export function compileIndex(entries){
 export function matchRow(row,index,parser,fragments=[]){
   const results=new Map()
   if(row.status!=='Архив') return results
-  const groups=[...addressGroups(parser.expandStreetLists(row.area)),...addressGroups(row.extra||'')]
+  // An institution's namesake is not a street address.
+  const area=row.utility==='gas'?row.area.replace(/«[^»]*անվան[^»]*»|[^,;]*անվան[^,;]*(?:դպրոց|քոլեջ)[^,;]*/giu,' '):row.area
+  const groups=[...addressGroups(parser.expandStreetLists(area)),...addressGroups(row.extra||'')]
     .filter(g=>!parser.exclusion({area:g.text})).map(g=>({...g,terms:new Set()}))
   for(const {village,text,terms} of groups){
     fragments.push([village,text])
@@ -45,6 +47,19 @@ export function matchRow(row,index,parser,fragments=[]){
     }
   }
   row.unresolved=parser.unresolved(row,groups)
+  const hasStreet=[...results.keys()].some(k=>!/^տարոն-[234](?: բելառուսների)?$| թաղամաս$/u.test(k))
+  if(row.utility==='gas'&&!hasStreet&&!/(?:փողոց|նրբանց|փակուղ|խճուղ|պողոտ)/iu.test(area)){
+    row.status='Пропущено'
+    row.review=[row.review,'Газ · нет распознанных улиц'].filter(Boolean).join(' · ')
+    if(row.unresolved.length) row.investigation ||= 'Проверить название улицы'
+    results.clear()
+    row.landmarks=[]
+  }
+  if(row.utility==='electricity'&&!results.size&&!row.landmarks.length&&!row.zones.length&&!row.villages.length){
+    row.city='Ванадзор'
+    row.review=[row.review,'Ванадзор · район не указан'].filter(Boolean).join(' · ')
+    if(/^(?:(?:ք )?վանաձոր(?: քաղաք)?|vanadzor|ванадзор)?(?: ?(?:մասնակի|\d+))?$/u.test(normalize(row.area))) row.unresolved=[]
+  }
   return results
 }
 

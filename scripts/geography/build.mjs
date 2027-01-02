@@ -131,7 +131,7 @@ function compile(){
     entry.patterns=patternsFor({...source,name},parser)
   }
   const directory=streets.map(s=>({id:s.uid,name:s.ru[0]||s.name,village:s.village,zones:s.zones}))
-  const bundle={format:1,rules,entries,directory,districts:Object.fromEntries(districts)}
+  const bundle={format:2,rules,entries,directory,districts:Object.fromEntries(districts)}
   const version=digest(bundle)
   compiled={version,...bundle}
 }

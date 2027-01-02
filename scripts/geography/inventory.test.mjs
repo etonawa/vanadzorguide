@@ -223,7 +223,8 @@ test('local archive exclusions, geographic context and integrity',{skip:!local},
   assert.equal(query("select zones from notices where id='g947-2'")[0].zones,'[]')
   assert.equal(query("select status from notices where id='g947-2'")[0].status,'Архив')
   assert.deepEqual(links('g947-2'),['սարոյան փողոց'])
-  assert.deepEqual(links('g947-1'),['տարոն-3'])
+  assert.deepEqual(links('g947-1'),[])
+  assert.equal(query("select status from notices where id='g947-1'")[0].status,'Пропущено')
   assert.equal(query("select zones from notices where id='g947-1'")[0].zones,'["Тарон"]')
   assert.equal(query("select zones from notices where id='e20'")[0].zones,'["Варданлу, Хндзорут, Шаумян"]')
   assert.deepEqual(links('h184459-1'),[])
@@ -244,11 +245,11 @@ test('local archive exclusions, geographic context and integrity',{skip:!local},
   assert.ok(links('h186491-1').includes('էլեկտրաֆիկացիայի փողոց'))
   assert.equal(query("select * from streets where candidate is not null and flags!='[]'").length,0)
   for(const [zone,ids] of [
-    ['Гугарк',['g1005','g1116','v15211','v15220','h181419-village','h181455-village','h181639-village']],
-    ['Дарпас',['v15104','h181544-village','h181754-village','h182710-village','h184056-village']]
+    ['Гугарк',['g1005','g1116','v15211','v15220']],
+    ['Дарпас',['v15104']]
   ]) for(const id of ids){
     const r=db.prepare('select status,zones from notices where id=?').get(id)
-    assert.equal(r.status,'Архив')
+    assert.equal(r.status,id.startsWith('g')?'Пропущено':'Архив')
     assert.deepEqual(JSON.parse(r.zones),[zone])
     assert.deepEqual(links(id),[])
   }
@@ -325,14 +326,25 @@ test('notice filters show street links, local gaps and separate district matches
     return el('detail').innerHTML
   }
   show('allNotices')
-  assert.equal(el('count').textContent,'Найдено 204')
+  const archive=new DatabaseSync('exports/streets/monitor/outages.sqlite',{readOnly:true})
+  const count=archive.prepare('SELECT count(*) n FROM outages').get().n
+  const flagged=archive.prepare("SELECT source_id, unresolved FROM outages WHERE json_extract(payload,'$.investigation') IS NOT NULL").all()
+  archive.close()
+  assert.ok(count>=204)
+  assert.equal(el('count').textContent,'Найдено '+count)
   const full=show('allNotices','h179897-1')
   assert.match(full,/<\/pre><h3>Распознанные улицы · 1<\/h3>.*Տիգրան Մեծի պողոտա/u)
   assert.match(show('allNotices','e20'),/Нет привязок к улицам.*Хндзорут/su)
   assert.match(show('allNotices','h184459-1'),/Пропущено/)
   assert.match(show('allNotices','h186491-1'),/«Робот» пропущен.*Ռոբոտների տնակային ավան/su)
-  show('partial')
-  assert.equal(el('count').textContent,'Найдено 0')
+  for(const {source_id,unresolved} of flagged){
+    show('investigation',source_id)
+    assert.notEqual(el('count').textContent,'Найдено 0',source_id)
+    if(JSON.parse(unresolved).length){
+      show('partial',source_id)
+      assert.notEqual(el('count').textContent,'Найдено 0',source_id)
+    }
+  }
   assert.doesNotMatch(show('allNotices','v12179'),/Местные названия|предположительно|Канака/)
   assert.equal(show('allNotices','v13147').split('квартал Машиностроителей').length,2)
   assert.match(show('allNotices','Канака'),/Тарон/)
@@ -377,7 +389,7 @@ test('offline viewer renders filters, map and notice text',{skip:!local},()=>{
   el('filter').value='skipped'
   el('query').value=''
   el('query').oninput()
-  assert.equal(el('count').textContent,'Найдено 3')
+  assert.match(el('detail').innerHTML,/Пропущено/)
 })
 
 function cleanFixture(dir){

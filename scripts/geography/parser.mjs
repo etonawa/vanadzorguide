@@ -61,13 +61,14 @@ export function createParser(records){
     return [...new Set([...zones,...aliases.map(p=>p.zone).filter(Boolean)])]
   }
   function parse(archive) {
-    const rows = archive.map(({id,area,raw,source,utility,villageExcerpt,cancelled}) => {
+    const rows = archive.map(({id,area,raw,source,utility,villageExcerpt,cancelled,investigation,hold,scheduleSource,start,end}) => {
       const reason=exclusion({id,area})
-      return {id, source, utility, area, raw, status:cancelled?'Отменено':reason?reason+' · исключено':villageExcerpt?'Проверить село':'Архив'}
+      const status=cancelled?'Отменено':reason?reason+' · исключено':hold?'На проверке':villageExcerpt?'Проверить село':'Архив'
+      return {id,source,utility,area,raw,status,investigation,schedule:scheduleSource&&start&&end?start+'–'+end:undefined}
     })
     // Keep village context separate from the original Vanadzor excerpt.
     for (const row of rows) {
-      // The twelve reviewed village excerpts can include other towns and time slots.
+      // Reviewed village excerpts can include other towns and time slots.
       // Never run the city street matcher over the full provider post.
       const villageOnly=row.status==='Проверить село' && reviews.get(row.id)?.decision==='village'
       row.review=reviews.get(row.id)?.decision==='exclude'?'':reviews.get(row.id)?.note??''
@@ -85,7 +86,7 @@ export function createParser(records){
         if(!row.zones.includes('Дарпас')) row.zones.push('Дарпас')
         row.review='Դարբաս — предположительно Дарпас по контексту списка сёл.'
       }
-      row.review=[row.review,...row.landmarks.map(l=>l.note)].filter(Boolean).join(' · ')
+      row.review=[row.investigation,row.schedule&&'По данным портала '+row.schedule,row.review,...row.landmarks.map(l=>l.note)].filter(Boolean).join(' · ')
       row.villages = [...new Set(row.raw.match(/Գուգարք|Դարպաս/gu)||[])]
       if(villageOnly && row.villages.length){
         row.status='Архив'

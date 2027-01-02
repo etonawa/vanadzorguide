@@ -58,8 +58,8 @@ function render(){
     const card=add(list,'article',''),head=add(card,'div','')
     add(head,'b',labels[row.utility])
     add(head,'strong',{active:'Сейчас по графику',future:'Запланировано',unknown:'Окончание не подтверждено'}[state]).className=state
-    add(card,'time',fmt.format(row.start)+(row.end?' — '+fmt.format(row.end):' · время окончания неизвестно'))
-    add(card,'p',row.zones.join(' · ')||'Район уточняется')
+    add(card,'time',fmt.format(row.start)+(row.end?' — '+fmt.format(row.end):' · ориентировочно до '+fmt.format(row.expires)))
+    add(card,'p',row.zones.join(' · ')||(row.city?row.city+' · район не указан':'Район уточняется'))
     if(names.length) add(card,'small',names.join(' · '))
   }
   if(!list.children.length) add(list,'p',available?'По выбранным фильтрам ничего не найдено.':'В загруженных данных нет текущих или предстоящих объявлений.')

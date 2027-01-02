@@ -6,6 +6,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "streets": "node scripts/geography/server.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "check:guide": "npm run build && node scripts/check-guide.mjs",

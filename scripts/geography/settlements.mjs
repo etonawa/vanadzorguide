@@ -12,7 +12,7 @@ export function streetIdentity(name,scope,zones){
 }
 
 // Only an explicit location marker changes the scope of subsequent text.
-// "Դարպաս 2" on its own is an address in Taron, not a village marker.
+// Darpas 2 and 3 are district aliases, not numbered street markers.
 export function addressGroups(text){
   const groups=[]
   const marker=/(?:գ\s*[.․]\s*(Գուգարք|Դարպաս)|(?:ք\s*[.․]\s*)?Վանաձոր(?:\s+քաղաք[ա-ֆ]*)?|(Գուգարք|Դարպաս)\s+(?:գյուղ|բնակավայր)[ա-ֆ]*)/giu

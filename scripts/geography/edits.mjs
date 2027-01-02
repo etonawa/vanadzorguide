@@ -81,13 +81,15 @@ export function applyStreet(s,edit={},recalculate){
   }
   s.name=edit.name??s.original
   s.ru=edit.ru??s.originalRu
-  s.autoZones=[...new Set(s.objects.flatMap(o=>o.zones))]
+  s.autoZones=s.noticeZones??[...new Set(s.objects.flatMap(o=>o.zones))]
   s.zones=edit.zones??s.autoZones
   s.manual=edit.zones!==undefined
   s.edited=Object.keys(edit).some(k=>k!=='reviewed')
   s.reviewed=edit.reviewed??s.edited
   s.flags=[]
-  if (!s.roads) s.flags.push('Только адреса')
+  if(s.inferred&&!s.manual) s.flags.push('Район определён предположительно по другим улицам в сообщении')
+  if (!s.objects.length) s.flags.push('Из сообщений · нет на карте')
+  else if (!s.roads) s.flags.push('Только адреса')
   if (s.objects.some(o=>o.outside)) s.flags.push('Вне контура')
   if (s.objects.some(o=>o.near)) s.flags.push('У границы')
   if (s.objects.some(o=>o.overlap)) s.flags.push('Наложение')

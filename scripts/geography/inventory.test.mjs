@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { existsSync, readFileSync } from 'node:fs'
 import { locator } from './zones.mjs'
-import { exclusion,matcher,normalize,directZones,notices } from './notices.mjs'
+import { exclusion,matcher,normalize,directZones,notices,noticePatterns,aliasLinks } from './notices.mjs'
 import { validateRing,migrateKeys } from './edits.mjs'
 import { addressGroups,streetIdentity } from './settlements.mjs'
+import { unresolved } from './coverage.mjs'
 import { align, shareEdges } from './align.mjs'
 import { checkMap } from './check-map.mjs'
 import { mkdtempSync,writeFileSync,unlinkSync,rmdirSync } from 'node:fs'
@@ -92,6 +93,20 @@ test('migrate only the intended review and do not duplicate it on subsequent loa
   assert.deepEqual(Object.keys(data.changes),['3 փողոց / Гугарк'])
   assert.throws(()=>migrateKeys({changes:{'3 փողոց':{reviewed:true}}},streets),/Неоднозначные/)
 })
+test('unnumbered branch names and abbreviated Sevak match their reviewed streets',()=>{
+  const matches=(name,text)=>noticePatterns([name]).some(re=>re.test(normalize(text)))
+  for(const [name,terms] of [
+    ['Լազյան փողոց',['Լազյան փակ.','Լազյան փակուղու']],
+    ['Կարեն Դեմիրճյան փողոց',['Կ.Դեմիրճյանի նրբանցքի']],
+    ['Մյասնիկյան փողոց',['Մյասնիկյան նրբ.']],
+    ['Պարույր Սևակի փողոց',['Պ. Սևակի','Պ.Սեվակի']],
+    ['Ստեփան Զորյան փողոց',['Զորյան նրբ.']],
+    ['Տերյանի փողոց',['Վ.Տերյանի փակ.']],
+    ['Բաթումի փողոց',['Բաթումի նրբ.','Բաթումի փակուղու']]
+  ]) for(const term of terms) assert.ok(matches(name,term),term)
+  assert.ok(!matches('Կարեն Դեմիրճյան փողոց','Դ.Դեմիրճյանի նրբանցքի'))
+  assert.ok(!matches('Մյասնիկյան 1-ին նրբանցք','Մյասնիկյան նրբ.'))
+})
 test('new notice IDs use the local wording, not past review decisions',{skip:!local},()=>{
   const areas=['ԱՐՑԱԽԻ ՊՈՒՐԱԿԻՆ հարակից շենքեր','(Հին եկեղեցուց մինչեւ Թթու ջուր)',
     'Երևան Սիթի','Կարմիր Խաչ','Էներգետիկ հարթակներ','Մեքենաշինարարների','գ.Գուգարք Արցախի պուրակին']
@@ -100,6 +115,39 @@ test('new notice IDs use the local wording, not past review decisions',{skip:!lo
     [['մհեր մկրտչյանի փողոց'],['բոշյան փողոց'],[],[],[],[],[]])
   assert.equal(rows[4].status,'Архив')
   assert.deepEqual(rows[5].zones,['Тарон'])
+})
+test('aliases resolve to streets and districts before removing street words',()=>{
+  assert.equal(aliasLinks('Հ. հրապարակ')[0].target,'площадь Айка')
+  assert.equal(aliasLinks('Հ.Թումանյանի Հրապարակ')[0].target,'площадь Туманяна')
+  assert.deepEqual(directZones('Հ.Թումանյանի Հրապարակի'),['Кентрон'])
+  for(const name of ['ՄՄՇ','ММШ','Մեքենաշինարարների']){
+    assert.deepEqual(directZones(name),['Тарон'])
+    assert.equal(aliasLinks(name)[0].target,'квартал Машиностроителей')
+  }
+  assert.equal(aliasLinks('Канака')[0].target,'Тарон')
+  assert.deepEqual(directZones('Կանակա'),['Тарон'])
+  assert.deepEqual(directZones('Բուլղարական ավանի'),['Базум'])
+  assert.equal(exclusion({area:'Բազումի 15-րդ և 9-րդ փողոցների'}),'Село Базум')
+  assert.equal(exclusion({area:'Բազումի 15փ., Նաիրի'}),null)
+  assert.deepEqual(directZones('Բազում թաղամաս'),['Базум'])
+  assert.equal(exclusion({area:'Բազում թաղամաս'}),null)
+  assert.ok(exclusion({area:'Բազում, Ազնվաձոր, Լեռնապատ, Լեռնաջուր գյուղեր'}))
+  assert.equal(exclusion({area:'Լեռնապատ, Տարոն-4'}),null)
+  assert.deepEqual(directZones('Ածխահատների փողոցների'),['Тарон'])
+  assert.equal(aliasLinks('Ածխահատների')[0].target,'квартал Шахтёров')
+  assert.deepEqual(directZones('Լագերի 8, 9 փողոցներ'),['Лагер'])
+  assert.deepEqual(directZones('Շահումյան փողոցի'),[])
+  assert.equal(aliasLinks('Գ.Շահումյան փողոցների')[0].target,'село Шаумян')
+  assert.deepEqual(directZones('Մին.Էներգո'),['Тарон'])
+  assert.equal(aliasLinks('Մին. Էներգո')[0].target,'квартал Энергетиков')
+  assert.deepEqual(directZones('Էներգետիկների փողոց'),[])
+})
+test('skipping a single fragment does not hide unknown names in future notices',()=>{
+  const row={id:'h186491-1',aliases:[],landmarks:[],zones:[]}
+  const groups=addressGroups('Թևոսյան, Ռոբոտների տնակային ավան, Անծանոթ փողոց')
+    .map(g=>({...g,terms:new Set(g.text==='թևոսյան'?[g.text]:[])}))
+  assert.deepEqual(unresolved(row,groups),['անծանոթ փողոց'])
+  assert.deepEqual(unresolved({...row,id:'future'},groups),['ռոբոտների տնակային ավան','անծանոթ փողոց'])
 })
 test('local archive exclusions, geographic context and integrity',{skip:!local},()=>{
   const db=new DatabaseSync('exports/streets/inventory.sqlite',{readOnly:true})
@@ -116,20 +164,92 @@ test('local archive exclusions, geographic context and integrity',{skip:!local},
   assert.deepEqual(links('h179897-1'),['տիգրան մեծի պողոտա'])
   assert.deepEqual(links('g875-1'),['նարեկացի փողոց'])
   assert.deepEqual(links('g1101-1'),['տարոն-4'])
+  assert.equal(exclusion({area:'Ալրաղաց'}),'Мельница')
+  assert.equal(exclusion({area:'Թևոսյան, Ալրաղաց'}),null)
+  assert.deepEqual(directZones('Կ․Դեմիրճյան փողոցի ց6/6 ՋԷԿ'),[])
+  for(const term of ['ՋԷԿ C6-6','ՋԷԿ տնակներ','ՋԷԿ տնակների'])
+    assert.deepEqual(directZones(term),['Тарон'])
+  for(const id of ['v12763','v12794','v12836','v12845']){
+    assert.ok(links(id).includes('բուսաբանական փողոց'))
+    assert.ok(links(id).includes('մուրացանի փողոց'))
+    assert.equal(db.prepare('select unresolved from notices where id=?').get(id).unresolved,'[]')
+  }
+  assert.equal(query("select unresolved from notices where id='g1014-1'")[0].unresolved,'[]')
+  assert.equal(query("select unresolved from notices where id='h186491-1'")[0].unresolved,'[]')
+  assert.ok(links('h186491-1').includes('թևոսյան փողոց'))
+  for(const key of ['չապաևի փողոց','աճառյան նրբանցք','նելսոն ստեփանյան փողոց'])
+    assert.ok(links('g980-1').includes(key))
+  assert.ok(links('v12763').includes('չապաևի փողոց'))
+  assert.ok(links('g998-1').includes('քիմիագործների փողոց'))
+  assert.ok(links('g998-1').includes('երկաթուղայինների փողոց'))
+  for(const id of ['g980-1','g1014-1']) assert.ok(links(id).includes('իսակովի փողոց'))
+  assert.ok(links('v12974').includes('զեյթուն փողոց'))
+  assert.ok(links('v13217').includes('գրիգոր լուսավորիչ փողոց'))
+  assert.ok(links('g998-1').includes('շիրակացու փողոց'))
+  for(const id of ['v12974','v13217','v13825','g980-1','g998-1'])
+    assert.equal(db.prepare('select unresolved from notices where id=?').get(id).unresolved,'[]',id)
+  assert.deepEqual(links('v15481').filter(k=>k.startsWith('քիմիագործների ')),['քիմիագործների 1 փողոց','քիմիագործների 2 փողոց'])
+  assert.ok(links('v15070').includes('տարոն-4 բելառուսների'))
+  for(const id of ['v13795','v14947','v15070','v15141']){
+    const row=db.prepare('select aliases,unresolved from notices where id=?').get(id)
+    assert.match(row.aliases,/квартал Энергетиков/)
+    assert.equal(row.unresolved,'[]')
+  }
+  assert.doesNotMatch(query("select unresolved from notices where id='v15070'")[0].unresolved,/բազումի/)
+  assert.equal(query("select unresolved from notices where id='v13102'")[0].unresolved,'[]')
+  assert.deepEqual(JSON.parse(query("select zones from notices where id='h180472-1'")[0].zones),['Тарон','Дарпас'])
+  assert.ok(links('v12369').includes('մռավյանի փողոց'))
+  assert.ok(links('v12763').includes('մռավյանի փողոց'))
+  assert.equal(query("select * from streets where id='սպանդարյան փողոց'").length,0)
+  for(const id of ['g940-1','v12820','h182734-1','v12763','v12794','v12836','v12845']){
+    assert.equal(links(id).filter(k=>k==='ստեփան զորյան փողոց').length,1)
+    assert.doesNotMatch(db.prepare('select unresolved from notices where id=?').get(id).unresolved,/սպանդարյան/)
+  }
+  assert.equal(links('v11806').filter(k=>k.startsWith('տավրոսի ')).length,9)
+  assert.equal(links('g1031-1').filter(k=>k.startsWith('տավրոսի ')).length,5)
+  assert.ok(links('v12244').includes('տավրոսի 4 փողոց 2 նրբանցք'))
+  for(let n=11;n<=19;n++) assert.ok(links('v12244').includes('տավրոսի '+n+' փողոց'))
+  assert.equal(query("select unresolved from notices where id='v12244'")[0].unresolved,'[]')
+  for(const id of ['g892-1','g950-1','v14141'])
+    assert.ok(links(id).includes('սանկտ-պետերբուրգի փողոց'))
+  assert.equal(query("select unresolved from notices where id='g950-1'")[0].unresolved,'[]')
   assert.deepEqual(links('e20'),[])
   assert.deepEqual(directZones('Մեքենաշինարարների'),['Тарон'])
   assert.deepEqual(directZones('Կարմիր Խաչ'),[])
   assert.deepEqual(links('aurora-0313'),['մհեր մկրտչյանի փողոց'])
   assert.deepEqual(links('h186074-1'),['բոշյան փողոց'])
   assert.equal(query("select zones from notices where id='g947-2'")[0].zones,'[]')
+  assert.equal(query("select status from notices where id='g947-2'")[0].status,'Архив')
+  assert.deepEqual(links('g947-2'),['սարոյան փողոց'])
+  assert.deepEqual(links('g947-1'),['տարոն-3'])
   assert.equal(query("select zones from notices where id='g947-1'")[0].zones,'["Тарон"]')
   assert.equal(query("select zones from notices where id='e20'")[0].zones,'["Варданлу, Хндзорут, Шаумян"]')
   assert.deepEqual(links('h184459-1'),[])
+  for(const key of ['սայաթ-նովա փողոց','զորավար անդրանիկի փողոց','երևանյան խճուղի'])
+    assert.ok(links('v13661').includes(key))
+  assert.equal(query("select unresolved from notices where id='v13661'")[0].unresolved,'[]')
+  for(const key of ['կարբիշեվի փողոց','բանիյո փողոց','գրիգոր լուսավորիչ փողոց','գարեգին նժդեհի փողոց',
+    'մխիթար գոշ փողոց','գորկու փողոց','մխիթար հերացու փողոց','մարտի 8 փողոց','կիլիկիա փողոց','ստեփան զորյան փողոց'])
+    assert.ok(links('v12763').includes(key),key)
   assert.equal(query("select status from notices where id='h184459-1'")[0].status,'Пропущено')
-  assert.equal(query("select villages from notices where id='g845-1'")[0].villages,'[]')
-  assert.equal(query("select * from mentions where notice='v12455' and street like 'քոթեջ %'").length,2)
+  assert.equal(query("select villages from notices where id='g845-1'")[0].villages,'["Դարպաս"]')
+  assert.equal(query("select zones from notices where id='g845-1'")[0].zones,'["Дарпас"]')
+  assert.deepEqual(links('g845-1'),[])
+  assert.deepEqual(links('v12455').filter(k=>k.startsWith('քոթեջ ')),[1,2,3].map(n=>'քոթեջ '+n+' փողոց / Гугарк'))
+  for(const id of ['g845-1','v12455','g829-1','g875-1','v12179','v14297'])
+    assert.equal(db.prepare('select unresolved from notices where id=?').get(id).unresolved,'[]',id)
+  assert.ok(links('g829-1').includes('կարեն դեմիրճյան փողոց'))
+  assert.ok(links('h186491-1').includes('էլեկտրաֆիկացիայի փողոց'))
   assert.equal(query("select * from streets where candidate is not null and flags!='[]'").length,0)
-  assert.ok(query("select * from notices where id='v15104'").length)
+  for(const [zone,ids] of [
+    ['Гугарк',['g1005','g1116','v15211','v15220','h181419-village','h181455-village','h181639-village']],
+    ['Дарпас',['v15104','h181544-village','h181754-village','h182710-village','h184056-village']]
+  ]) for(const id of ids){
+    const r=db.prepare('select status,zones from notices where id=?').get(id)
+    assert.equal(r.status,'Архив')
+    assert.deepEqual(JSON.parse(r.zones),[zone])
+    assert.deepEqual(links(id),[])
+  }
   db.close()
 })
 function viewer(fetch){
@@ -161,15 +281,12 @@ test('rapid reviews advance immediately, queue snapshots and retry failures',{sk
   const requests=[]
   const el=viewer((url,opts)=>new Promise(resolve=>requests.push({...JSON.parse(opts.body),resolve})))
   const tick=()=>new Promise(resolve=>setImmediate(resolve))
-  el('filter').selectedIndex=8
-  el('filter').oninput()
   const first=el('detail').innerHTML
   el('review').click()
   assert.notEqual(el('detail').innerHTML,first)
   el('review').click()
   el('review').click()
-  assert.equal(el('count').textContent,'Найдено 0')
-  assert.equal(el('detail').textContent,'Нет совпадений')
+  assert.match(el('detail').innerHTML,/снять отметку/)
   const selected=el('detail').innerHTML
   assert.equal(requests.length,1)
   requests[0].resolve({ok:true})
@@ -188,6 +305,33 @@ test('rapid reviews advance immediately, queue snapshots and retry failures',{sk
   assert.equal(el('state').textContent,'Сохранено в базе')
   assert.equal(el('detail').innerHTML,selected)
 })
+test('notice filters show street links, local gaps and separate district matches',{skip:!local},()=>{
+  const el=viewer()
+  const show=(i,q='')=>{
+    el('filter').value=i
+    el('query').value=q
+    el('filter').oninput()
+    return el('detail').innerHTML
+  }
+  show('allNotices')
+  assert.equal(el('count').textContent,'Найдено 204')
+  const full=show('allNotices','h179897-1')
+  assert.match(full,/<\/pre><h3>Распознанные улицы · 1<\/h3>.*Տիգրան Մեծի պողոտա/u)
+  assert.match(show('allNotices','e20'),/Нет привязок к улицам.*Хндзорут/su)
+  assert.match(show('allNotices','h184459-1'),/Пропущено/)
+  assert.match(show('allNotices','h186491-1'),/«Робот» пропущен.*Ռոբոտների տնակային ավան/su)
+  show('partial')
+  assert.equal(el('count').textContent,'Найдено 0')
+  assert.doesNotMatch(show('allNotices','v12179'),/Местные названия|предположительно|Канака/)
+  assert.equal(show('allNotices','v13147').split('квартал Машиностроителей').length,2)
+  assert.match(show('allNotices','Канака'),/Тарон/)
+  assert.match(show('allNotices','g1137-1'),/Նաիրի փողոց/u)
+  assert.match(show('allNotices','v13102'),/Кентрон.*площадь Туманяна/u)
+  for(const id of ['h179897-1','h184459-1','e1 ','v15104','h186074-1','e20']){
+    show('partial',id)
+    assert.equal(el('count').textContent,'Найдено 0',id)
+  }
+})
 test('offline viewer renders filters, map and notice text',{skip:!local},()=>{
   const el=viewer()
   assert.match(el('plot').innerHTML,/<svg/)
@@ -204,10 +348,10 @@ test('offline viewer renders filters, map and notice text',{skip:!local},()=>{
   el('query').oninput()
   assert.match(el('detail').innerHTML,/Քոթեջ/)
   el('query').value=''
-  for(let i=1;i<=6;i++){
-    el('filter').selectedIndex=i
+  for(const i of ['mentions','unmatched','villages','excluded']){
+    el('filter').value=i
     el('filter').oninput()
-    if(i===4) assert.equal(el('count').textContent,'Найдено 0')
+    if(i==='unmatched') assert.equal(el('count').textContent,'Найдено 0')
     else assert.ok(el('list').firstElementChild)
   }
   for(const reason of ['Спитак','Пушкинский перевал']){
@@ -215,14 +359,14 @@ test('offline viewer renders filters, map and notice text',{skip:!local},()=>{
     el('query').oninput()
     assert.ok(el('detail').innerHTML.includes(reason))
   }
-  el('filter').selectedIndex=10
+  el('filter').value='districts'
   el('query').value='h180094-2'
   el('query').oninput()
   assert.match(el('detail').innerHTML,/Базум/)
-  el('filter').selectedIndex=11
+  el('filter').value='skipped'
   el('query').value=''
   el('query').oninput()
-  assert.equal(el('count').textContent,'Найдено 4')
+  assert.equal(el('count').textContent,'Найдено 3')
 })
 
 test('rebuild preserves names, manual districts and edited GeoJSON',{skip:!local},t=>{

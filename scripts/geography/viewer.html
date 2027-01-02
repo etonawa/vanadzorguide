@@ -51,7 +51,17 @@ input[type=checkbox]{width:auto;accent-color:#087468}fieldset{border:1px solid #
 </dialog>
 <main><aside>
 <input id="query" type="search" placeholder="Улица, район или код сообщения" aria-label="Поиск">
-<select id="filter" aria-label="Выборка"><option>Все улицы</option><option>Есть флаги карты</option><option>Одна зона без замечаний</option><option>Есть упоминания</option><option>Сообщения без совпадений</option><option>Гугарк и Дарпас · сообщения</option><option>Исключённые сообщения</option></select>
+<select id="filter" aria-label="Выборка">
+<option value="">Все улицы</option>
+<option value="mentions">Есть упоминания</option>
+<option value="unmatched">Сообщения без совпадений</option>
+<option value="villages">Гугарк и Дарпас · сообщения</option>
+<option value="excluded">Исключённые сообщения</option>
+<option value="districts">Сообщения по районам</option>
+<option value="skipped">Пропущенные сообщения</option>
+<option value="allNotices">Все сообщения об отключениях</option>
+<option value="partial">Частичные совпадения</option>
+</select>
 <select id="zone" aria-label="Зона"><option value="">Все зоны карты</option></select>
 <small id="count"></small><div id="list"></div></aside><article id="detail"></article></main>
 <script>
@@ -60,7 +70,12 @@ const map={type:'FeatureCollection',features:initial.features}
 const $=id=>document.getElementById(id)
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const byId=new Map(rows.map(r=>[r.id,r]))
-const used=new Set(streets.flatMap(s=>s.mentions.map(m=>m.id)))
+const detected=new Map(rows.map(r=>[r.id,[]]))
+for(const s of streets) for(const m of s.mentions) detected.get(m.id).push(s)
+const matched=r=>detected.get(r.id).length>0||r.zones.length>0||r.aliases.length>0
+const partial=r=>r.status==='Архив'&&matched(r)&&r.unresolved?.length>0
+const streetLabel=s=>[s.ru[0],s.name,s.village,s.inferred&&!s.manual&&('предположительно '+s.zones.join(', ')),!s.objects.length&&'нет на карте'].filter(Boolean).join(' · ')
+const districtRecord=s=>/^Տարոն-[234]$/u.test(s.original)||s.original==='Տարոն-4 Բելառուսների'||s.original.endsWith(' թաղամաս')
 /*EDITOR*/
 const project=([x,y])=>[(x-44.5)*84400,(40.8-y)*111100]
 const path=line=> 'M'+line.map(p=>project(p).map(Math.round).join(',')).join('L')
@@ -77,8 +92,21 @@ function draw(s,all=false){
  $('zoom').onclick=()=>draw(s,!all)
 }
 const utilities={water:'Вода',gas:'Газ',electricity:'Электричество'}
+function streetNames(r){
+ return [...new Set([...detected.get(r.id).filter(s=>!districtRecord(s)).map(streetLabel),...r.aliases.filter(a=>!a.zone).map(a=>a.target)])]
+}
+function findings(r){
+ const hits=detected.get(r.id)
+ const names=streetNames(r).sort((a,b)=>a.localeCompare(b,'ru'))
+ const areas=[...new Set([...r.zones,...r.aliases.filter(a=>a.zone).map(a=>a.target),...hits.filter(districtRecord).map(streetLabel)])]
+ return '<h3>Распознанные улицы · '+names.length+'</h3>'+
+   (names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>Нет привязок к улицам</p>')+
+   (areas.length?'<p><b>Районы и кварталы</b> · '+esc(areas.join(' / '))+'</p>':'')+
+   (partial(r)?'<h3>Проверить · '+r.unresolved.length+'</h3><small>Возможно, пропущены названия. Фрагменты приведены к единому написанию.</small><p>'+esc(r.unresolved.join(' · '))+'</p>':'')+
+   (r.area&&r.raw!==r.area?'<details><summary>Фрагмент для сопоставления</summary><pre>'+esc([r.area,r.extra].filter(Boolean).join('\n'))+'</pre></details>':'')
+}
 function notice(r,open=false){
- return '<details '+(open?'open':'')+'><summary>'+esc(r.id)+' · '+utilities[r.utility]+' · '+esc(r.status)+'</summary>'+(r.review?'<p>'+esc(r.review)+'</p>':'')+'<pre>'+esc(r.raw)+'</pre><a target="_blank" rel="noopener" href="'+esc(r.source)+'">Источник</a></details>'
+ return '<details '+(open?'open':'')+'><summary>'+esc(r.id)+' · '+utilities[r.utility]+' · '+esc(r.status)+'</summary>'+(r.review?'<p>'+esc(r.review)+'</p>':'')+'<pre>'+esc(r.raw)+'</pre>'+findings(r)+'<a target="_blank" rel="noopener" href="'+esc(r.source)+'">Источник</a></details>'
 }
 function show(s){
  const d=$('detail')
@@ -86,7 +114,7 @@ function show(s){
  if(s.id){
    d.innerHTML=notice(s,true)
    if(s.zones.length){
-     d.innerHTML+='<p>'+esc(s.zones.join(' · '))+'</p><div id="plot"></div>'
+     d.innerHTML+='<div id="plot"></div>'
      draw({zones:s.zones,objects:[]},true)
    }
    return
@@ -94,13 +122,13 @@ function show(s){
  d.innerHTML='<div class="tools" style="margin-bottom:12px"><button id="editStreet" class="primary">Изменить</button><button id="review">'+(s.reviewed?'✓ Проверено · снять отметку':'Проверено и дальше')+'</button></div><h2>'+esc(s.ru.join(' / ')||s.name)+(s.village?' · '+esc(s.village):'')+'</h2><p>'+esc(s.name)+' · '+s.roads+' участков · '+s.addresses+' адресных объектов</p>'+
  '<p>'+(s.manual?'Вручную · ':'По карте · ')+esc(s.zones.join(' / ')||'Зона не определена')+'</p>'+s.flags.map(f=>'<em>'+esc(f)+'</em>').join('')+
  (s.aliases.length?'<small>Другие названия, переулки и тупики · '+esc(s.aliases.join(' · '))+'</small>':'')+
- '<div id="plot"></div><button id="zoom"></button> <small>Оранжевая линия — улица, точки — адресные объекты. Нажмите на объект, чтобы открыть его в OpenStreetMap.</small>'+
- '<small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · '+date.slice(0,10)+'</small>'+
+ (s.objects.length?'<div id="plot"></div><button id="zoom"></button> <small>Оранжевая линия — улица, точки — адресные объекты. Нажмите на объект, чтобы открыть его в OpenStreetMap.</small>'+
+ '<small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · '+date.slice(0,10)+'</small>':'')+
  '<details><summary>Адресные объекты · '+s.addresses+'</summary>'+s.objects.filter(o=>o.kind==='address').sort((a,b)=>String(a.number).localeCompare(String(b.number),'ru',{numeric:true})).map(o=>'<p><a href="https://www.openstreetmap.org/'+o.osm+'">'+esc([o.branch,o.number||'Без номера'].filter(Boolean).join(' · '))+'</a> · '+esc(o.city)+' · '+esc(o.zones.join(' / ')||'Вне зон')+(o.near?' · у границы':'')+'</p>').join('')+'</details>'+
  '<h3>Возможные упоминания · '+s.mentions.length+'</h3><small>Совпадение по названию не подтверждает отключение по этому адресу.</small>'+s.mentions.map(m=>(m.branches?'<small>'+esc(m.branches.join(' · '))+'</small>':'')+notice(byId.get(m.id))).join('')
  $('review').onclick=()=>toggleReview(s)
  $('editStreet').onclick=()=>editStreet(s)
- draw(s)
+ if(s.objects.length) draw(s)
 }
 let visible=[]
 function nextStreet(s){
@@ -108,13 +136,20 @@ function nextStreet(s){
  return visible.slice(i+1).find(item=>!item.reviewed)??visible.slice(0,i).find(item=>!item.reviewed)??s
 }
 function refresh(preferred){
- const q=$('query').value.toLowerCase().trim(),i=$('filter').selectedIndex,z=$('zone').value
- const sources=(i>=4&&i<=6)||i===10||i===11
- $('zone').disabled=sources&&i!==10
- const items=sources?rows.filter(r=>(i===4?!used.has(r.id)&&!r.zones.length&&r.status==='Архив':
-   i===5?r.villages.length:i===10?r.zones.length&&(!z||r.zones.includes(z)):i===11?r.status==='Пропущено':r.status.endsWith(' · исключено'))&&
-   [r.id,r.raw,r.villages,r.zones,r.status,r.review].join(' ').toLowerCase().includes(q)):
- streets.filter(s=>(!z||s.zones.includes(z))&&(!i||(i===1?s.flags.length:i===2?s.candidate:i===3?s.mentions.length:i===7?s.edited:i===8?!s.reviewed:i===9?s.reviewed:s.flags.includes($('filter').value)))&&[s.key,s.name,...s.aliases,...s.ru,...s.zones,...s.mentions.map(m=>m.id)].join(' ').toLowerCase().includes(q))
+ const q=$('query').value.toLowerCase().trim(),filter=$('filter').value,z=$('zone').value
+ const matchesNotice={
+   unmatched:r=>!matched(r)&&r.status==='Архив',
+   villages:r=>r.villages.length,
+   excluded:r=>r.status.endsWith(' · исключено'),
+   districts:r=>r.zones.length&&(!z||r.zones.includes(z)),
+   skipped:r=>r.status==='Пропущено',
+   allNotices:()=>true,
+   partial
+ }[filter]
+ $('zone').disabled=!!matchesNotice&&filter!=='districts'
+ const items=matchesNotice?rows.filter(r=>matchesNotice(r)&&
+   [r.id,r.raw,r.villages,r.zones,...r.aliases.flatMap(a=>[a.target,a.search]),r.status,r.review,r.unresolved,...detected.get(r.id).flatMap(s=>[streetLabel(s),...s.aliases])].join(' ').toLowerCase().includes(q)):
+ streets.filter(s=>(!z||s.zones.includes(z))&&(filter!=='mentions'||s.mentions.length)&&[s.key,s.name,...s.aliases,...s.ru,...s.zones,...s.mentions.map(m=>m.id)].join(' ').toLowerCase().includes(q))
  visible=items
  $('count').textContent='Найдено '+items.length
  $('list').replaceChildren()
@@ -122,6 +157,7 @@ function refresh(preferred){
  for(const s of items){
  const b=document.createElement('button')
  b.innerHTML=s.id?esc(s.id)+' · '+utilities[s.utility]+'<small>'+esc(s.villages.join(' · ')||s.status)+'</small>':(s.reviewed?'✓ ':'○ ')+esc(s.ru[0]||s.name)+'<small>'+esc(s.village||s.zones.join(' / ')||'Вне зон')+'</small><small>'+esc(s.name)+' · '+s.mentions.length+' упом. '+(s.reviewed?' · Проверено':' · Не проверено')+(s.edited?' · Изменено':'')+'</small>'
+ if(s.id) b.innerHTML+='<small>Улиц · '+streetNames(s).length+(partial(s)?' · Проверить '+s.unresolved.length:'')+'</small>'
  b.onclick=()=>{document.querySelector('.active')?.classList.remove('active');b.classList.add('active');show(s)}
  $('list').append(b)
  if(preferred===s) b.click()

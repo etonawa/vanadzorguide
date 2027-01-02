@@ -13,19 +13,10 @@ function download(name,value){
 }
 function updateLists(preferred){
   $('stats').textContent='Проверено '+streets.filter(s=>s.reviewed).length+' из '+streets.length+' · '+streets.filter(s=>s.edited).length+' изменено'
-  const z=$('zone').value, f=$('filter'), i=f.selectedIndex, value=f.value
+  const z=$('zone').value
   $('zone').length=1
   for(const name of districtNames()) $('zone').add(new Option(name,name))
   $('zone').value=z
-  if(f.options) f.options.length=7
-  f.add(new Option('Изменённые улицы','edited'))
-  f.add(new Option('Не проверены','unreviewed'))
-  f.add(new Option('Проверены','reviewed'))
-  f.add(new Option('Сообщения по районам','districts'))
-  f.add(new Option('Пропущенные сообщения','skipped'))
-  for(const flag of new Set(streets.flatMap(s=>s.flags))) f.add(new Option('Флаг · '+flag,flag))
-  if(i>7) f.value=value
-  if(f.selectedIndex<0) f.selectedIndex=0
   refresh(preferred)
 
 }

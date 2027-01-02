@@ -1,10 +1,11 @@
 import { mergeDeadEnds } from './deadends.mjs'
+import { unresolved } from './coverage.mjs'
 import { applyStreet, validateEdits, migrateKeys, tavrosAlias } from './edits.mjs'
 import { streetIdentity,addressGroups } from './settlements.mjs'
 import { readFileSync, writeFileSync,renameSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { locator } from './zones.mjs'
-import { notices, normalize, noticePatterns, expandStreetLists } from './notices.mjs'
+import { notices, normalize, noticePatterns, expandStreetLists, exclusion } from './notices.mjs'
 
 const dir=process.env.STREET_TEST_DIR||'exports/streets/', archive='exports/outages-2026/'
 const json=f=>JSON.parse(readFileSync(f,'utf8'))
@@ -20,6 +21,15 @@ const inventory=new Map()
 const cities=new Map([['Վանաձոր','Ванадзор'],['Դարպաս','Дарпас'],['Darpas','Дарпас'],['Գուգարք','Гугарк'],['Гугарк','Гугарк']])
 const unique=a=>[...new Set(a.filter(Boolean))]
 const aliases=new Map([
+  // OSM way 183069615 pairs this Russian name with Բուսաբանական փողոց.
+  ['Բուսաբանական փողոց',['Արաբկիրի փողոց','улица Арабкир']],
+  ['Իսակովի փողոց',['Ձերժինսկու փողոց','Ձեռժինսկու փողոց','улица Дзержинского']],
+  ['Շիրակացու փողոց',['Ֆրունզեյի փողոց','улица Фрунзе']],
+  ['Ստեփան Զորյան փողոց',['Սպանդարյան փողոց','улица Спандаряна','Spandaryan']],
+  // Vanadzor municipal renaming table, https://vanadzor.am/staticpage/4
+  ['Սարոյան փողոց',['Աթարբեկյան փողոց','улица Атарбекяна','Atarbekyan']],
+  ['Մռավյանի փողոց',['Մռավյանի փողոց','улица Мравяна','Մառի փողոց','Նիկողայոս Մառի փողոց']],
+  ['Չապաևի փողոց',['Չապաևի փողոց','улица Чапаева','Չապաեւի փողոց','Չապաեվի փողոց']],
   ['Տավրոսի 6 փողոց 1-ին փակուղի',['Տավրոսի 6 փողոց 1-ին նրբանցք']],
   ['Էներգետիկների փողոց',['Էներգետիկների 5-րդ փողոց']],
   ['Գարեգին Նժդեհի փողոց',['Գարեգին Նժդեհ փ.']],
@@ -87,31 +97,50 @@ for (const e of osm.elements) {
   if (e.type==='way' && t.highway && t.name && !serviceArea) add(t.name,'road',e,geometry)
   if (t['addr:street'] && !excludedAddresses.has(e.type+'/'+e.id)) add(t['addr:street'],'address',e,geometry)
 }
+// Confirmed in notices, without a mapped road or address in the current extract.
+for(const [name,noticeRu,noticeZones,inferred] of [
+  // Gas notice 699 lists Muratsan with seven Lager streets (2025-10-17).
+  ['Մուրացանի փողոց','улица Мурацана',['Лагер'],true],
+  ['Էլեկտրաֆիկացիայի փողոց','улица Электрификации',['Химзавод']],
+  ['Քիմիագործների փողոց','улица Химиков',['Химзавод']],
+  ['Գորկու փողոց','улица Горького',[]],
+  ['Տավրոսի 16-րդ փողոց','16-я улица Тавроса',['Тарон']]
+]){
+  const key=normalize(name)
+  if(!inventory.has(key)) inventory.set(key,{key,name,village:'',legacy:[],aliases:[],
+    objects:[],mentions:[],noticeRu,noticeZones,inferred})
+}
 const sourceStreets=[...inventory.values()]
 const upgrade=edits.settlementKeys!==1 || Object.hasOwn(edits.changes,'tigran mets ave') || Object.hasOwn(edits.changes,tavrosAlias)
 migrateKeys(edits,sourceStreets)
-const normalized=rows.filter(r=>r.status==='Архив').map(r=>[r,[...addressGroups(expandStreetLists(r.area)),...addressGroups(r.extra||'')]])
+const normalized=rows.filter(r=>r.status==='Архив').map(r=>[r,[...addressGroups(expandStreetLists(r.area)),...addressGroups(r.extra||'')]
+  .filter(g=>!exclusion({area:g.text})).map(g=>({...g,terms:new Set()}))])
 for (const s of sourceStreets) {
   const objects=s.objects
   s.original=s.name
-  s.originalRu=unique(objects.map(o=>o.ru))
+  s.originalRu=unique([s.noticeRu,...objects.map(o=>o.ru)])
   s.roads=objects.filter(o=>o.kind==='road').length
   s.addresses=objects.length-s.roads
   applyStreet(s,edits.changes[s.key])
   const numbered=/^\d+ փողոց$/u.test(normalize(s.original))
   const patterns=numbered&&!s.village?[]:noticePatterns([s.name,s.original,...s.aliases])
   for (const [r,groups] of normalized) {
-    for(const {village,text} of groups){
+    let linked=false
+    for(const {village,text,terms} of groups){
       if(s.village!==village) continue
-      const match=patterns.map(re=>text.match(re)).find(Boolean)
-      if (!match) continue
-      s.mentions.push({id:r.id,term:match[1]})
-      break
+      for(const re of patterns){
+        const match=text.match(re)
+        if (!match) continue
+        terms.add(match[1])
+        if(!linked) s.mentions.push({id:r.id,term:match[1]})
+        linked=true
+      }
     }
   }
 
 }
 mergeDeadEnds(inventory,edits.changes)
+for(const [row,groups] of normalized) row.unresolved=unresolved(row,groups)
 for(const row of rows) for(const {key,term} of row.landmarks){
   const street=inventory.get(key)
   if(!street.mentions.some(m=>m.id===row.id)) street.mentions.push({id:row.id,term})
@@ -149,8 +178,8 @@ function writeInventory(edits){
     streets.map(s=>[s.key,s.name,s.ru,s.roads,s.addresses,s.zones,s.candidate,s.flags,+s.manual,s.original,s.autoZones,+s.reviewed,s.village||null,s.aliases]))
   table('objects','osm TEXT,kind TEXT,street TEXT REFERENCES streets(id),city TEXT,house TEXT,zones TEXT,near INTEGER,outside INTEGER,overlap INTEGER,geometry TEXT,branch TEXT, PRIMARY KEY(osm,kind)',
     streets.flatMap(s=>s.objects.map(o=>[o.osm,o.kind,s.key,o.city,o.number,o.zones,+o.near,+o.outside,+o.overlap,o.geometry,o.branch])))
-  table('notices','id TEXT PRIMARY KEY,utility TEXT,source TEXT,status TEXT,area TEXT,raw TEXT,villages TEXT,review TEXT,zones TEXT',
-    rows.map(r=>[r.id,r.utility,r.source,r.status,r.area,r.raw,r.villages,r.review,r.zones]))
+  table('notices','id TEXT PRIMARY KEY,utility TEXT,source TEXT,status TEXT,area TEXT,raw TEXT,villages TEXT,review TEXT,zones TEXT,unresolved TEXT,aliases TEXT',
+    rows.map(r=>[r.id,r.utility,r.source,r.status,r.area,r.raw,r.villages,r.review,r.zones,r.unresolved??[],r.aliases]))
   table('mentions','street TEXT REFERENCES streets(id),notice TEXT REFERENCES notices(id),term TEXT,branches TEXT,PRIMARY KEY(street,notice)',
     streets.flatMap(s=>s.mentions.map(m=>[s.key,m.id,m.term,m.branches??[]])))
   db.exec('COMMIT')

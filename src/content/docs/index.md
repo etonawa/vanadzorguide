@@ -40,72 +40,16 @@ next: false
 </div>
 <script type="module" src="/weather.js"></script>
 
-<section class="outage-preview" aria-label="Отключения в Ванадзоре — пример" data-pagefind-ignore>
+<section class="outage-preview" data-outages aria-label="Отключения в Ванадзоре" data-pagefind-ignore>
   <div class="outage-heading">
     <strong>Отключения</strong>
-    <span class="tile-badge">В разработке</span>
+    <a href="/outages/">Все объявления →</a>
   </div>
-  <small>Пример данных</small>
-  <details class="outage-item">
-    <summary class="outage-row">
-      <span><span aria-hidden="true">⚡</span> Электричество</span>
-      <span class="outage-area">Кентрон, Димац · 13 улиц</span>
-      <span class="outage-now">Сейчас · с 13:00</span>
-    </summary>
-    <div class="outage-areas">
-      <div>
-        <strong>Кентрон</strong>
-        <ul>
-          <li>ул. Вардананц, 11–35</li>
-          <li>ул. Григора Лусаворича</li>
-          <li>ул. Лазяна</li>
-          <li>ул. Мясникяна, 12–24</li>
-          <li>ул. Ованеса Туманяна</li>
-          <li>ул. Саят-Новы</li>
-          <li>ул. Татеракан</li>
-          <li>пр. Тиграна Меца, 18–32</li>
-        </ul>
-      </div>
-      <div>
-        <strong>Димац</strong>
-        <ul>
-          <li>ул. Азатамартикнери</li>
-          <li>ул. Банаки, 1–15</li>
-          <li>ул. Гарегина Нжде</li>
-          <li>ул. Зоравара Андраника</li>
-          <li>ул. Ширака, 3–27</li>
-        </ul>
-      </div>
-    </div>
-  </details>
-  <div class="outage-item">
-    <div class="outage-row">
-      <span><span aria-hidden="true">💧</span> Вода</span>
-      <span class="outage-clear">Нет отключений</span>
-    </div>
-  </div>
-  <details class="outage-item">
-    <summary class="outage-row">
-      <span><span aria-hidden="true">🔥</span> Газ</span>
-      <span class="outage-area">Базум · 6 улиц</span>
-      <span>Послезавтра · 09:00–13:00</span>
-    </summary>
-    <div class="outage-areas">
-      <div>
-        <strong>Базум</strong>
-        <ul>
-          <li>ул. Алабяна</li>
-          <li>ул. Батуми, 1–10</li>
-          <li>ул. Бошяна</li>
-          <li>ул. Газароса Агаяна</li>
-          <li>ул. Исакова</li>
-          <li>ул. Лалвар, 2–18</li>
-        </ul>
-      </div>
-    </div>
-  </details>
+  <small data-stamp role="status">Проверяем объявления…</small>
+  <div data-results></div>
   <a href="/utilities/#контакты-служб">Контакты служб</a>
 </section>
+<script type="module" src="/outages.js"></script>
 
 ## Содержание
 

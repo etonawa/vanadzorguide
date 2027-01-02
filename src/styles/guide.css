@@ -503,6 +503,27 @@ footer .pagination-links a:is(:hover, :focus-visible) {
   line-height: 1.4;
 }
 
+.outage-full .outage-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 0.625rem;
+}
+
+.outage-filters :is(select, input) {
+  margin: 0;
+  min-width: 0;
+  padding: 0.65rem;
+  font: inherit;
+  color: var(--sl-color-text);
+  background: var(--sl-color-bg);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+}
+
+.outage-full .outage-areas > div {
+  grid-column: 1 / -1;
+}
+
 .outage-heading {
   display: flex;
   justify-content: space-between;

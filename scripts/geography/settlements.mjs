@@ -1,4 +1,4 @@
-import { normalize } from './notices.mjs'
+import { normalize } from './parser.mjs'
 
 const villages=['Гугарк','Дарпас']
 export function streetIdentity(name,scope,zones){

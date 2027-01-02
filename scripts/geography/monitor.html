@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отключения · Ванадзор</title>
+<style>
+:root{color:#152e34;background:#f4f6f3;font:16px/1.55 system-ui,sans-serif}
+body{max-width:920px;margin:0 auto;padding:clamp(16px,4vw,48px)}
+header,nav,article div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,article div{justify-content:space-between}
+h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:.1em 0}
+p{margin:.45em 0}
+nav{margin:24px 0}
+button,select,input{border:1px solid #c9d5d2;background:white;font:inherit;color:inherit;padding:9px 12px;border-radius:9px;min-width:0;max-width:100%}
+select,input{flex:1 1 175px}
+button{cursor:pointer;color:white;background:#126658}
+article{padding:20px;border:1px solid #dce4de;border-radius:14px;background:white;margin:12px 0}
+small,time{color:#50676a}
+strong{color:#146658}
+.active{color:#973f0e}
+</style>
+<header><div><small>ВАНАДЗОР · ЛОКАЛЬНЫЙ ПРОСМОТР</small><h1>Отключения</h1></div><button id="refresh">Обновить</button></header>
+<p>Данные из локального архива и загруженных объявлений. Время указано по Армении. График не подтверждает фактическое отключение или восстановление подачи.</p>
+<nav>
+<select id="utility" aria-label="Услуга"><option value="">Все услуги</option><option value="electricity">Электричество</option><option value="water">Вода</option><option value="gas">Газ</option></select>
+<select id="zone" aria-label="Район"><option value="">Все районы</option></select>
+<input id="street" type="search" placeholder="Найти улицу" aria-label="Улица">
+<select id="period" aria-label="Период"><option value="">Все периоды</option><option value="active">Сейчас по графику</option><option value="future">Предстоящие</option><option value="unknown">Без срока окончания</option></select>
+</nav>
+<small role="status" id="stamp">Загружаем объявления…</small>
+<main id="list"></main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const fmt=new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Yerevan',dateStyle:'medium',timeStyle:'short'})
+const labels={electricity:'Электричество',water:'Вода',gas:'Газ'}
+let snapshot,streets,last=0
+function add(parent,tag,text){
+  const el=document.createElement(tag)
+  el.textContent=text
+  parent.append(el)
+  return el
+}
+function render(){
+  if(!snapshot) return
+  const now=Date.now(),query=$('street').value.trim().toLowerCase()
+  const list=$('list')
+  list.replaceChildren()
+  let available=0
+  for(const row of snapshot.outages){
+    if(row.expires<=now) continue
+    available++
+    const state=row.start>now?'future':row.end?'active':'unknown'
+    const names=row.streets.map(id=>streets.get(id)).map(s=>[s.name,s.village].filter(Boolean).join(' · '))
+    if($('utility').value&&row.utility!==$('utility').value||
+       $('zone').value&&!row.zones.includes($('zone').value)||
+       $('period').value&&state!==$('period').value||
+       query&&!names.some(n=>n.toLowerCase().includes(query))) continue
+    const card=add(list,'article',''),head=add(card,'div','')
+    add(head,'b',labels[row.utility])
+    add(head,'strong',{active:'Сейчас по графику',future:'Запланировано',unknown:'Окончание не подтверждено'}[state]).className=state
+    add(card,'time',fmt.format(row.start)+(row.end?' — '+fmt.format(row.end):' · время окончания неизвестно'))
+    add(card,'p',row.zones.join(' · ')||'Район уточняется')
+    if(names.length) add(card,'small',names.join(' · '))
+  }
+  if(!list.children.length) add(list,'p',available?'По выбранным фильтрам ничего не найдено.':'В загруженных данных нет текущих или предстоящих объявлений.')
+}
+async function read(file){
+  const response=await fetch(file)
+  if(!response.ok) throw Error()
+  return response.json()
+}
+async function refresh(){
+  if($('refresh').disabled) return
+  $('refresh').disabled=true
+  try{
+    const data=await read('current.json')
+    if(data.directory!==snapshot?.directory){
+      const [items,zones]=await Promise.all([read('streets-'+data.directory+'.json'),read('neighborhoods-'+data.directory+'.json')])
+      streets=new Map(items.map(s=>[s.id,s]))
+      const zone=$('zone'),selected=zone.value
+      zone.length=1
+      for(const name of Object.keys(zones).sort()) zone.add(new Option(name,name))
+      if(Object.hasOwn(zones,selected)) zone.value=selected
+    }
+    snapshot=data
+    last=Date.now()
+    $('stamp').textContent='Снимок проверен '+fmt.format(last)
+    render()
+  }catch{$('stamp').textContent='Не удалось обновить данные. Снимок может быть устаревшим.'}
+  finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=refresh
+for(const id of ['period','utility','zone','street']) $(id).oninput=render
+function check(){
+  if(document.hidden) return
+  if(Date.now()-last>=300000) refresh()
+  else render()
+}
+document.addEventListener('visibilitychange',check)
+setInterval(check,30000)
+check()
+</script></html>

@@ -96,11 +96,24 @@ function startEditor(){
     try{
       const data=JSON.parse(await e.target.files[0].text())
       validateEdits(data)
-      if(confirm('Заменить текущие правки и границы данными из файла?')) await save(data)
+      if(confirm('Заменить текущие правки и границы данными из файла?')){await loadMap();save(data)}
     }catch(err){alert(err.message)}
     e.target.value=''
   }
-  $('boundaries').onclick=openAtlas
+  $('boundaries').onclick=async()=>{
+    try{if(roads===null) await loadMap();openAtlas()}catch(error){alert(error.message)}
+  }
+  if(hosted){
+    $('exportFiles').hidden=false
+    $('preview').hidden=false
+    $('exportFiles').onclick=async()=>{
+      if(saving||failed) return alert('Дождитесь сохранения правок')
+      try{
+        const response=await fetch('/export',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+        $('state').textContent=await response.text()
+      }catch(error){alert(error.message)}
+    }
+  }
   updateLists()
 }
 function editStreet(s){

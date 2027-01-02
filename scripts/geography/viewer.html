@@ -30,7 +30,7 @@ input[type=checkbox]{width:auto;accent-color:#087468}fieldset{border:1px solid #
 </style>
 <header><div><h1>Ванадзор · Улицы и районы</h1><div id="stats"></div></div>
 <span id="state" role="status"></span><button id="retry" hidden>Повторить сохранение</button>
-<button id="boundaries">Редактор районов</button><button id="backup">Скачать правки</button><button id="restore">Загрузить правки</button>
+<button id="boundaries">Редактор районов</button><button id="exportFiles" hidden>Обновить экспорты</button><a id="preview" href="/outages/" target="_blank" hidden>Монитор отключений</a><button id="backup">Скачать правки</button><button id="restore">Загрузить правки</button>
 <input type="file" id="file" hidden accept=".json"></header>
 <dialog id="streetEditor"><form id="streetForm">
 <h2>Редактировать улицу</h2><small id="original"></small>
@@ -79,8 +79,25 @@ const districtRecord=s=>/^Տարոն-[234]$/u.test(s.original)||s.original==='Տ
 /*EDITOR*/
 const project=([x,y])=>[(x-44.5)*84400,(40.8-y)*111100]
 const path=line=> 'M'+line.map(p=>project(p).map(Math.round).join(',')).join('L')
-const roads=streets.flatMap(s=>s.objects.filter(o=>o.kind==='road').flatMap(o=>o.geometry.map(path))).join('')
+const roadPaths=()=>streets.flatMap(s=>s.objects.filter(o=>o.kind==='road').flatMap(o=>o.geometry.map(path))).join('')
+let roads=streets.some(s=>s.objects[0]&&!s.objects[0].geometry)?null:roadPaths()
+async function loadMap(){
+ if(roads!==null) return
+ const response=await fetch('/geometry')
+ if(!response.ok) throw Error('Не удалось загрузить карту')
+ const objects=await response.json()
+ for(const s of streets) s.objects=objects[s.key]
+ roads=roadPaths()
+}
 function draw(s,all=false){
+ if(roads===null){
+   $('plot').innerHTML='<button id="loadMap">Показать карту и адреса</button>'
+   $('loadMap').onclick=async()=>{
+     try{await loadMap();refresh(visible.find(item=>item===s||item.zones===s.zones))}
+     catch(error){alert(error.message)}
+   }
+   return
+ }
  const pts=(all?map.features.flatMap(f=>f.geometry.coordinates.flat()):s.objects.flatMap(o=>o.geometry.flat())).map(project)
  const box=[0,1].map(i=>{const a=pts.map(p=>p[i]);return [Math.min(...a)-150,Math.max(...a)+150]})
  const view=box.map(b=>b[0]).concat(box.map(b=>b[1]-b[0])).join(' ')
@@ -124,7 +141,7 @@ function show(s){
  (s.aliases.length?'<small>Другие названия, переулки и тупики · '+esc(s.aliases.join(' · '))+'</small>':'')+
  (s.objects.length?'<div id="plot"></div><button id="zoom"></button> <small>Оранжевая линия — улица, точки — адресные объекты. Нажмите на объект, чтобы открыть его в OpenStreetMap.</small>'+
  '<small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · '+date.slice(0,10)+'</small>':'')+
- '<details><summary>Адресные объекты · '+s.addresses+'</summary>'+s.objects.filter(o=>o.kind==='address').sort((a,b)=>String(a.number).localeCompare(String(b.number),'ru',{numeric:true})).map(o=>'<p><a href="https://www.openstreetmap.org/'+o.osm+'">'+esc([o.branch,o.number||'Без номера'].filter(Boolean).join(' · '))+'</a> · '+esc(o.city)+' · '+esc(o.zones.join(' / ')||'Вне зон')+(o.near?' · у границы':'')+'</p>').join('')+'</details>'+
+ (roads===null?'':'<details><summary>Адресные объекты · '+s.addresses+'</summary>'+s.objects.filter(o=>o.kind==='address').sort((a,b)=>String(a.number).localeCompare(String(b.number),'ru',{numeric:true})).map(o=>'<p><a href="https://www.openstreetmap.org/'+o.osm+'">'+esc([o.branch,o.number||'Без номера'].filter(Boolean).join(' · '))+'</a> · '+esc(o.city)+' · '+esc(o.zones.join(' / ')||'Вне зон')+(o.near?' · у границы':'')+'</p>').join('')+'</details>')+
  '<h3>Возможные упоминания · '+s.mentions.length+'</h3><small>Совпадение по названию не подтверждает отключение по этому адресу.</small>'+s.mentions.map(m=>(m.branches?'<small>'+esc(m.branches.join(' · '))+'</small>':'')+notice(byId.get(m.id))).join('')
  $('review').onclick=()=>toggleReview(s)
  $('editStreet').onclick=()=>editStreet(s)

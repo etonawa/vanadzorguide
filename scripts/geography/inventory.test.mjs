@@ -9,8 +9,10 @@ import { addressGroups,streetIdentity } from './settlements.mjs'
 import { unresolved } from './coverage.mjs'
 import { align, shareEdges } from './align.mjs'
 import { checkMap } from './check-map.mjs'
-import { mkdtempSync,writeFileSync,unlinkSync,rmdirSync } from 'node:fs'
+import { sandbox } from './fixtures.mjs'
+import { unlinkSync,rmdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 test('rejects self-intersection, repeated vertices and open contours',()=>{
   assert.throws(()=>validateRing([[0,0],[1,1],[1,0],[0,1],[0,0]]),/пересекает/)
@@ -107,11 +109,11 @@ test('unnumbered branch names and abbreviated Sevak match their reviewed streets
   assert.ok(!matches('Կարեն Դեմիրճյան փողոց','Դ.Դեմիրճյանի նրբանցքի'))
   assert.ok(!matches('Մյասնիկյան 1-ին նրբանցք','Մյասնիկյան նրբ.'))
 })
-test('new notice IDs use the local wording, not past review decisions',{skip:!local},()=>{
+test('new notice IDs use the local wording, not past review decisions',()=>{
   const areas=['ԱՐՑԱԽԻ ՊՈՒՐԱԿԻՆ հարակից շենքեր','(Հին եկեղեցուց մինչեւ Թթու ջուր)',
     'Երևան Սիթի','Կարմիր Խաչ','Էներգետիկ հարթակներ','Մեքենաշինարարների','գ.Գուգարք Արցախի պուրակին']
-  const rows=notices(areas.map((area,i)=>({area,id:'new'+i,raw:area+' Արցախի պուրակին'})),'tmp/outages26')
-  assert.deepEqual(rows.slice(0,areas.length).map(r=>r.landmarks.map(l=>l.key)),
+  const rows=notices(areas.map((area,i)=>({area,id:'new'+i,raw:area+' Արցախի պուրակին'})))
+  assert.deepEqual(rows.map(r=>r.landmarks.map(l=>l.key)),
     [['մհեր մկրտչյանի փողոց'],['բոշյան փողոց'],[],[],[],[],[]])
   assert.equal(rows[4].status,'Архив')
   assert.deepEqual(rows[5].zones,['Тарон'])
@@ -252,8 +254,17 @@ test('local archive exclusions, geographic context and integrity',{skip:!local},
   }
   db.close()
 })
+let viewerHtml
 function viewer(fetch){
-  const html=readFileSync('exports/streets/index.html','utf8')
+  if(!viewerHtml){
+    const dir=sandbox('viewer')
+    try{
+      const script=fileURLToPath(new URL('./build.mjs',import.meta.url))
+      execFileSync(process.execPath,[script],{cwd:dir,env:{...process.env,STREET_TEST_DIR:'./'}})
+      viewerHtml=readFileSync(dir+'index.html','utf8')
+    }finally{cleanFixture(dir)}
+  }
+  const html=viewerHtml
   class Element {
     value='';selectedIndex=0;classList={add(){},remove(){}}
     add(){} replaceChildren(){this.firstElementChild=null}
@@ -369,24 +380,41 @@ test('offline viewer renders filters, map and notice text',{skip:!local},()=>{
   assert.equal(el('count').textContent,'Найдено 3')
 })
 
-test('rebuild preserves names, manual districts and edited GeoJSON',{skip:!local},t=>{
-  const dir=mkdtempSync('tmp/inventory-test-')+'/'
-  t.after(()=>{
-    for(const name of ['edits.json','neighbourhoods.geojson','index.html','inventory.sqlite','streets.csv']){
+function cleanFixture(dir){
+    for(const name of ['edits.json','neighbourhoods.geojson','index.html','matcher.json','dictionary.sqlite','inventory.sqlite','streets.csv']){
       if(existsSync(dir+name)) unlinkSync(dir+name)
     }
+    unlinkSync(dir+'monitor/outages.sqlite')
+    rmdirSync(dir+'monitor')
     rmdirSync(dir)
-  })
-  const {features}=JSON.parse(readFileSync('exports/streets/edits.json'))
+}
+test('rebuild preserves names, manual districts and edited GeoJSON',{skip:!local},t=>{
+  const dir=sandbox('inventory-test')
+  t.after(()=>cleanFixture(dir))
+  const fixture=new DatabaseSync(dir+'dictionary.sqlite')
+  const features=fixture.prepare('SELECT feature FROM neighborhoods WHERE feature IS NOT NULL ORDER BY position').all().map(r=>JSON.parse(r.feature))
   const ring=features[0].geometry.coordinates[0]
   ring[1][0]+=0.00001
   features[0].properties.name='Проверка'
   const key='աղայան փողոց'
   const change={name:'Աղայան',ru:['Проверка имени'],zones:['Проверка','Второй район']}
-  writeFileSync(dir+'edits.json',JSON.stringify({version:1,features,changes:{[key]:change}}))
-  execFileSync(process.execPath,['scripts/geography/build.mjs'],{env:{...process.env,STREET_TEST_DIR:dir}})
+  fixture.prepare('UPDATE neighborhoods SET feature=? WHERE position=0').run(JSON.stringify(features[0]))
+  fixture.prepare('INSERT OR REPLACE INTO street_edits VALUES(?,?)').run(key,JSON.stringify(change))
+  fixture.close()
+  // No repository-relative inputs are reachable from this working directory.
+  const script=fileURLToPath(new URL('./build.mjs',import.meta.url))
+  const rebuild=()=>execFileSync(process.execPath,[script],{cwd:dir,env:{...process.env,STREET_TEST_DIR:'./'}})
+  rebuild()
+  const dictionary=new DatabaseSync(dir+'dictionary.sqlite')
+  assert.deepEqual(JSON.parse(dictionary.prepare('SELECT patch FROM street_edits WHERE street_id=?').get(key).patch),change)
+  dictionary.prepare('INSERT INTO aliases VALUES(?,?,?)').run('notice','Աղայան փողոց','Տիգրան Մեծի պողոտա')
+  dictionary.close()
+  unlinkSync(dir+'edits.json')
+  rebuild()
+  assert.deepEqual(JSON.parse(readFileSync(dir+'edits.json')).changes[key],change)
   assert.deepEqual(JSON.parse(readFileSync(dir+'neighbourhoods.geojson')).features,features)
   const db=new DatabaseSync(dir+'inventory.sqlite',{readOnly:true})
+  assert.ok(db.prepare('SELECT 1 FROM mentions WHERE street=? AND notice=?').get(key,'v12820'))
   const s=db.prepare('select * from streets where id=?').get(key)
   assert.equal(s.name,change.name)
   assert.deepEqual(JSON.parse(s.ru),change.ru)

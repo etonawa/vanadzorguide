@@ -7,6 +7,10 @@
   },
   "scripts": {
     "streets": "node scripts/geography/server.mjs",
+    "streets:import-osm": "node scripts/geography/import-osm.mjs",
+    "streets:export": "node scripts/geography/build.mjs",
+    "streets:benchmark": "node scripts/geography/benchmark.mjs",
+    "streets:test": "node --test scripts/geography/inventory.test.mjs scripts/geography/monitor.test.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "check:guide": "npm run build && node scripts/check-guide.mjs",

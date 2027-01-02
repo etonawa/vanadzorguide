@@ -23,12 +23,17 @@ function distance(p,a,b) {
 
 // Split every segment at polygon edges. Endpoints alone miss narrow crossings.
 export function locator(features, margin=25) {
-  const zones = features.map(({geometry,properties}) => {
+  const bounds = features.map(({geometry,properties}) => {
     if (geometry.type !== 'Polygon') throw Error('Expected polygon')
-    return [properties.name, geometry.coordinates.flatMap(r => edges(r.map(project)))]
+    const boundary=geometry.coordinates.flatMap(r=>edges(r.map(project)))
+    const xs=boundary.map(([a])=>a[0]),ys=boundary.map(([a])=>a[1])
+    return [properties.name,boundary,Math.min(...xs)-margin,Math.max(...xs)+margin,Math.min(...ys)-margin,Math.max(...ys)+margin]
   })
   return coords => {
     const points = coords.map(project)
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.max(...ys),bottom=Math.min(...ys)
+    const zones=bounds.filter(([, ,x,X,y,Y])=>left<=X&&right>=x&&bottom<=Y&&top>=y)
     const names = new Set()
     let outside=false, overlap=false, near=false
     function inspect(p) {

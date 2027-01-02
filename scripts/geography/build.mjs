@@ -1,53 +1,43 @@
+import { dir,osmSnapshot,assignIds,saveChanges,editorState,saveCatalog,initialRevision,records,aliasMap } from './dictionary.mjs'
 import { mergeDeadEnds } from './deadends.mjs'
-import { unresolved } from './coverage.mjs'
+import { digest,patternsFor,compileIndex,matchRow } from './match.mjs'
+import { isDeepStrictEqual } from 'node:util'
 import { applyStreet, validateEdits, migrateKeys, tavrosAlias } from './edits.mjs'
-import { streetIdentity,addressGroups } from './settlements.mjs'
-import { readFileSync, writeFileSync,renameSync } from 'node:fs'
+import { streetIdentity } from './settlements.mjs'
+import { readFileSync,writeFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { locator } from './zones.mjs'
-import { notices, normalize, noticePatterns, expandStreetLists, exclusion } from './notices.mjs'
+import { notices, normalize, parser,rules } from './notices.mjs'
 
-const dir=process.env.STREET_TEST_DIR||'exports/streets/', archive='exports/outages-2026/'
-const json=f=>JSON.parse(readFileSync(f,'utf8'))
-const osm=json('exports/streets/osm.json')
+function readArchive(){
+  const db=new DatabaseSync(dir+'monitor/outages.sqlite',{readOnly:true})
+  try{
+    return db.prepare('SELECT payload FROM outages ORDER BY id').all().map(r=>JSON.parse(r.payload))
+  }finally{db.close()}
+}
+const osm=osmSnapshot()
 if (osm.remark || !osm.elements.length) throw Error(osm.remark || 'Empty extract')
-const edits=json(dir+'edits.json')
+let edits=editorState()
+let revision=initialRevision
 validateEdits(edits)
-if(!edits.features) throw Error('Missing neighbourhood boundaries in edits.json')
+if(!edits.features.length) throw Error('Missing neighbourhood boundaries in dictionary.sqlite')
 const map={type:'FeatureCollection',features:edits.features}
 const locate=locator(map.features)
-const rows=notices(json(archive+'outages.json'),'tmp/outages26')
+export const archiveInput=readArchive()
+const rows=notices(archiveInput)
+// Provider IDs are unique within a utility. Preserve existing editor IDs
+// unless a new provider reuses one of them.
+const usedIds=new Set()
+for(const row of rows){
+  while(usedIds.has(row.id)) row.id=row.utility+'/'+row.id
+  usedIds.add(row.id)
+}
 const inventory=new Map()
 const cities=new Map([['Վանաձոր','Ванадзор'],['Դարպաս','Дарпас'],['Darpas','Дарпас'],['Գուգարք','Гугарк'],['Гугарк','Гугарк']])
 const unique=a=>[...new Set(a.filter(Boolean))]
-const aliases=new Map([
-  // OSM way 183069615 pairs this Russian name with Բուսաբանական փողոց.
-  ['Բուսաբանական փողոց',['Արաբկիրի փողոց','улица Арабкир']],
-  ['Իսակովի փողոց',['Ձերժինսկու փողոց','Ձեռժինսկու փողոց','улица Дзержинского']],
-  ['Շիրակացու փողոց',['Ֆրունզեյի փողոց','улица Фрунзе']],
-  ['Ստեփան Զորյան փողոց',['Սպանդարյան փողոց','улица Спандаряна','Spandaryan']],
-  // Vanadzor municipal renaming table, https://vanadzor.am/staticpage/4
-  ['Սարոյան փողոց',['Աթարբեկյան փողոց','улица Атарбекяна','Atarbekyan']],
-  ['Մռավյանի փողոց',['Մռավյանի փողոց','улица Мравяна','Մառի փողոց','Նիկողայոս Մառի փողոց']],
-  ['Չապաևի փողոց',['Չապաևի փողոց','улица Чапаева','Չապաեւի փողոց','Չապաեվի փողոց']],
-  ['Տավրոսի 6 փողոց 1-ին փակուղի',['Տավրոսի 6 փողոց 1-ին նրբանցք']],
-  ['Էներգետիկների փողոց',['Էներգետիկների 5-րդ փողոց']],
-  ['Գարեգին Նժդեհի փողոց',['Գարեգին Նժդեհ փ.']],
-  ['Լոռվա խճուղի',['Լոռու խճուղի']],
-  ['Տիգրան Մեծի պողոտա',['T. Mets St']],
-  ['Մաշտոցի փողոց',['Mashtots street']],
-  ['Նիզամի փողոց',['Նիզամի փողոցa']],
-  ['Ճավճավաձե փողոց',['Չավչավաձե']],
-  ['Մոսկովյան փողոց',['Улица Московян']],
-  ['Տերյանի փողոց',['улица Теряна']]
-])
+const aliases=aliasMap('osm')
 const canonical=new Map([...aliases].flatMap(([name,variants])=>variants.map(v=>[normalize(v),name])))
-const excludedHighways=new Set([
-  'Սպիտակ-Վանաձոր մայրուղի',
-  'Վանաձոր-Ալավերդի մայրուղի',
-  'Վանաձոր-Ստեփանավան մայրուղի',
-  'Վանաձոր-Դիլիջան մայրուղի'
-].map(normalize))
+const excludedHighways=new Set(records('excluded_highways').map(r=>normalize(r.name)))
 function add(name,kind,element,geometry) {
   if(excludedHighways.has(normalize(name))) return
   const t=element.tags
@@ -79,11 +69,7 @@ function add(name,kind,element,geometry) {
   })
 }
 // Standalone premises whose address labels do not represent streets.
-const excludedAddresses=new Set([
-  'node/3908956268', 'node/6847921704',
-  'way/969861185', 'way/1242257382',
-  'node/2399437841', 'way/429352675'
-])
+const excludedAddresses=new Set(records('excluded_addresses').map(r=>r.osm))
 for (const e of osm.elements) {
   const t=e.tags
   // Outlying 4th, 5th and 12th Streets. The Gugark streets have different way IDs.
@@ -98,14 +84,8 @@ for (const e of osm.elements) {
   if (t['addr:street'] && !excludedAddresses.has(e.type+'/'+e.id)) add(t['addr:street'],'address',e,geometry)
 }
 // Confirmed in notices, without a mapped road or address in the current extract.
-for(const [name,noticeRu,noticeZones,inferred] of [
-  // Gas notice 699 lists Muratsan with seven Lager streets (2025-10-17).
-  ['Մուրացանի փողոց','улица Мурацана',['Лагер'],true],
-  ['Էլեկտրաֆիկացիայի փողոց','улица Электрификации',['Химзавод']],
-  ['Քիմիագործների փողոց','улица Химиков',['Химзавод']],
-  ['Գորկու փողոց','улица Горького',[]],
-  ['Տավրոսի 16-րդ փողոց','16-я улица Тавроса',['Тарон']]
-]){
+for(const {name,ru:noticeRu,zone,inferred} of records('additional_streets')){
+  const noticeZones=zone?[zone]:[]
   const key=normalize(name)
   if(!inventory.has(key)) inventory.set(key,{key,name,village:'',legacy:[],aliases:[],
     objects:[],mentions:[],noticeRu,noticeZones,inferred})
@@ -113,8 +93,8 @@ for(const [name,noticeRu,noticeZones,inferred] of [
 const sourceStreets=[...inventory.values()]
 const upgrade=edits.settlementKeys!==1 || Object.hasOwn(edits.changes,'tigran mets ave') || Object.hasOwn(edits.changes,tavrosAlias)
 migrateKeys(edits,sourceStreets)
-const normalized=rows.filter(r=>r.status==='Архив').map(r=>[r,[...addressGroups(expandStreetLists(r.area)),...addressGroups(r.extra||'')]
-  .filter(g=>!exclusion({area:g.text})).map(g=>({...g,terms:new Set()}))])
+const entries=[]
+const inputs=new Map()
 for (const s of sourceStreets) {
   const objects=s.objects
   s.original=s.name
@@ -122,56 +102,89 @@ for (const s of sourceStreets) {
   s.roads=objects.filter(o=>o.kind==='road').length
   s.addresses=objects.length-s.roads
   applyStreet(s,edits.changes[s.key])
-  const numbered=/^\d+ փողոց$/u.test(normalize(s.original))
-  const patterns=numbered&&!s.village?[]:noticePatterns([s.name,s.original,...s.aliases])
-  for (const [r,groups] of normalized) {
-    let linked=false
-    for(const {village,text,terms} of groups){
-      if(s.village!==village) continue
-      for(const re of patterns){
-        const match=text.match(re)
-        if (!match) continue
-        terms.add(match[1])
-        if(!linked) s.mentions.push({id:r.id,term:match[1]})
-        linked=true
-      }
-    }
-  }
-
+  inputs.set(s.key,{original:s.original,aliases:s.aliases,village:s.village})
+  entries.push({key:s.key,village:s.village,patterns:patternsFor(s,parser)})
+}
+const index=compileIndex(entries)
+for(const row of rows){
+  for(const [key,term] of matchRow(row,index,parser))
+    inventory.get(key).mentions.push({id:row.id,term})
 }
 mergeDeadEnds(inventory,edits.changes)
-for(const [row,groups] of normalized) row.unresolved=unresolved(row,groups)
 for(const row of rows) for(const {key,term} of row.landmarks){
   const street=inventory.get(key)
   if(!street.mentions.some(m=>m.id===row.id)) street.mentions.push({id:row.id,term})
 }
 const streets=[...inventory.values()]
 streets.sort((a,b)=>b.mentions.length-a.mentions.length||b.addresses-a.addresses)
-// Ordinary street edits reuse geometry and source matches from the last full build.
+const byKey=new Map(streets.map(s=>[s.key,s]))
+const parents=new Map(streets.flatMap(s=>(s.branchKeys??[]).map(key=>[key,s])))
+let districts=assignIds(streets,map.features)
+for(const entry of entries) entry.id=(parents.get(entry.key)??byKey.get(entry.key)).uid
+
+let compiled
+export function matchingBundle(){return compiled}
+function compile(){
+  for(const entry of entries){
+    const source=inputs.get(entry.key)
+    const name=edits.changes[entry.key]?.name??source.original
+    entry.patterns=patternsFor({...source,name},parser)
+  }
+  const directory=streets.map(s=>({id:s.uid,name:s.ru[0]||s.name,village:s.village,zones:s.zones}))
+  const bundle={format:1,rules,entries,directory,districts:Object.fromEntries(districts)}
+  const version=digest(bundle)
+  compiled={version,...bundle}
+}
+
 export function persist(data){
-  const recalc=JSON.stringify(data.features)===JSON.stringify(map.features)?null:locator(data.features)
-  for(const street of streets) applyStreet(street,data.changes[street.key],recalc)
-  map.features=data.features
-  writeInventory(data)
+  if(!isDeepStrictEqual(data.features,map.features)){
+    const recalc=locator(data.features)
+    for(const street of streets) applyStreet(street,data.changes[street.key],recalc)
+    map.features=data.features
+    districts=assignIds(streets,map.features)
+    writeInventory(data)
+  }else{
+    const keys=[...new Set([...Object.keys(edits.changes),...Object.keys(data.changes)])]
+      .filter(k=>!isDeepStrictEqual(edits.changes[k],data.changes[k]))
+    const updates=[]
+    let changed=false,newZone=false
+    for(const key of keys){
+      const old=byKey.get(key)
+      if(!old) continue
+      const next={...old}
+      applyStreet(next,data.changes[key])
+      updates.push([old,next])
+      changed ||= old.name!==next.name || !isDeepStrictEqual(old.ru,next.ru) || !isDeepStrictEqual(old.zones,next.zones)
+      newZone ||= next.zones.some(z=>!districts.has(z))
+    }
+    saveChanges(data,revision,keys,updates)
+    for(const [old,next] of updates) Object.assign(old,next)
+    if(newZone) districts=assignIds(streets,map.features)
+    if(!changed){
+      edits=data
+      revision=data.modified
+      return
+    }
+  }
+  edits=data
+  revision=data.modified
+  compile()
 }
 if(upgrade) edits.modified=Math.max(Date.now(),(edits.modified??0)+1)
 writeInventory(edits)
-if(upgrade){
-  const file=dir+'edits.json'
-  writeFileSync(file+'.tmp',JSON.stringify(edits,null,2))
-  renameSync(file+'.tmp',file)
-}
+compile()
 function writeInventory(edits){
   const db=new DatabaseSync(dir+'inventory.sqlite')
   db.exec('BEGIN; CREATE TABLE IF NOT EXISTS reviews(street TEXT PRIMARY KEY, decision TEXT, note TEXT);')
   db.exec('DROP TABLE IF EXISTS mentions; DROP TABLE IF EXISTS objects; DROP TABLE IF EXISTS streets; DROP TABLE IF EXISTS notices; DROP TABLE IF EXISTS zones; DROP TABLE IF EXISTS metadata;')
   function table(name,schema,values) {
     db.exec('CREATE TABLE '+name+'('+schema+')')
-    const insert=db.prepare('INSERT INTO '+name+' VALUES ('+values[0].map(()=>'?').join(',')+')')
-    for (const v of values) insert.run(...v.map(x=>x==null?null:typeof x==='object'?JSON.stringify(x):x))
+    // Bind arrays of rows so a full import needs one statement per table.
+    const columns=values[0].map((_,i)=>"json_extract(value,'$["+i+"]')")
+    db.prepare('INSERT INTO '+name+' SELECT '+columns.join(',')+' FROM json_each(?)').run(JSON.stringify(values))
   }
   table('metadata','key TEXT PRIMARY KEY,value TEXT',[
-    ['osm',osm.osm3s],['map','edits.json'],['query','[out:json][timeout:70];(way[highway][name](40.75,44.39,40.87,44.58);nwr["addr:street"](40.75,44.39,40.87,44.58););out geom;']
+    ['osm',osm.osm3s],['map','dictionary.sqlite/neighborhoods'],['query','[out:json][timeout:70];(way[highway][name](40.75,44.39,40.87,44.58);nwr["addr:street"](40.75,44.39,40.87,44.58););out geom;']
   ])
   table('zones','name TEXT PRIMARY KEY,geometry TEXT',map.features.map(f=>[f.properties.name,f.geometry]))
   table('streets','id TEXT PRIMARY KEY,name TEXT,ru TEXT,roads INTEGER,addresses INTEGER,zones TEXT,candidate TEXT,flags TEXT,manual INTEGER,original TEXT,auto_zones TEXT,reviewed INTEGER,village TEXT,aliases TEXT',
@@ -182,18 +195,35 @@ function writeInventory(edits){
     rows.map(r=>[r.id,r.utility,r.source,r.status,r.area,r.raw,r.villages,r.review,r.zones,r.unresolved??[],r.aliases]))
   table('mentions','street TEXT REFERENCES streets(id),notice TEXT REFERENCES notices(id),term TEXT,branches TEXT,PRIMARY KEY(street,notice)',
     streets.flatMap(s=>s.mentions.map(m=>[s.key,m.id,m.term,m.branches??[]])))
-  db.exec('COMMIT')
+  db.exec('CREATE INDEX mentions_by_notice ON mentions(notice,street); COMMIT')
   console.log(db.prepare('PRAGMA integrity_check').get())
   db.close()
+  saveCatalog(edits,streets,revision,edits.modified!==revision)
+  revision=edits.modified??0
+}
+
+export function currentEdits(){return edits}
+export function viewerData(){
+  return {streets:streets.map(({objects,...s})=>({...s,objects:objects.length?[{zones:s.autoZones,city:objects.some(o=>o.city),
+    outside:objects.some(o=>o.outside),near:objects.some(o=>o.near),overlap:objects.some(o=>o.overlap)}]:[]})),rows,initial:edits,date:osm.osm3s.timestamp_osm_base}
+}
+export function geometry(){return Object.fromEntries(streets.map(s=>[s.key,s.objects]))}
+
+export function exportFiles(){
+  writeFileSync(dir+'matcher.json',JSON.stringify(compiled))
+  writeFileSync(dir+'edits.json',JSON.stringify(edits,null,2))
   const csv=[['Ключ','Село','Название','Русские варианты','Псевдонимы','Участки','Адресные объекты','Районы','Задано вручную','Предварительно','Проверено','Флаги','Упоминания'],
     ...streets.map(s=>[s.key,s.village,s.name,s.ru,s.aliases,s.roads,s.addresses,s.zones,s.manual?"Да":"Нет",s.candidate,s.reviewed?"Да":"Нет",s.flags,s.mentions.map(m=>m.id)])]
   writeFileSync(dir+'streets.csv','\uFEFF'+csv.map(row=>row.map(v=>'"'+String(Array.isArray(v)?v.join(' · '):v??'').replaceAll('"','""')+'"').join(';')).join('\r\n'))
+  writeFileSync(dir+'index.html',template()
+    .replace('/*DATA*/',()=>JSON.stringify({streets,rows,initial:edits,date:osm.osm3s.timestamp_osm_base}).replaceAll('<','\\u003c')))
+  writeFileSync(dir+'neighbourhoods.geojson',JSON.stringify(map,null,2))
+}
+
+export function template(){
   const template=new URL('./viewer.html',import.meta.url)
   const source=file=>readFileSync(new URL(file,import.meta.url),'utf8').replace(/^export (function|const) /gm,'$1 ')
   const code=source('edits.mjs')+'\nconst createLocator=(()=>{'+source('zones.mjs')+'\nreturn locator})()\n'+source('editor.js')+'\n'+source('atlas.js')
-  writeFileSync(dir+'index.html',readFileSync(template,'utf8')
-    .replace('/*EDITOR*/',()=>code)
-    .replace('/*DATA*/',()=>JSON.stringify({streets,rows,initial:edits,date:osm.osm3s.timestamp_osm_base}).replaceAll('<','\\u003c')))
-  writeFileSync(dir+'neighbourhoods.geojson',JSON.stringify(map,null,2))
-  console.log(streets.length,streets.filter(s=>s.candidate).length,rows.length,rows.filter(r=>r.villages.length).map(r=>r.id))
+  return readFileSync(template,'utf8').replace('/*EDITOR*/',()=>code)
 }
+if(import.meta.main) exportFiles()
